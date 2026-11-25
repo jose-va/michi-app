@@ -126,6 +126,16 @@ export function EditReservationPage({
 
   const onSubmit = async (data: ReservationFormValues) => {
     const loadingId = toast.loading("Modificando su reserva…");
+    const fecha = format(data.date, "EEEE, d 'de' MMMM", { locale: es });
+    const whatsappUrl = buildEditWhatsappUrl(
+      fecha,
+      data.startTime || form.getValues("startTime"),
+    );
+    // Acción compartida por todos los toasts de error (incluido el catch).
+    const whatsappAction = {
+      label: "Abrir Whatsapp",
+      onClick: () => window.open(whatsappUrl, "_blank", "noopener,noreferrer"),
+    };
     try {
       const payload: Reservation = {
         ...reservation,
@@ -164,24 +174,21 @@ export function EditReservationPage({
         body,
       );
       if (mapped.kind === "CONFLICT_MESSAGE") {
-        const fecha = format(data.date, "EEEE, d 'de' MMMM", { locale: es });
-        const whatsappUrl = buildEditWhatsappUrl(
-          fecha,
-          data.startTime || form.getValues("startTime"),
-        );
         toast.error("No se ha podido modificar su reserva", {
           description: <span>Contáctenos por WhatsApp</span>,
-          action: {
-            label: "Abrir Whatsapp",
-            onClick: () =>
-              window.open(whatsappUrl, "_blank", "noopener,noreferrer"),
-          },
+          action: whatsappAction,
         });
-      } else toast.error(resolveUpdateErrorMessage(mapped));
+      } else {
+        toast.error(resolveUpdateErrorMessage(mapped), {
+          action: whatsappAction,
+        });
+      }
     } catch (error) {
       toast.dismiss(loadingId);
       console.error("Error al modificar la reserva: ", error);
-      toast.error("No se ha podido guardar la reserva. Inténtelo de nuevo.");
+      toast.error("No se ha podido guardar la reserva. Inténtelo de nuevo.", {
+        action: whatsappAction,
+      });
     }
   };
 

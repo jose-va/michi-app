@@ -78,6 +78,11 @@ export function ReservationPage({ hours }: { hours: Hours }) {
       fecha,
       data.startTime || form.getValues("startTime")
     );
+    // Acción compartida por todos los toasts de error/aviso de este envío.
+    const whatsappAction = {
+      label: "Abrir Whatsapp",
+      onClick: () => window.open(whatsappUrl, "_blank", "noopener,noreferrer"),
+    };
     try {
       // Quitamos `user`: la identidad la resuelve el servidor con la sesión.
       const { user: _ignored, ...values } = data;
@@ -98,24 +103,23 @@ export function ReservationPage({ hours }: { hours: Hours }) {
         case "ALREADY_EXISTS": {
           const turno =
             Number(data.startTime.slice(0, 2)) < 18 ? "comer" : "cenar";
-          toast.warning(`Ya tienes una reserva ese día para ${turno}`);
+          toast.warning(`Ya tienes una reserva ese día para ${turno}`, {
+            action: whatsappAction,
+          });
           break;
         }
         case "NO_TABLES":
         case "INVALID_TIME":
           toast.error("Esa hora ya no está disponible", {
-            description: "Elige otra, por favor.",
+            description: "Elige otra hora o contáctenos por WhatsApp.",
+            action: whatsappAction,
           });
           // aquí: vuelve a pedir las horas y limpia la hora seleccionada
           break;
         default:
           toast.error("No se ha podido crear su reserva", {
             description: <span>Contáctenos por WhatsApp</span>,
-            action: {
-              label: "Abrir Whatsapp",
-              onClick: () =>
-                window.open(whatsappUrl, "_blank", "noopener,noreferrer"),
-            },
+            action: whatsappAction,
           });
       }
     } catch (error) {
@@ -123,11 +127,7 @@ export function ReservationPage({ hours }: { hours: Hours }) {
       console.error("Error al crear la reserva: ", error);
       toast.error("No se ha podido crear su reserva", {
         description: <span>Contáctenos por WhatsApp</span>,
-        action: {
-          label: "Abrir Whatsapp",
-          onClick: () =>
-            window.open(whatsappUrl, "_blank", "noopener,noreferrer"),
-        },
+        action: whatsappAction,
       });
     }
   };

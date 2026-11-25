@@ -129,32 +129,86 @@ test("el 409 de cancelar ofrece la acción WhatsApp y el resto mantiene el mensa
   );
 });
 
-test("solo CONFLICT_MESSAGE en edición ofrece WhatsApp", () => {
+// /feature whatsapp-errores-reserva: en edición TODOS los toasts de error
+// (CONFLICT_MESSAGE, el resto de ramas de `mapUpdateError` y el catch)
+// ofrecen la acción compartida «Abrir Whatsapp».
+function editOnSubmit() {
+  const start = editSource.indexOf("const onSubmit");
+  const end = editSource.indexOf("const isSubmitting");
+  assert.ok(start >= 0 && end > start, "debe existir onSubmit");
+  return editSource.slice(start, end);
+}
+
+test("edición: la acción WhatsApp se define una vez antes del try", () => {
+  const onSubmit = editOnSubmit();
+  const actionIndex = onSubmit.indexOf("const whatsappAction = {");
+  assert.ok(actionIndex >= 0, "onSubmit debe definir whatsappAction");
   assert.ok(
-    editSource.includes('mapped.kind === "CONFLICT_MESSAGE"'),
-    "solo el 409 de cercanía lleva WhatsApp",
+    actionIndex < onSubmit.indexOf("try {"),
+    "la acción debe estar disponible también en el catch",
   );
   assert.ok(
-    editSource.includes("No se ha podido modificar su reserva"),
-    "el título no muestra el teléfono, como en ReservationPage",
+    onSubmit.indexOf("buildEditWhatsappUrl(") < onSubmit.indexOf("try {"),
+    "la URL se calcula antes del try",
+  );
+  const actionBlock = onSubmit.slice(
+    actionIndex,
+    onSubmit.indexOf("};", actionIndex),
   );
   assert.ok(
-    editSource.includes("Contáctenos por WhatsApp"),
-    "debe mantener la descripción existente",
-  );
-  assert.ok(
-    editSource.includes('label: "Abrir Whatsapp"'),
+    actionBlock.includes('label: "Abrir Whatsapp"'),
     "debe usar la misma etiqueta que ReservationPage",
   );
   assert.ok(
-    editSource.includes(
+    actionBlock.includes(
       'window.open(whatsappUrl, "_blank", "noopener,noreferrer")',
     ),
     "la acción debe abrir la URL dinámica en _blank con noopener,noreferrer",
   );
+  assert.equal(
+    editSource.split('label: "Abrir Whatsapp"').length - 1,
+    1,
+    "la acción no se duplica",
+  );
+});
+
+test("edición: todos los toasts de error ofrecen WhatsApp con sus textos", () => {
+  const onSubmit = editOnSubmit();
   assert.ok(
-    editSource.includes("toast.error(resolveUpdateErrorMessage(mapped))"),
-    "el resto de errores mantiene el mensaje plano",
+    onSubmit.includes('mapped.kind === "CONFLICT_MESSAGE"'),
+    "el 409 de cercanía mantiene su toast propio",
+  );
+  assert.ok(
+    onSubmit.includes("No se ha podido modificar su reserva"),
+    "el título no muestra el teléfono, como en ReservationPage",
+  );
+  assert.ok(
+    onSubmit.includes("Contáctenos por WhatsApp"),
+    "debe mantener la descripción existente",
+  );
+  assert.ok(
+    /toast\.error\(resolveUpdateErrorMessage\(mapped\),\s*\{\s*action: whatsappAction,?\s*\}\)/.test(
+      onSubmit,
+    ),
+    "el resto de errores mantiene su mensaje y añade la acción",
+  );
+  const catchBlock = onSubmit.slice(onSubmit.indexOf("} catch"));
+  assert.ok(
+    catchBlock.includes(
+      "No se ha podido guardar la reserva. Inténtelo de nuevo.",
+    ),
+    "el catch mantiene su texto",
+  );
+  assert.ok(
+    catchBlock.includes("action: whatsappAction"),
+    "el catch ofrece la acción WhatsApp",
+  );
+  const toasts = onSubmit.match(/toast\.error\(/g) ?? [];
+  assert.equal(toasts.length, 3, "CONFLICT_MESSAGE, resto de ramas y catch");
+  assert.equal(
+    onSubmit.split("action: whatsappAction").length - 1,
+    toasts.length,
+    "cada toast de error debe llevar la acción",
   );
 });
 

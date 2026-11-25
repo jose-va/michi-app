@@ -5,8 +5,9 @@ import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { buildReservationWhatsappUrl } from "../common/utils/whatsapp-contact";
 
-// /feature: los toasts de error genérico (default y catch) al crear reserva
-// deben abrir WhatsApp con mensaje dinámico que incluya fecha y hora.
+// /feature: todos los toasts de error/aviso al crear reserva (ALREADY_EXISTS,
+// NO_TABLES/INVALID_TIME, default y catch) ofrecen abrir WhatsApp con un
+// mensaje dinámico que incluya fecha y hora.
 const source = readFileSync(
   new URL(
     "../common/components/pages/reservation/ReservationPage.tsx",
@@ -14,6 +15,22 @@ const source = readFileSync(
   ),
   "utf8",
 );
+
+// La acción WhatsApp se define una vez por `onSubmit` y se reutiliza en
+// todos los toasts de error/aviso.
+function whatsappActionBlock() {
+  const start = source.indexOf("const whatsappAction = {");
+  assert.ok(start >= 0, "onSubmit debe definir la acción compartida whatsappAction");
+  return source.slice(start, source.indexOf("};", start));
+}
+
+function caseBlock(from: string, to: string) {
+  const start = source.indexOf(from);
+  assert.ok(start >= 0, `debe existir el bloque ${from}`);
+  const end = source.indexOf(to, start + from.length);
+  assert.ok(end > start, `el bloque ${from} debe terminar antes de ${to}`);
+  return source.slice(start, end);
+}
 
 test("onSubmit compone la URL de WhatsApp con fecha y hora", () => {
   assert.ok(
@@ -32,13 +49,19 @@ test("onSubmit compone la URL de WhatsApp con fecha y hora", () => {
     source.includes("data.startTime"),
     "debe partir de la hora del formulario",
   );
+  const actionBlock = whatsappActionBlock();
   assert.ok(
-    source.includes('label: "Contacto"'),
-    "el toast debe mantener la etiqueta Contacto",
+    actionBlock.includes('label: "Abrir Whatsapp"'),
+    "la acción compartida debe usar la etiqueta Abrir Whatsapp",
   );
   assert.ok(
-    source.includes('window.open(whatsappUrl, "_blank", "noopener,noreferrer")'),
+    actionBlock.includes('window.open(whatsappUrl, "_blank", "noopener,noreferrer")'),
     "la acción debe abrir la URL dinámica en _blank con noopener,noreferrer",
+  );
+  assert.equal(
+    source.split('label: "Abrir Whatsapp"').length - 1,
+    1,
+    "la acción se define una sola vez y se reutiliza (sin duplicar)",
   );
 });
 
@@ -100,12 +123,8 @@ test("el default de crear reserva ofrece la misma acción WhatsApp dinámica", (
     "el default debe mantener la descripción existente",
   );
   assert.ok(
-    defaultBlock.includes('label: "Contacto"'),
-    "el toast del default debe mantener la etiqueta Contacto",
-  );
-  assert.ok(
-    defaultBlock.includes('window.open(whatsappUrl, "_blank", "noopener,noreferrer")'),
-    "la acción del default debe abrir la URL dinámica en _blank con noopener,noreferrer",
+    defaultBlock.includes("action: whatsappAction"),
+    "el toast debe usar la acción compartida Abrir Whatsapp",
   );
 });
 
@@ -122,16 +141,58 @@ test("el catch de crear reserva ofrece acción WhatsApp dinámica", () => {
     "el catch debe mantener la descripción existente",
   );
   assert.ok(
-    catchBlock.includes('label: "Contacto"'),
-    "el toast del catch debe mantener la etiqueta Contacto",
-  );
-  assert.ok(
-    catchBlock.includes('window.open(whatsappUrl, "_blank", "noopener,noreferrer")'),
-    "la acción debe abrir la URL dinámica en _blank con noopener,noreferrer",
+    catchBlock.includes("action: whatsappAction"),
+    "el toast debe usar la acción compartida Abrir Whatsapp",
   );
 });
 
-test("no se tocan los casos específicos ni el éxito", () => {
+test("ALREADY_EXISTS sigue siendo aviso con el mismo texto y ofrece WhatsApp", () => {
+  const block = caseBlock('case "ALREADY_EXISTS"', 'case "NO_TABLES"');
+  assert.ok(
+    block.includes("toast.warning(`Ya tienes una reserva ese día para ${turno}`"),
+    "debe mantener toast.warning con el mismo texto",
+  );
+  assert.ok(
+    block.includes("action: whatsappAction"),
+    "el aviso debe ofrecer la acción Abrir Whatsapp",
+  );
+});
+
+test("NO_TABLES/INVALID_TIME: error con nueva descripción y acción WhatsApp", () => {
+  const block = caseBlock('case "NO_TABLES"', "default:");
+  assert.ok(block.includes('case "INVALID_TIME"'), "comparten bloque");
+  assert.ok(
+    block.includes('toast.error("Esa hora ya no está disponible"'),
+    "debe mantener toast.error con el título",
+  );
+  assert.ok(
+    block.includes('description: "Elige otra hora o contáctenos por WhatsApp."'),
+    "debe usar la nueva descripción",
+  );
+  assert.ok(
+    !block.includes("Elige otra, por favor."),
+    "la descripción antigua desaparece",
+  );
+  assert.ok(
+    block.includes("action: whatsappAction"),
+    "debe ofrecer la acción Abrir Whatsapp",
+  );
+});
+
+test("todos los toasts de error/aviso de onSubmit llevan la acción WhatsApp", () => {
+  const start = source.indexOf("const onSubmit");
+  const end = source.indexOf("const isSubmitting");
+  const onSubmit = source.slice(start, end);
+  const toasts = onSubmit.match(/toast\.(error|warning)\(/g) ?? [];
+  assert.equal(toasts.length, 4, "ALREADY_EXISTS, NO_TABLES/INVALID_TIME, default y catch");
+  assert.equal(
+    onSubmit.split("action: whatsappAction").length - 1,
+    toasts.length,
+    "cada toast de error/aviso debe llevar la acción",
+  );
+});
+
+test("se mantienen los casos específicos y el éxito", () => {
   assert.ok(source.includes('"ALREADY_EXISTS"'), "debe mantener ALREADY_EXISTS");
   assert.ok(source.includes('"NO_TABLES"'), "debe mantener NO_TABLES");
   assert.ok(source.includes('"INVALID_TIME"'), "debe mantener INVALID_TIME");
