@@ -49,11 +49,10 @@ next-env.d.ts
 .agents/
 .opencode/
 .claude
-specs/
-MEMORY.md
 CLAUDE.md
-
-tests/**/*.ts
+MEMORY.md
+specs/
+tests/
 
 .mcp.json
 
