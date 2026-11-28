@@ -33,6 +33,11 @@ export default function CookiesPage() {
               perfil.
             </p>
             <p className="mt-3 leading-relaxed font-normal">
+              Las páginas de inicio y de ubicación muestran un mapa de Google
+              Maps; al cargarlo, Google puede instalar o leer sus propias cookies
+              en tu navegador, que se rigen por la política de cookies de Google.
+            </p>
+            <p className="mt-3 leading-relaxed font-normal">
               Este sitio web no usa cookies de analítica ni de publicidad.
             </p>
           </section>

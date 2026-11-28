@@ -77,6 +77,11 @@ export default function PrivacidadPage() {
               Puedes ejercer tus derechos escribiendo a
               michisushigranada@gmail.com.
             </p>
+            <p className="mt-3 leading-relaxed font-normal">
+              Si consideras que no hemos tratado correctamente tus datos, puedes
+              presentar una reclamación ante la Agencia Española de Protección
+              de Datos (www.aepd.es).
+            </p>
           </section>
           <section aria-labelledby="cesiones">
             <h2 id="cesiones" className="text-xl font-bold text-white">
@@ -85,6 +90,12 @@ export default function PrivacidadPage() {
             <p className="mt-3 leading-relaxed font-normal">
               Google actúa como proveedor del servicio de autenticación cuando
               inicias sesión con tu cuenta de Google.
+            </p>
+            <p className="mt-3 leading-relaxed font-normal">
+              Las páginas de inicio y de ubicación muestran un mapa de Google
+              Maps; al cargarlo, tu navegador se conecta con los servidores de
+              Google, que recibe tu dirección IP y se rige por su propia política
+              de privacidad.
             </p>
             <p className="mt-3 leading-relaxed font-normal">
               Con Uber Eats solo compartimos datos de la carta y del catálogo
