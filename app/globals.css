@@ -318,10 +318,17 @@
     transition: transform 0.3s;
   }
 
-  .sake-underline:hover::after,
   .sake-underline:focus-visible::after,
   .sake-underline-on::after {
     transform: scaleX(1);
+  }
+
+  /* Solo con puntero que permite hover real: en táctil el :hover queda
+     "pegado" tras el toque y dejaría la línea puesta. */
+  @media (hover: hover) {
+    .sake-underline:hover::after {
+      transform: scaleX(1);
+    }
   }
 }
 
