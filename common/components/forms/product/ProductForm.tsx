@@ -15,6 +15,7 @@ import { Textarea } from "@/shadcn/components/textarea";
 import CategoryInput from "./CategoryInput";
 import MainCategoryInput from "./MainCategoryInput";
 import AllergenInput from "./AllergenInput";
+import { getAllergenCountLabel } from "@/common/mappers/allergen.mapper";
 import ProductPhotoInput from "./ProductPhotoInput";
 
 export default function ProductForm({
@@ -177,7 +178,7 @@ export default function ProductForm({
         name="allergens"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Alérgenos</FormLabel>
+            <FormLabel>{getAllergenCountLabel(field.value?.length ?? 0)}</FormLabel>
             <AllergenInput field={field} />
             <FormMessage />
           </FormItem>

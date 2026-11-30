@@ -3,6 +3,7 @@
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
 import { resetPageParam } from "@/common/utils/product-filters";
 import AllergenPicker from "@/common/components/layout/product/AllergenPicker";
+import { getAllergenCountLabel } from "@/common/mappers/allergen.mapper";
 
 export default function AllergenSelect() {
   const searchParams = useSearchParams();
@@ -22,7 +23,7 @@ export default function AllergenSelect() {
     <AllergenPicker
       value={selected}
       onChange={handleChange}
-      triggerLabel="Alérgenos"
+      triggerLabel={getAllergenCountLabel(selected.length)}
       panelClassName="absolute inset-x-3 top-full z-50 mt-2 sm:inset-x-auto sm:left-1/2 sm:w-120 sm:-translate-x-1/2"
     />
   );

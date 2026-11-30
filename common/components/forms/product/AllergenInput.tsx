@@ -1,6 +1,6 @@
 "use client";
 
-import AllergenPicker from "@/common/components/layout/product/AllergenPicker";
+import AllergenGrid from "@/common/components/layout/product/AllergenGrid";
 import { FormControl } from "@/shadcn/components/form";
 
 export default function AllergenInput({
@@ -9,13 +9,10 @@ export default function AllergenInput({
   field: { value?: string[]; onChange: (value: string[]) => void };
 }) {
   return (
-    <AllergenPicker
-      value={field.value ?? []}
-      onChange={field.onChange}
-      triggerLabel="Seleccionar alérgenos"
-      triggerClassName="filter-input w-full max-w-56 justify-between gap-1 whitespace-nowrap text-left"
-      panelClassName="mt-2"
-      wrapTrigger={(trigger) => <FormControl>{trigger}</FormControl>}
-    />
+    <div className="w-full rounded-lg border border-white/15 bg-[#161b1d] p-3">
+      <FormControl>
+        <AllergenGrid value={field.value ?? []} onChange={field.onChange} />
+      </FormControl>
+    </div>
   );
 }

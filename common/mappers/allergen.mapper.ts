@@ -26,3 +26,8 @@ export function getAllergenTitle(allergen: string): string {
 }
 
 export const allergens = [...allergenInfo.keys()];
+
+/** Etiqueta «Alérgenos (N)»; con 0 (o un valor no válido) solo «Alérgenos». */
+export function getAllergenCountLabel(count: number): string {
+  return Number.isFinite(count) && count > 0 ? `Alérgenos (${Math.floor(count)})` : "Alérgenos";
+}
