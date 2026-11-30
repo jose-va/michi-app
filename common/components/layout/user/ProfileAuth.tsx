@@ -4,9 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { useUser } from "../../provider/UserProvider";
 import { SideSheet } from "./SideSheet";
-import { User } from "lucide-react";
+import { User, XIcon } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/shadcn/components/button";
+import { isSameTabActivation } from "@/common/utils/auth-activation";
+import { getTabStorage, writeTabFlag } from "@/common/utils/tab-flags";
+import { SESSION_TEXTS } from "@/common/utils/session-notice";
 import {
   Sheet,
+  SheetClose,
   SheetContent,
   SheetHeader,
   SheetTitle,
@@ -22,11 +28,19 @@ export default function ProfileAuth({
 }) {
   const authUrl = process.env.NEXT_PUBLIC_AUTH_URL ?? "#";
   const user = useUser();
+  // D4: tras borrar la cookie, el servidor vuelve a renderizar con `profileTabs`
+  // nulo; mientras haya usuario se conservan las últimas pestañas no nulas.
+  const [lastTabs, setLastTabs] = useState<ReactNode>(profileTabs);
+  if (user && profileTabs !== null && profileTabs !== lastTabs) {
+    setLastTabs(profileTabs);
+  } else if (!user && lastTabs !== null) {
+    setLastTabs(null);
+  }
 
   if (user) {
     return (
       <div className="ml-auto flex justify-center gap-4">
-        <SideSheet user={user} profileTabs={profileTabs} />
+        <SideSheet user={user} profileTabs={profileTabs ?? lastTabs} />
       </div>
     );
   }
@@ -42,8 +56,18 @@ export default function ProfileAuth({
             <User className="size-6 text-white/90 transition-colors duration-300 group-hover:text-white lg:size-7" />
           </button>
         </SheetTrigger>
-        <SheetContent>
-          <SheetHeader>
+        <SheetContent showCloseButton={false}>
+          <SheetClose asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={SESSION_TEXTS.closePanel}
+              className="absolute top-3 right-3 size-11"
+            >
+              <XIcon aria-hidden="true" />
+            </Button>
+          </SheetClose>
+          <SheetHeader className="pr-12">
             <SheetTitle>¡Te damos la bienvenida!</SheetTitle>
             <SheetDescription className="mt-1 text-balance">
               Accede a tu cuenta para consultar tus reservas.
@@ -53,6 +77,13 @@ export default function ProfileAuth({
           <div className="px-6">
             <Link
               href={authUrl}
+              onClick={(event) => {
+                // RF-1/RF-2: solo la activación en la misma pestaña deja la marca;
+                // si no se puede escribir, la navegación sigue igual (RF-7).
+                if (isSameTabActivation(event)) {
+                  writeTabFlag(getTabStorage(), "pendingLogin", Date.now());
+                }
+              }}
               className="flex items-center justify-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-medium text-[#1f1f1f] shadow-[0_1px_2px_0_rgba(60,64,67,0.3),0_1px_3px_1px_rgba(60,64,67,0.15)] transition-all duration-200 hover:bg-[#f8fafd] hover:shadow-[0_1px_3px_0_rgba(60,64,67,0.3),0_4px_8px_3px_rgba(60,64,67,0.15)] focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:outline-none active:bg-[#e8eaed]"
             >
               <Image

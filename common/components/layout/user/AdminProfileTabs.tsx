@@ -113,7 +113,7 @@ export default async function AdminProfileTabs({ user }: { user: User }) {
       </TabsList>
       <TabsContent value="reservas-hoy">
         {reservations === null ? (
-          <p className="text-michi-aqua mt-4">No hay ninguna reserva</p>
+          <p className="text-michi-aqua mt-4">No hay ninguna reserva online</p>
         ) : active.length === 0 ? (
           <p className="text-michi-aqua mt-4">
             Todavía no se han realizado reservas

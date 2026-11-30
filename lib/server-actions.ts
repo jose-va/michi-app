@@ -16,8 +16,8 @@ import { moveImageFile } from "@/lib/product-image-files";
 import { unlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { revalidatePath } from "next/cache";
-import { cookies } from "next/headers";
 import { UserService } from "@/service/UserService";
+import { clearSessionCookie } from "@/lib/session-cookie";
 
 import {
   CancelReservationResult,
@@ -307,15 +307,10 @@ export async function uberSync(): Promise<boolean> {
   }
 }
 
-export async function logout(): Promise<void> {
-  try {
-    const cookieStore = await cookies();
-
-    cookieStore.delete("token");
-    revalidatePath("/");
-  } catch (error) {
-    console.error("No se ha podido cerrar la sesión correctamente " + error);
-  }
+// Sin argumentos (el cliente no puede inyectar nada) y sin `revalidatePath`:
+// tras el éxito el cliente recarga la página completa (D2, D3).
+export async function logout(): Promise<boolean> {
+  return clearSessionCookie();
 }
 
 export async function markFavorite(

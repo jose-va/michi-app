@@ -64,6 +64,12 @@ export default function PrivacidadPage() {
               Conservamos los datos solo durante el tiempo necesario para
               cumplir las finalidades descritas en esta página.
             </p>
+            <p className="mt-3 leading-relaxed font-normal">
+              Para mantener tu sesión iniciada usamos la cookie técnica token,
+              que se conserva en tu navegador durante 7 días como máximo desde
+              que inicias sesión con Google, o hasta que cierres sesión si lo
+              haces antes.
+            </p>
           </section>
           <section aria-labelledby="derechos">
             <h2 id="derechos" className="text-xl font-bold text-white">
@@ -112,6 +118,14 @@ export default function PrivacidadPage() {
             <p className="mt-3 leading-relaxed font-normal">
               Aplicamos medidas básicas de protección para evitar la pérdida, el
               uso indebido o el acceso no autorizado a tus datos.
+            </p>
+            <p className="mt-3 leading-relaxed font-normal">
+              La cookie de sesión token solo viaja por conexiones cifradas, tanto
+              entre tu navegador y esta web como entre esta web y el servicio
+              que gestiona las cuentas y las reservas, y el código de la página
+              no puede leerla. Las marcas técnicas que la web guarda en la
+              pestaña del navegador para mostrar los avisos de inicio y cierre
+              de sesión solo contienen una hora y no incluyen datos personales.
             </p>
           </section>
         </div>

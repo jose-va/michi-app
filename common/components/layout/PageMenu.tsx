@@ -7,6 +7,7 @@ import ProfileAuth from "./user/ProfileAuth";
 import AdminProfileTabs from "./user/AdminProfileTabs";
 import UserProfileTabs from "./user/UserProfileTabs";
 import type { User } from "@/common/types/user.types";
+import { getRolePresentation } from "@/common/utils/profile-identity";
 import NavLinks from "./NavLinks";
 import SiteFooter from "./SiteFooter";
 
@@ -40,10 +41,10 @@ export default function PageMenu({
         <div className="mr-2 ml-3 flex flex-none justify-end sm:ml-0 sm:flex-1">
           <ProfileAuth
             profileTabs={
-              user === null ? null : user.role === "ROLE_USER" ? (
-                <UserProfileTabs user={user} />
-              ) : (
+              user === null ? null : getRolePresentation(user.role).panel === "admin" ? (
                 <AdminProfileTabs user={user} />
+              ) : (
+                <UserProfileTabs user={user} />
               )
             }
           />

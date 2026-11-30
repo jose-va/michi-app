@@ -3,7 +3,11 @@ import { cookies } from "next/headers";
 type GetProfileOverrides = {
   token?: string;
   fetcher?: typeof fetch;
+  timeoutMs?: number;
 };
+
+const PROFILE_TIMEOUT_MS = 5000;
+const TIMEOUT = Symbol("profile-timeout");
 
 export class UserService {
   private static backendUrl = process.env.BACKEND_URL;
@@ -24,13 +28,44 @@ export class UserService {
     if (!token) return null;
 
     const fetcher = overrides?.fetcher ?? fetch;
+    const timeoutMs = overrides?.timeoutMs ?? PROFILE_TIMEOUT_MS;
     const headers: HeadersInit = overrides
       ? { "Content-Type": "application/json", Cookie: `token=${token}` }
       : await this.authHeader();
 
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const limit = new Promise<typeof TIMEOUT>((resolve) => {
+      timer = setTimeout(() => {
+        controller.abort();
+        resolve(TIMEOUT);
+      }, timeoutMs);
+    });
+
+    try {
+      const result = await Promise.race([
+        this.requestProfile(fetcher, headers, controller.signal),
+        limit,
+      ]);
+      return result === TIMEOUT ? null : result;
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  private static async requestProfile(
+    fetcher: typeof fetch,
+    headers: HeadersInit,
+    signal: AbortSignal,
+  ) {
     let response: Response;
     try {
-      response = await fetcher(`${this.backendUrl}/auth/user`, { headers });
+      response = await fetcher(`${this.backendUrl}/auth/user`, {
+        headers,
+        signal,
+      });
     } catch {
       return null;
     }
@@ -48,6 +83,7 @@ export class UserService {
       const data = await response.json();
       return data;
     } catch {
+      if (signal.aborted) return null;
       console.warn("No se ha podido obtener el perfil del usuario");
       return null;
     }
