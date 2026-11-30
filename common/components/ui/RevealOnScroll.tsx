@@ -1,6 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  REVEAL_OBSERVER_THRESHOLDS,
+  getRevealClasses,
+  isSettledRevealPhase,
+  resolveRevealPhase,
+  type RevealPhase,
+} from "@/common/utils/reveal-on-scroll";
 
 interface RevealOnScrollProps {
   children: ReactNode;
@@ -8,32 +15,34 @@ interface RevealOnScrollProps {
 }
 
 export function RevealOnScroll({ children, className = "" }: RevealOnScrollProps) {
-  const [isVisible, setIsVisible] = useState(false);
+  // Visible por defecto: sin JS, con JS fallido o antes de hidratar se ve el contenido.
+  const [phase, setPhase] = useState<RevealPhase>("initial");
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const node = ref.current;
-    if (!node) return;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+
+    let current: RevealPhase = "initial";
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
+        const next = resolveRevealPhase(current, entry);
+        if (next !== current) {
+          current = next;
+          setPhase(next);
         }
+        if (isSettledRevealPhase(next)) observer.disconnect();
       },
-      { threshold: 0.15 }
+      { threshold: REVEAL_OBSERVER_THRESHOLDS }
     );
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
+  const classes = [getRevealClasses(phase), className].filter(Boolean).join(" ");
+
   return (
-    <div
-      ref={ref}
-      className={`transition-all duration-700 ease-out ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-      } ${className}`}
-    >
+    <div ref={ref} className={classes || undefined}>
       {children}
     </div>
   );

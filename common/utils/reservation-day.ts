@@ -127,6 +127,18 @@ export function shiftDateKey(dateKey: string, deltaDays: number): string {
   return `${String(year).padStart(4, "0")}-${padTwoDigits(month)}-${padTwoDigits(day)}`;
 }
 
+/**
+ * Tipo de View Transition al pasar del día `fromKey` al día `toKey`
+ * (claves `yyyy-MM-dd`, comparables como cadenas). Mismo día → "day-forward"
+ * por elegir algo estable; en la práctica no se navega al mismo día.
+ */
+export function getDayTransitionType(
+  fromKey: string,
+  toKey: string,
+): "day-forward" | "day-back" {
+  return toKey < fromKey ? "day-back" : "day-forward";
+}
+
 function capitalizeFirstLetter(value: string): string {
   if (value.length === 0) {
     return value;

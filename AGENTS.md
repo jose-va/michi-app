@@ -38,11 +38,18 @@ Las pruebas TypeScript usan el runner integrado de Node mediante `tsx`: ejecuta 
 - Reutiliza los tipos de `common/types/` y los servicios existentes para llamadas al backend; evita duplicar lógica de API en componentes.
 - Tipografías en `app/fonts/font.ts` (Montserrat global, Geist en nav, Sigokae/Century Gothic editoriales); textos sobre fondo oscuro: `font-normal` (400) en cuerpo base, `font-medium` (500) en `text-xs/sm` atenuados; nunca `font-light`/`font-extralight` en texto funcional (lema italic y decorativos exentos).
 - CTA primario de las secciones de home: `.btn-michi-primary` en `app/globals.css` (pill sake, elevación hover, focus-ring y flecha `ArrowRight` con `group-hover`); solo secciones, sin duplicar el `className` largo.
+- Avisos con Sonner 2.0.8 en tema oscuro fijo, sin `next-themes`; el `<Toaster>` se monta en `app/layout.tsx` antes de `UserProvider`.
+- Paneles `Sheet`: `showCloseButton={false}` y, como primer hijo, un botón propio «Cerrar panel».
+- La inicial y el rol salen solo de `common/utils/profile-identity.ts` (`getInitial`, `getRolePresentation`); solo `ROLE_ADMIN` es admin y esa lógica no se duplica en componentes.
+- View Transitions activas (`experimental.viewTransition`): usa `<ViewTransition>` de `react` con `default="none"` y `transitionTypes` explícitos en `router.push/replace`; CSS en `app/globals.css` con regla de movimiento reducido.
 
 ## Reglas de dominio / trampas conocidas
 
 - Los servicios leen `process.env.BACKEND_URL`. Las peticiones autenticadas obtienen la cookie `token` y la reenvían al backend.
-- `app/auth/route.ts` toma `token` de la query y lo guarda como cookie; logout está en `lib/server-actions.ts`. Comprueba ambos puntos antes de cambiar el flujo de autenticación.
+- `app/auth/route.ts` toma `token` de la query y lo guarda como cookie; logout está en `lib/server-actions.ts` y delega el borrado en `lib/session-cookie.ts`. Comprueba estos puntos antes de cambiar el flujo de autenticación.
+- `getProfile()` tiene un tiempo límite de 5 s (`AbortController`); si se agota, se trata como sin sesión. No quites el límite.
+- `logout()` devuelve un booleano y no llama a `revalidatePath` (borrar la cookie ya re-renderiza); el cliente recarga solo si devuelve `true`, mediante `createLogoutFlow`/`createLogoutController` (`common/utils/logout-flow.ts`) con límite de 5 s.
+- Las marcas `michi.auth.*` de `sessionStorage` (`pendingLogin`, `loggedOut`) guardan solo la hora en ms, caducan a los 10 min y se borran al leerlas; nunca llevan datos personales. Si se añade una marca nueva, actualiza los textos de cookies y privacidad.
 - Estados de reserva: `CONFIRMED`, `CANCELLED` (cancelación manual, `DELETE /reservations/{id}`) y `FINISHED` (automático a los 30 min del inicio en Europe/Madrid, vía `PATCH /reservations/{id}/finish`, solo admin). El marcado lo dispara el frontend al cargar las vistas de admin (`lib/admin-reservations.ts`); no hay tarea programada. Usa `isInactiveReservation` (`common/utils/reservation-day.ts`) para filtrar.
 - Las fechas de reserva viajan a las server actions como `yyyy-MM-dd` formateadas en cliente (`toReservationDateKey` en `common/utils/reservation-day.ts`); nunca pases un `Date` (el servidor corre en UTC y desplaza el día).
 - La implementación del backend no está aquí. No inventes endpoints ni payloads; verifica los cambios de contrato contra el código y el comportamiento esperado del backend.

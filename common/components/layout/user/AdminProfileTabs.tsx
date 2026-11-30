@@ -2,6 +2,7 @@ import type { Reservation } from "@/common/types/reservation.types";
 import type { User } from "@/common/types/user.types";
 import { ReservationCancel } from "@/common/components/ui/reservation/ReservationCancel";
 import PushSettings from "@/common/components/admin/PushSettings";
+import CreateProductOption from "./CreateProductOption";
 import { buildTelHref } from "@/common/utils/phone-tel";
 import { getTodayKey } from "@/common/utils/profile-day";
 import {
@@ -156,9 +157,7 @@ export default async function AdminProfileTabs({ user }: { user: User }) {
 
           <div className="flex items-center gap-2 text-zinc-300 transition-colors hover:scale-101 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
             <Soup className="size-4" />
-            <SheetClose asChild>
-              <Link href="/product/create">Crear un producto</Link>
-            </SheetClose>
+            <CreateProductOption />
           </div>
 
           <Separator />

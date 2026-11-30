@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // `<ViewTransition>` de React en las navegaciones (pasos de la reserva).
+    viewTransition: true,
+  },
   allowedDevOrigins: [
     "192.168.1.12",
   ],

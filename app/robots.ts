@@ -10,8 +10,6 @@ export default function robots(): MetadataRoute.Robots {
       disallow: [
         "/reservation/edit",
         "/reservation/preview",
-        "/product/create",
-        "/product/update",
         "/api/",
         "/auth/",
         "/auth",

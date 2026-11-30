@@ -4,6 +4,7 @@ import { Toaster } from "@/shadcn/components/sonner";
 import PageMenu from "@/common/components/layout/PageMenu";
 import { UserProvider } from "@/common/components/provider/UserProvider";
 import SessionNotice from "@/common/components/provider/SessionNotice";
+import { ProductDialogProvider } from "@/common/components/pages/product/ProductDialogProvider";
 import ServiceWorkerRegister from "@/common/components/pwa/ServiceWorkerRegister";
 import { UserService } from "@/service/UserService";
 import { montserrat } from "./fonts/font";
@@ -102,7 +103,9 @@ export default async function RootLayout({
         <UserProvider initialUser={user}>
           <SessionNotice />
           <ServiceWorkerRegister />
-          <PageMenu user={user}>{children}</PageMenu>
+          <ProductDialogProvider>
+            <PageMenu user={user}>{children}</PageMenu>
+          </ProductDialogProvider>
         </UserProvider>
       </body>
     </html>

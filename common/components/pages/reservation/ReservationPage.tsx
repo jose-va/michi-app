@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, ViewTransition } from "react";
 import Image from "next/image";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -143,10 +143,13 @@ export function ReservationPage({ hours }: { hours: Hours }) {
     params.set("guests", form.getValues("guests"));
     params.set("step", "2");
 
-    router.replace(`${pathname}?${params.toString()}`);
+    router.replace(`${pathname}?${params.toString()}`, {
+      transitionTypes: ["step-forward"],
+    });
   };
 
-  const goToStep1 = () => router.replace(`${pathname}?step=1`);
+  const goToStep1 = () =>
+    router.replace(`${pathname}?step=1`, { transitionTypes: ["step-back"] });
 
   const selectedDate = form.watch("date");
   const selectedGuests = form.watch("guests");
@@ -224,11 +227,30 @@ export function ReservationPage({ hours }: { hours: Hours }) {
                 id="form-reservation"
                 onSubmit={form.handleSubmit(onSubmit)}
               >
-                {step === "1" ? (
-                  <DateForm form={form} />
-                ) : (
-                  <AvailabilityForm form={form} hours={hours} />
-                )}
+                {/* Solo se anima el contenido del paso; sin tipo (carga
+                    inicial, «Atrás» del navegador) no hay animación. */}
+                <ViewTransition
+                  key={step}
+                  enter={{
+                    "step-forward": "step-forward",
+                    "step-back": "step-back",
+                    default: "none",
+                  }}
+                  exit={{
+                    "step-forward": "step-forward",
+                    "step-back": "step-back",
+                    default: "none",
+                  }}
+                  default="none"
+                >
+                  <div>
+                    {step === "1" ? (
+                      <DateForm form={form} />
+                    ) : (
+                      <AvailabilityForm form={form} hours={hours} />
+                    )}
+                  </div>
+                </ViewTransition>
               </form>
             </Form>
           </div>

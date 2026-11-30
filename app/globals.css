@@ -364,6 +364,67 @@
   will-change: transform;
 }
 
+/* View Transitions de los pasos de la reserva (`?step=1↔2`): las clases las
+   pone `<ViewTransition>` según el `transitionTypes` del router.replace.
+   Salida rápida (120 ms) y entrada algo más lenta (180 ms) tras la salida,
+   con deslizamiento corto de 40 px; total ≈300 ms. Paso adelante: lo viejo
+   sale a la izquierda y lo nuevo entra por la derecha; paso atrás, al revés. */
+::view-transition-old(.step-forward) {
+  --michi-vt-offset: -40px;
+  animation:
+    120ms ease-in both michi-vt-fade reverse,
+    300ms ease-in-out both michi-vt-slide reverse;
+}
+::view-transition-new(.step-forward) {
+  --michi-vt-offset: 40px;
+  animation:
+    180ms ease-out 120ms both michi-vt-fade,
+    300ms ease-in-out both michi-vt-slide;
+}
+::view-transition-old(.step-back) {
+  --michi-vt-offset: 40px;
+  animation:
+    120ms ease-in both michi-vt-fade reverse,
+    300ms ease-in-out both michi-vt-slide reverse;
+}
+::view-transition-new(.step-back) {
+  --michi-vt-offset: -40px;
+  animation:
+    180ms ease-out 120ms both michi-vt-fade,
+    300ms ease-in-out both michi-vt-slide;
+}
+
+@keyframes michi-vt-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes michi-vt-slide {
+  from {
+    translate: var(--michi-vt-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+/* Pasos de la reserva con movimiento reducido: solo fundido, sin
+   desplazamiento. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.step-forward),
+  ::view-transition-old(.step-back) {
+    animation: 120ms ease-in both michi-vt-fade reverse;
+  }
+  ::view-transition-new(.step-forward),
+  ::view-transition-new(.step-back) {
+    animation: 180ms ease-out 120ms both michi-vt-fade;
+  }
+}
+
 /* About fade-in: con movimiento reducido se muestra el texto final
    inmediato, sin aparición ni desplazamiento. */
 @media (prefers-reduced-motion: reduce) {

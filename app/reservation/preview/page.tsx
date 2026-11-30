@@ -8,7 +8,7 @@ import {
 import { UserService } from "@/service/UserService";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 
 export const metadata: Metadata = {
   title: "Gestión de reservas | Panel",
@@ -42,9 +42,28 @@ export default async function ReservationPreview({
           today={today}
           label={formatDayLabel(selected)}
         />
-        <Suspense fallback={<SkeletonCards />} key={selected}>
-          <AdminReservations date={selected} />
-        </Suspense>
+        {/* Solo se anima el listado del día; sin tipo (carga inicial,
+            «Atrás» del navegador, URL directa) no hay animación. */}
+        <ViewTransition
+          key={selected}
+          enter={{
+            "day-forward": "step-forward",
+            "day-back": "step-back",
+            default: "none",
+          }}
+          exit={{
+            "day-forward": "step-forward",
+            "day-back": "step-back",
+            default: "none",
+          }}
+          default="none"
+        >
+          <div>
+            <Suspense fallback={<SkeletonCards />} key={selected}>
+              <AdminReservations date={selected} />
+            </Suspense>
+          </div>
+        </ViewTransition>
       </>
     );
   }

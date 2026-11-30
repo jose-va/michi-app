@@ -15,6 +15,7 @@ import {
 import {
   dateKeyToDate,
   dateToDateKey,
+  getDayTransitionType,
   isPastKey,
   isSundayKey,
   nextOpenKey,
@@ -70,6 +71,7 @@ export default function ReservationDayNavigator({
         ) : (
           <Link
             href={`/reservation/preview?date=${previous}`}
+            transitionTypes={["day-back"]}
             aria-label="Día anterior"
             className={controlClass}
           >
@@ -124,7 +126,9 @@ export default function ReservationDayNavigator({
                   return;
                 }
                 closeAndRefocus();
-                router.push(`/reservation/preview?date=${chosenKey}`);
+                router.push(`/reservation/preview?date=${chosenKey}`, {
+                  transitionTypes: [getDayTransitionType(date, chosenKey)],
+                });
               }}
               disabled={[
                 { before: dateKeyToDate(today) },
@@ -148,6 +152,7 @@ export default function ReservationDayNavigator({
         ) : (
           <Link
             href={`/reservation/preview?date=${next}`}
+            transitionTypes={["day-forward"]}
             aria-label="Día siguiente"
             className={controlClass}
           >

@@ -15,7 +15,15 @@ import ProfileAvatar from "./ProfileAvatar";
 import ProfileHeader from "./ProfileHeader";
 import { User } from "@/common/types/user.types";
 import type { ReactNode } from "react";
-import { useEffect, useRef, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { XIcon } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -28,6 +36,19 @@ import {
   buildProfileTriggerLabel,
   getRolePresentation,
 } from "@/common/utils/profile-identity";
+
+type AfterCloseAction = (opener: HTMLElement | null) => void;
+
+// Permite a una opción del panel cerrarlo y ejecutar algo cuando el cierre
+// termina (p. ej. abrir la ventana de producto sin que choquen los dos focus
+// traps). Fuera del panel, la acción se ejecuta al momento.
+const ProfileSheetContext = createContext<{
+  closeSheetThen: (action: AfterCloseAction) => void;
+}>({ closeSheetThen: (action) => action(null) });
+
+export function useProfileSheet() {
+  return useContext(ProfileSheetContext);
+}
 
 export function SideSheet({
   user,
@@ -51,6 +72,14 @@ export function SideSheet({
   const controllerRef = useRef<LogoutController | null>(null);
   const logoutButtonRef = useRef<HTMLButtonElement>(null);
   const focusAfterFailureRef = useRef(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const afterCloseRef = useRef<AfterCloseAction | null>(null);
+
+  const closeSheetThen = useCallback((action: AfterCloseAction) => {
+    afterCloseRef.current = action;
+    setOpen(false);
+  }, []);
+  const sheetContext = useMemo(() => ({ closeSheetThen }), [closeSheetThen]);
 
   useEffect(() => {
     if (!focusAfterFailureRef.current || isLoggingOut) return;
@@ -82,6 +111,7 @@ export function SideSheet({
       <SheetTrigger asChild>
         <button
           type="button"
+          ref={triggerRef}
           aria-label={buildProfileTriggerLabel(user.name, user.role)}
           className="-mr-2 flex size-11 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none"
         >
@@ -91,6 +121,16 @@ export function SideSheet({
       <SheetContent
         showCloseButton={false}
         className="max-h-screen overflow-hidden"
+        onCloseAutoFocus={(event) => {
+          // Cierre pedido por una opción del panel: el panel ya está
+          // desmontado (sin su focus trap) y la acción recibe el disparador
+          // del perfil para devolverle el foco más tarde.
+          const action = afterCloseRef.current;
+          if (!action) return;
+          afterCloseRef.current = null;
+          event.preventDefault();
+          action(triggerRef.current);
+        }}
         onInteractOutside={(event) => {
           const target = event.target as HTMLElement | null;
           if (
@@ -119,7 +159,9 @@ export function SideSheet({
           <ProfileHeader user={user} />
         </SheetHeader>
         <div className="min-h-0 flex-1 overflow-y-auto px-4">
-          {profileTabs}
+          <ProfileSheetContext.Provider value={sheetContext}>
+            {profileTabs}
+          </ProfileSheetContext.Provider>
         </div>
         <SheetFooter className="shrink-0">
           <Button
