@@ -8,13 +8,8 @@ export const MICHI_LOCATION: LatLng = {
 export const MICHI_ADDRESS =
   "C/ Gutierre Tibón, Santiago Lozano, 8, Local 2, 18011 Granada";
 
-export function getDirectionsUrl(location: LatLng = MICHI_LOCATION): string {
-  return `https://www.google.com/maps/dir/?api=1&destination=${location.lat},${location.lng}`;
-}
-
-export function getPlaceUrl(location: LatLng = MICHI_LOCATION): string {
-  return `https://www.google.com/maps/search/?api=1&query=${location.lat},${location.lng}`;
-}
+// Enlace corto de Google Maps para «Cómo llegar» en /location.
+export const MICHI_DIRECTIONS_URL = "https://maps.app.goo.gl/uzubvbhbkfnazDZv9";
 
 export function getEmbedUrl(location: LatLng = MICHI_LOCATION): string {
   return `https://maps.google.com/maps?q=${location.lat},${location.lng}&z=16&hl=es&output=embed`;

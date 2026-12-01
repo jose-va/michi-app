@@ -1,10 +1,6 @@
 import { Button } from "@/shadcn/components/button";
 import GoogleMaps from "../../ui/location/GoogleMaps";
-import {
-  MICHI_ADDRESS,
-  MICHI_LOCATION,
-  getDirectionsUrl,
-} from "@/common/utils/location";
+import { MICHI_ADDRESS, MICHI_DIRECTIONS_URL } from "@/common/utils/location";
 import Link from "next/link";
 import { Clock, MapPin, Navigation, Phone } from "lucide-react";
 import type { ReactNode } from "react";
@@ -12,13 +8,13 @@ import { montserrat } from "@/app/fonts/font";
 import { getScheduleByService } from "@/common/utils/home-content";
 import { FOOTER_CONTACT } from "@/common/components/layout/footer-links";
 
-const DIRECTIONS_URL = getDirectionsUrl(MICHI_LOCATION);
 const SCHEDULE = getScheduleByService();
 // Mismos datos que el pie; si falta una entrada, se omite su enlace.
 const PHONE_CONTACT = FOOTER_CONTACT.find(({ icon }) => icon === "phone");
 const WHATSAPP_CONTACT = FOOTER_CONTACT.find(({ icon }) => icon === "whatsapp");
+// Sin subrayado en reposo: solo al pasar el ratón o con el foco.
 const CONTACT_LINK =
-  "w-fit text-sm text-zinc-300 underline underline-offset-4 hover:text-white hover:underline focus-visible:text-white focus-visible:underline";
+  "rounded-sm font-medium text-white underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 // Días abreviados + horas: caben en dos columnas incluso a 320 px.
 const SCHEDULE_GRID = "grid grid-cols-[auto_1fr] gap-x-4 gap-y-1";
 const SCHEDULE_TITLE =
@@ -101,7 +97,7 @@ export default function LocationPage({
                   className="btn-michi-glow mt-2 w-fit bg-primary font-semibold hover:bg-primary!"
                 >
                   <a
-                    href={DIRECTIONS_URL}
+                    href={MICHI_DIRECTIONS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -152,11 +148,10 @@ export default function LocationPage({
                 </dl>
                 {SCHEDULE.closed.length > 0 && (
                   <dl className={`mt-1 ${SCHEDULE_GRID}`}>
-                    {SCHEDULE.closed.map(({ days, shortDays, status }) => (
+                    {/* Cerrados con el nombre completo, sin abreviar. */}
+                    {SCHEDULE.closed.map(({ days, status }) => (
                       <div key={days} className="contents">
-                        <dt className="text-sm text-zinc-300">
-                          <ScheduleDays days={days} shortDays={shortDays} />
-                        </dt>
+                        <dt className="text-sm text-zinc-300">{days}</dt>
                         <dd className="text-sm font-semibold text-red-700">
                           {status}
                         </dd>
@@ -174,23 +169,29 @@ export default function LocationPage({
               <div className="flex flex-col gap-1">
                 <h2 className="font-semibold text-white">Contacto</h2>
                 {PHONE_CONTACT && (
-                  <a href={PHONE_CONTACT.href} className={CONTACT_LINK}>
-                    {PHONE_CONTACT.display ?? PHONE_CONTACT.label}
-                  </a>
+                  <p className="text-sm text-zinc-300">
+                    Llámenos al{" "}
+                    <a href={PHONE_CONTACT.href} className={CONTACT_LINK}>
+                      {PHONE_CONTACT.display ?? PHONE_CONTACT.label}
+                    </a>
+                  </p>
                 )}
                 {WHATSAPP_CONTACT && (
-                  <a
-                    href={WHATSAPP_CONTACT.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={CONTACT_LINK}
-                  >
-                    {WHATSAPP_CONTACT.label}
-                    <span className="sr-only">
-                      {" "}
-                      (se abre en una pestaña nueva)
-                    </span>
-                  </a>
+                  <p className="text-sm text-zinc-300">
+                    Contáctenos por{" "}
+                    <a
+                      href={WHATSAPP_CONTACT.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={CONTACT_LINK}
+                    >
+                      {WHATSAPP_CONTACT.label}
+                      <span className="sr-only">
+                        {" "}
+                        (se abre en una pestaña nueva)
+                      </span>
+                    </a>
+                  </p>
                 )}
               </div>
             </div>
