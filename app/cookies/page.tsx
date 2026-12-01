@@ -30,14 +30,13 @@ export default function CookiesPage() {
             <p className="mt-3 leading-relaxed font-normal">
               Este sitio web usa una única cookie propia, llamada token, que es
               técnica y necesaria para mantener tu sesión iniciada con Google.
-              La instala la propia web cuando vuelves de iniciar sesión con
-              Google y dura 7 días desde ese momento o hasta que cierres sesión,
-              lo que ocurra antes. No se usa para analítica ni publicidad.
+              La instala la propia web cuando vuelves de iniciar sesión y dura 
+              7 días desde ese momento o hasta que cierres sesión. 
+              No se usa para analítica ni publicidad.
             </p>
             <p className="mt-3 leading-relaxed font-normal">
-              Además, la web puede guardar en el almacenamiento de la pestaña de
-              tu navegador dos marcas técnicas, michi.auth.pendingLogin y
-              michi.auth.loggedOut, que no son cookies. Solo sirven para
+              Además, la web puede guardar en el almacenamiento del navegador 
+              dos marcas técnicas, que no son cookies. Solo sirven para
               mostrarte el aviso de que has iniciado o cerrado sesión, y solo
               guardan la hora en que se crearon, sin datos personales ni el
               token de sesión.
@@ -45,12 +44,12 @@ export default function CookiesPage() {
             <p className="mt-3 leading-relaxed font-normal">
               Estas marcas se borran en cuanto la web las lee en la siguiente
               carga de la página, o al cerrar la pestaña. Una marca con 10
-              minutos o más de antigüedad se ignora y se borra igualmente en esa
+              minutos o más de antigüedad se ignora y se borra igualmente en la
               siguiente carga o al cerrar la pestaña.
             </p>
             <p className="mt-3 leading-relaxed font-normal">
               Las páginas de inicio y de ubicación muestran un mapa de Google
-              Maps; al cargarlo, Google puede instalar o leer sus propias cookies
+              Maps. Al cargarlo, Google puede instalar o leer sus propias cookies
               en tu navegador, que se rigen por la política de cookies de Google.
             </p>
             <p className="mt-3 leading-relaxed font-normal">

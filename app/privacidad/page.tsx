@@ -21,7 +21,7 @@ export default function PrivacidadPage() {
               Responsable del tratamiento
             </h2>
             <p className="mt-3 leading-relaxed font-normal">
-              El responsable del tratamiento es Michi Sushi Bar, con NIF
+              El responsable del tratamiento es Michi Cafe Sushi Bar, con NIF
               J23882848, domicilio en C. Gutierre Tibón, Santiago Lozano, 8,
               Local 2, 18011 Granada y correo electrónico
               michisushigranada@gmail.com.
@@ -67,8 +67,7 @@ export default function PrivacidadPage() {
             <p className="mt-3 leading-relaxed font-normal">
               Para mantener tu sesión iniciada usamos la cookie técnica token,
               que se conserva en tu navegador durante 7 días como máximo desde
-              que inicias sesión con Google, o hasta que cierres sesión si lo
-              haces antes.
+              que inicias sesión, o hasta que cierres sesión si lo haces antes.
             </p>
           </section>
           <section aria-labelledby="derechos">
@@ -95,20 +94,19 @@ export default function PrivacidadPage() {
             </h2>
             <p className="mt-3 leading-relaxed font-normal">
               Google actúa como proveedor del servicio de autenticación cuando
-              inicias sesión con tu cuenta de Google.
+              inicias sesión con tu cuenta.
             </p>
             <p className="mt-3 leading-relaxed font-normal">
               Las páginas de inicio y de ubicación muestran un mapa de Google
-              Maps; al cargarlo, tu navegador se conecta con los servidores de
+              Maps. Al cargarlo, tu navegador se conecta con los servidores de
               Google, que recibe tu dirección IP y se rige por su propia política
               de privacidad.
             </p>
             <p className="mt-3 leading-relaxed font-normal">
               Con Uber Eats solo compartimos datos de la carta y del catálogo
-              (productos y precios) para mantener actualizada su aplicación. No
-              cedemos datos personales de los usuarios a Uber Eats, salvo que
-              realices pedidos directamente en la plataforma de Uber Eats, que
-              se rige por su propia política de privacidad.
+              para mantener actualizada su aplicación. Noedemos datos personales 
+              de los usuarios a Uber Eats, salvo que realices pedidos directamente 
+              en su plataforma, que se rige por su propia política de privacidad.
             </p>
           </section>
           <section aria-labelledby="seguridad">
@@ -121,11 +119,10 @@ export default function PrivacidadPage() {
             </p>
             <p className="mt-3 leading-relaxed font-normal">
               La cookie de sesión token solo viaja por conexiones cifradas, tanto
-              entre tu navegador y esta web como entre esta web y el servicio
-              que gestiona las cuentas y las reservas, y el código de la página
-              no puede leerla. Las marcas técnicas que la web guarda en la
-              pestaña del navegador para mostrar los avisos de inicio y cierre
-              de sesión solo contienen una hora y no incluyen datos personales.
+              entre tu navegador y la web como con el servicio que gestiona las cuentas 
+              y las reservas. El código de la página no puede leerla. Las marcas técnicas 
+              que la web guarda en la pestaña del navegador para mostrar los avisos de 
+              inicio y cierre de sesión solo contienen una hora y no incluyen datos personales.
             </p>
           </section>
         </div>

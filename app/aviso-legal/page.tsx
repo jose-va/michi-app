@@ -19,7 +19,7 @@ export default function AvisoLegalPage() {
               Identificación del titular
             </h2>
             <p className="mt-3 leading-relaxed font-normal">
-              El titular de este sitio web es Michi Sushi Bar, con NIF
+              El titular de este sitio web es Michi Cafe Sushi Bar, con NIF
               J23882848, domicilio en C. Gutierre Tibón, Santiago Lozano, 8,
               Local 2, 18011 Granada y correo electrónico
               michisushigranada@gmail.com.
@@ -69,7 +69,7 @@ export default function AvisoLegalPage() {
               Responsabilidad
             </h2>
             <p className="mt-3 leading-relaxed font-normal">
-              La información de este sitio web tiene carácter general; Michi
+              La información de este sitio web tiene carácter general. Michi
               Sushi Bar no garantiza que esté siempre actualizada.
             </p>
           </section>
