@@ -70,6 +70,7 @@ Las pruebas TypeScript usan el runner integrado de Node mediante `tsx`: ejecuta 
 - Haz commit y push solo cuando el usuario lo apruebe de forma explícita; nunca por iniciativa propia.
 - Usa Conventional Commits con el formato `tipo: [ÁMBITO]: Descripción en español.` (por ejemplo, `style: [CALENDAR]: Eliminar el doble recuadro del calendario.`). Los tipos habituales son `feat`, `fix`, `style`, `docs`, `refactor`, `test` y `chore`.
 - Un commit por cambio lógico; añade solo los archivos de ese cambio y no incluyas cambios ajenos.
+- Sin línea `Co-Authored-By` ni otras atribuciones de IA en los mensajes de commit.
 - Los tests no se versionan (`.gitignore` ignora `tests/`): no los añadas con `git add -f`.
 
 ## Límites
