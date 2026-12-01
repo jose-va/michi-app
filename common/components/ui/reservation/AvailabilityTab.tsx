@@ -1,57 +1,74 @@
 "use client";
 
+import { Suspense } from "react";
+import { UseFormReturn } from "react-hook-form";
+
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
 } from "@/shadcn/components/tabs";
+import { FormField, FormItem, FormMessage } from "@/shadcn/components/form";
 import { Hours } from "@/common/types/hour.types";
-import HourPreview from "./HourPreview";
 import { ReservationFormValues } from "@/common/types/reservation-form.types";
-import { UseFormReturn } from "react-hook-form";
-import { TimerOff } from "lucide-react";
+import HourSkeleton from "@/common/components/skeletons/HourSkeleton";
+import AvailableHours from "./AvailableHours";
 
+// Las pestañas se ven desde el inicio; solo la rejilla de horas espera a la
+// respuesta (skeleton). `hoursKey` (día-comensales) reinicia el `Suspense`
+// para no mostrar horas antiguas.
 export default function AvailabilityTab({
   form,
-  hours,
+  hoursPromise,
+  hoursKey,
 }: {
   form: UseFormReturn<ReservationFormValues>;
-  hours: Hours;
+  hoursPromise: Promise<Hours>;
+  hoursKey: string;
 }) {
-  const handleHour = (hour: string, location: "INSIDE" | "OUTSIDE") => {
-    form.setValue("startTime", hour);
-    form.setValue("location", location);
-  };
-
   return (
-    <Tabs defaultValue="inside">
-      <TabsList variant="line">
-        <TabsTrigger value="inside">Interior</TabsTrigger>
-        <TabsTrigger value="outside">Terraza</TabsTrigger>
-      </TabsList>
-      <TabsContent value="inside">
-        {hours.insideHours.length > 0 ? (
-          <HourPreview
-            hours={hours.insideHours}
-            selectedHour={form.watch("startTime")}
-            selectHour={(hour) => handleHour(hour, "INSIDE")}
-          />
-        ) : (
-          <span className="text-red-400 flex gap-2 mt-2">No hay horas disponibles<TimerOff className="size-4"/></span>
-        )}
-      </TabsContent>
-      <TabsContent value="outside">
-        {hours.outsideHours.length > 0? (
-          <HourPreview
-            hours={hours.outsideHours}
-            selectedHour={form.watch("startTime")}
-            selectHour={(hour) => handleHour(hour, "OUTSIDE")}
-          />
-        ) : (
-          <span className="text-red-400 flex gap-2 mt-2">No hay horas disponibles<TimerOff  className="size-4"/></span>
-        )}
-      </TabsContent>
-    </Tabs>
+    <FormField
+      control={form.control}
+      name="startTime"
+      render={({ field }) => {
+        const handleHour = (hour: string, location: "INSIDE" | "OUTSIDE") => {
+          field.onChange(hour);
+          form.setValue("location", location);
+        };
+
+        return (
+          <FormItem className="gap-0">
+            <Tabs defaultValue="inside">
+              <TabsList variant="line">
+                <TabsTrigger value="inside">Interior</TabsTrigger>
+                <TabsTrigger value="outside">Terraza</TabsTrigger>
+              </TabsList>
+              <TabsContent value="inside">
+                <Suspense key={hoursKey} fallback={<HourSkeleton />}>
+                  <AvailableHours
+                    hoursPromise={hoursPromise}
+                    location="INSIDE"
+                    selectedHour={field.value}
+                    selectHour={(hour) => handleHour(hour, "INSIDE")}
+                  />
+                </Suspense>
+              </TabsContent>
+              <TabsContent value="outside">
+                <Suspense key={hoursKey} fallback={<HourSkeleton />}>
+                  <AvailableHours
+                    hoursPromise={hoursPromise}
+                    location="OUTSIDE"
+                    selectedHour={field.value}
+                    selectHour={(hour) => handleHour(hour, "OUTSIDE")}
+                  />
+                </Suspense>
+              </TabsContent>
+            </Tabs>
+            <FormMessage className="mt-3" />
+          </FormItem>
+        );
+      }}
+    />
   );
 }

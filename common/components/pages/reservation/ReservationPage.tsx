@@ -24,6 +24,8 @@ import { toReservationDateKey } from "@/common/utils/reservation-day";
 import { normalizeUserKey } from "@/common/utils/profile-reservations";
 import { useUser } from "../../provider/UserProvider";
 import { Hours } from "@/common/types/hour.types";
+import { useLoadedHours } from "@/common/hooks/use-loaded-hours";
+import { getHoursKey } from "@/common/utils/reservation-hours";
 
 const SIDE_IMAGE_SRC = "/images/2326ceaf-1ded-46d3-b174-c7c6cfe55ed6.webp";
 const SIDE_IMAGE_ALT = "Local Michi Sushi Granada";
@@ -44,7 +46,11 @@ const getDefaultDate = () => {
   return today.getDay() === 0 ? addDays(today, 1) : today;
 };
 
-export function ReservationPage({ hours }: { hours: Hours }) {
+export function ReservationPage({
+  hoursPromise,
+}: {
+  hoursPromise: Promise<Hours>;
+}) {
   const user = useUser();
   const pathname = usePathname();
   const router = useRouter();
@@ -53,6 +59,12 @@ export function ReservationPage({ hours }: { hours: Hours }) {
 
   const step: "1" | "2" = searchParams.get("step") === "2" ? "2" : "1";
   const copy = STEP_COPY[step];
+  const hoursKey = getHoursKey(
+    searchParams.get("date"),
+    searchParams.get("guests"),
+  );
+  // «Confirmar reserva» espera a que lleguen las horas.
+  const hoursLoading = useLoadedHours(hoursPromise) === null;
 
   const form = useForm<ReservationFormValues>({
     resolver: zodResolver(formSchema),
@@ -247,7 +259,11 @@ export function ReservationPage({ hours }: { hours: Hours }) {
                     {step === "1" ? (
                       <DateForm form={form} />
                     ) : (
-                      <AvailabilityForm form={form} hours={hours} />
+                      <AvailabilityForm
+                    form={form}
+                    hoursPromise={hoursPromise}
+                    hoursKey={hoursKey}
+                  />
                     )}
                   </div>
                 </ViewTransition>
@@ -272,7 +288,7 @@ export function ReservationPage({ hours }: { hours: Hours }) {
               <Button
                 type="submit"
                 form="form-reservation"
-                disabled={isSubmitting}
+                disabled={isSubmitting || hoursLoading}
                 aria-busy={isSubmitting}
                 className="bg-primary hover:bg-primary! w-full hover:brightness-110 md:w-auto"
               >

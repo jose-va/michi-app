@@ -13,6 +13,10 @@ import { getReservationForEdit } from "@/lib/server-actions";
 import type { GetReservationForEditResult } from "@/lib/server-actions";
 import { UserService } from "@/service/UserService";
 import { ReservationService } from "@/service/ReservationService";
+import {
+  EMPTY_HOURS,
+  shouldRequestHours,
+} from "@/common/utils/reservation-hours";
 import { EditReservationPage } from "@/common/components/pages/reservation/EditReservationPage";
 import { Metadata } from "next";
 
@@ -132,12 +136,13 @@ export default async function EditReservationRoute({
   }
 
   // Misma obtención de horas que la creación (RF-6): solo con día y
-  // comensales del segundo paso; si no, lista vacía.
+  // comensales del segundo paso; si no, lista vacía. Sin await: el
+  // formulario se pinta al instante y solo la lista de horas espera.
   const { date, guests, step } = params;
-  const hours =
-    step === "2" && date && guests
-      ? await ReservationService.getAvailableHours(date, guests)
-      : { insideHours: [], outsideHours: [] };
+  const hoursPromise =
+    shouldRequestHours({ step, date, guests }) && date && guests
+      ? ReservationService.getAvailableHours(date, guests)
+      : Promise.resolve(EMPTY_HOURS);
 
   const isAdmin = profile?.role === "ROLE_ADMIN";
 
@@ -145,7 +150,7 @@ export default async function EditReservationRoute({
     <EditReservationPage
       reservation={result.reservation}
       isAdmin={isAdmin}
-      hours={hours}
+      hoursPromise={hoursPromise}
     />
   );
 }

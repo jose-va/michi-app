@@ -47,7 +47,18 @@ export type ReservationEditOverrides = {
   fetcher?: typeof fetch;
 };
 
+export type GetAvailableHoursOverrides = {
+  fetcher?: typeof fetch;
+  baseUrl?: string;
+  timeoutMs?: number;
+};
+
 const ADMIN_ROLE = "ROLE_ADMIN";
+
+// Límite de la consulta de horas: si el backend tarda más, se muestran
+// listas vacías en lugar de dejar el skeleton indefinidamente.
+const HOURS_TIMEOUT_MS = 5000;
+const HOURS_TIMEOUT = Symbol("hours-timeout");
 
 // Identificadores del backend para la modificación (RNF-5: se conservan en
 // inglés tal cual y solo se usan para la lógica, nunca se muestran).
@@ -131,12 +142,32 @@ export class ReservationService {
     }
   }
 
-  static async getAvailableHours(date: string, guests: string): Promise<Hours> {
-    try {
-      const params = new URLSearchParams({ date, guests });
-      const response = await fetch(
-        `${this.baseUrl}/reservations/hours?${params}`,
-        { method: "GET", cache: "no-store" }
+  static async getAvailableHours(
+    date: string,
+    guests: string,
+    overrides?: GetAvailableHoursOverrides,
+  ): Promise<Hours> {
+    // Se resuelve en el momento de la llamada (los tests sustituyen `fetch`).
+    const fetcher = overrides?.fetcher ?? fetch;
+    const timeoutMs = overrides?.timeoutMs ?? HOURS_TIMEOUT_MS;
+    const baseUrl = overrides?.baseUrl ?? this.baseUrl;
+    const params = new URLSearchParams({ date, guests });
+
+    // Límite de 5 s (mismo patrón que `getProfile`): al agotarse se aborta
+    // la petición y se devuelven listas vacías («No hay horas disponibles»).
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const limit = new Promise<typeof HOURS_TIMEOUT>((resolve) => {
+      timer = setTimeout(() => {
+        controller.abort();
+        resolve(HOURS_TIMEOUT);
+      }, timeoutMs);
+    });
+
+    const request = async (): Promise<Hours> => {
+      const response = await fetcher(
+        `${baseUrl}/reservations/hours?${params}`,
+        { method: "GET", cache: "no-store", signal: controller.signal }
       );
 
       if (!response.ok) {
@@ -144,9 +175,20 @@ export class ReservationService {
       }
 
       return await response.json();
+    };
+
+    try {
+      const result = await Promise.race([request(), limit]);
+      if (result === HOURS_TIMEOUT) {
+        console.error("Error al obtener disponibilidad: tiempo agotado");
+        return { insideHours: [], outsideHours: [] };
+      }
+      return result;
     } catch (error) {
       console.error("Error al obtener disponibilidad: ", error);
       return { insideHours: [], outsideHours: [] };
+    } finally {
+      clearTimeout(timer);
     }
   }
 

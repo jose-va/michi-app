@@ -20,14 +20,26 @@ import { UseFormReturn } from "react-hook-form";
 import AvailabilityTab from "../../ui/reservation/AvailabilityTab";
 import { Hours } from "@/common/types/hour.types";
 
-export default function AvailabilityForm({ form, hours }: { form: UseFormReturn<ReservationFormValues>, hours: Hours }) {
+export default function AvailabilityForm({
+  form,
+  hoursPromise,
+  hoursKey,
+}: {
+  form: UseFormReturn<ReservationFormValues>;
+  hoursPromise: Promise<Hours>;
+  hoursKey: string;
+}) {
   const [hasAllergy, setHasAllergy] = useState(
     () => Boolean(form.getValues("observations")),
   );
 
   return (
     <div className="flex flex-col gap-3">
-      <AvailabilityTab form={form} hours= {hours}/>
+      <AvailabilityTab
+        form={form}
+        hoursPromise={hoursPromise}
+        hoursKey={hoursKey}
+      />
       <Separator />
       <FormField
         control={form.control}

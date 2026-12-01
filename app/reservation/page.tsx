@@ -1,5 +1,9 @@
 import { ReservationPage } from "@/common/components/pages/reservation/ReservationPage";
 import { ReservationService } from "@/service/ReservationService";
+import {
+  EMPTY_HOURS,
+  shouldRequestHours,
+} from "@/common/utils/reservation-hours";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -15,14 +19,16 @@ export default async function ReservationDashboard({
 }) {
   const { date, guests, step } = await searchParams;
 
-  const hours =
-    step === "2" && date && guests
-      ? await ReservationService.getAvailableHours(date, guests)
-      : { insideHours: [], outsideHours: [] };
+  // Sin await: el formulario se pinta al instante y solo la lista de horas
+  // espera (Suspense + `use()` en el cliente, con skeleton).
+  const hoursPromise =
+    shouldRequestHours({ step, date, guests }) && date && guests
+      ? ReservationService.getAvailableHours(date, guests)
+      : Promise.resolve(EMPTY_HOURS);
 
   return (
     <div  className="flex flex-col gap-4">
-      <ReservationPage hours={hours} />
+      <ReservationPage hoursPromise={hoursPromise} />
     </div>
   )
 }

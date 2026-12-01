@@ -34,6 +34,8 @@ import {
   type UpdateErrorStatus,
 } from "@/common/utils/reservation-edit";
 import { buildEditWhatsappUrl } from "@/common/utils/whatsapp-contact";
+import { useLoadedHours } from "@/common/hooks/use-loaded-hours";
+import { getHoursKey } from "@/common/utils/reservation-hours";
 
 // El local cierra los domingos: si hoy es domingo, se propone el lunes
 // (igual que en la creación; solo se usa cuando la reserva no trae día).
@@ -64,11 +66,11 @@ const SIDE_IMAGE_ALT = "Plato de sushi de Michi Sushi Granada";
 export function EditReservationPage({
   reservation,
   isAdmin,
-  hours,
+  hoursPromise,
 }: {
   reservation: Reservation;
   isAdmin: boolean;
-  hours: Hours;
+  hoursPromise: Promise<Hours>;
 }) {
   const user = useUser();
   const pathname = usePathname();
@@ -83,6 +85,14 @@ export function EditReservationPage({
   const step: "1" | "2" = searchParams.get("step") === "2" ? "2" : "1";
   const copy = STEP_COPY[step];
   const [imageFailed, setImageFailed] = useState(false);
+  const hoursKey = getHoursKey(
+    searchParams.get("date"),
+    searchParams.get("guests"),
+  );
+  // Horas resueltas (`null` mientras cargan): «Guardar cambios» espera a
+  // que lleguen y la limpieza de RF-20 se hace con ellas.
+  const loadedHours = useLoadedHours(hoursPromise);
+  const hoursLoading = loadedHours === null;
 
   const initial = buildEditInitialValues(
     reservation,
@@ -117,12 +127,13 @@ export function EditReservationPage({
   const selectedStartTime = form.watch("startTime");
   useEffect(() => {
     if (
+      loadedHours !== null &&
       selectedStartTime !== "" &&
-      !isEditHourStillAvailable(hours, selectedStartTime)
+      !isEditHourStillAvailable(loadedHours, selectedStartTime)
     ) {
       form.setValue("startTime", "");
     }
-  }, [hours, selectedStartTime, form]);
+  }, [loadedHours, selectedStartTime, form]);
 
   const onSubmit = async (data: ReservationFormValues) => {
     const loadingId = toast.loading("Modificando su reserva…");
@@ -320,7 +331,11 @@ export function EditReservationPage({
                 {step === "1" ? (
                   <DateForm form={form} />
                 ) : (
-                  <AvailabilityForm form={form} hours={hours} />
+                  <AvailabilityForm
+                    form={form}
+                    hoursPromise={hoursPromise}
+                    hoursKey={hoursKey}
+                  />
                 )}
               </form>
             </Form>
@@ -343,7 +358,7 @@ export function EditReservationPage({
               <Button
                 type="submit"
                 form="form-reservation-edit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || hoursLoading}
                 aria-busy={isSubmitting}
                 className="bg-primary hover:bg-primary! w-full hover:brightness-110 md:w-auto"
               >
