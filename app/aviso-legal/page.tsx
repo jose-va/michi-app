@@ -31,7 +31,7 @@ export default function AvisoLegalPage() {
             </h2>
             <p className="mt-3 leading-relaxed font-normal">
               Este sitio web ofrece información sobre la carta, la ubicación y
-              las reservas de Michi Sushi Granada.
+              las reservas de Michi Sushi Bar.
             </p>
           </section>
           <section aria-labelledby="condiciones">
