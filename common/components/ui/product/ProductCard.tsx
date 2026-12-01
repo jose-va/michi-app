@@ -9,11 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/shadcn/components/card";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/shadcn/components/tooltip";
+import TapTooltip from "@/common/components/ui/TapTooltip";
 import { Badge } from "@/shadcn/components/badge";
 import Image from "next/image";
 import { BadgeCheck } from "lucide-react";
@@ -47,16 +43,13 @@ export default function ProductCard({
     user?.role === "ROLE_USER" ? user.favoriteProducts : [];
   const isFeatured = normalizeFeatured(product.featured);
   const featuredIcon = (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <BadgeCheck
-          role="img"
-          aria-label="Producto destacado"
-          className="size-6 text-yellow-400 stroke-[2.5]"
-        />
-      </TooltipTrigger>
-      <TooltipContent>Producto destacado</TooltipContent>
-    </Tooltip>
+    <TapTooltip content="Producto destacado">
+      <BadgeCheck
+        role="img"
+        aria-label="Producto destacado"
+        className="size-6 text-yellow-400 stroke-[2.5]"
+      />
+    </TapTooltip>
   );
   const formatted = formatPriceES(product.price);
   const priceBadge = () =>
@@ -155,19 +148,18 @@ export default function ProductCard({
           {product.allergens?.length ? (
             <div className="flex min-h-[25px] items-center gap-1">
               {product.allergens.map((allergen) => (
-                <Tooltip key={allergen}>
-                  <TooltipTrigger asChild>
-                    <Image
-                      src={getAllergenIcon(allergen)}
-                      alt={allergen}
-                      width={25}
-                      height={25}
-                    />
-                  </TooltipTrigger>
-                  <TooltipContent className="capitalize">
-                    {getAllergenTitle(allergen)}
-                  </TooltipContent>
-                </Tooltip>
+                <TapTooltip
+                  key={allergen}
+                  content={getAllergenTitle(allergen)}
+                  contentClassName="capitalize"
+                >
+                  <Image
+                    src={getAllergenIcon(allergen)}
+                    alt={allergen}
+                    width={25}
+                    height={25}
+                  />
+                </TapTooltip>
               ))}
             </div>
           ) : (

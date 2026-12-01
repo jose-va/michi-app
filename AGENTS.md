@@ -41,6 +41,7 @@ Las pruebas TypeScript usan el runner integrado de Node mediante `tsx`: ejecuta 
 - Avisos con Sonner 2.0.8 en tema oscuro fijo, sin `next-themes`; el `<Toaster>` se monta en `app/layout.tsx` antes de `UserProvider`.
 - Paneles `Sheet`: `showCloseButton={false}` y, como primer hijo, un botón propio «Cerrar panel».
 - La inicial y el rol salen solo de `common/utils/profile-identity.ts` (`getInitial`, `getRolePresentation`); solo `ROLE_ADMIN` es admin y esa lógica no se duplica en componentes.
+- Tooltips con trigger táctil: usa `TapTooltip` (`common/components/ui/TapTooltip.tsx`); el `Tooltip` de Radix sin controlar se cierra con el clic que sigue al toque. En iconos que ejecutan una acción, `Tooltip` normal y el toque ejecuta.
 - View Transitions activas (`experimental.viewTransition`): usa `<ViewTransition>` de `react` con `default="none"` y `transitionTypes` explícitos en `router.push/replace`; CSS en `app/globals.css` con regla de movimiento reducido.
 
 ## Reglas de dominio / trampas conocidas
