@@ -332,23 +332,7 @@
   }
 }
 
-/* Insignia flotante home: vaivén vertical suave. */
-@keyframes subtle-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.animate-float {
-  animation: subtle-float 3s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Sello home: más dinamismo que las estrellas (traslación + giro + escala). */
+/* Sello home: vaivén con traslación + giro + escala. */
 @keyframes subtle-float-strong {
   0%,
   100% {
@@ -432,9 +416,6 @@
     animation: none;
   }
   .animate-fade-in-up {
-    animation: none;
-  }
-  .animate-float {
     animation: none;
   }
   .animate-float-badge {

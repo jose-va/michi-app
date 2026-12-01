@@ -11,19 +11,20 @@ import {
 // Contraste: texto blanco/zinc sobre fondo oscuro (≥4,5:1, RNF-7).
 // Spec 004 T10 (RF-4): junto al literal intacto de valoración, 5 estrellas
 // globales solo visuales (ocultas a lectores salvo la etiqueta con la
-// puntuación) en tono claro sobre fondo oscuro (≥4,5:1, RNF-7), intactas
-// sin mover ni cambiar color.
+// puntuación) en tono claro sobre fondo oscuro (≥4,5:1, RNF-7), sin cambiar
+// color. Desde el /feature del 1 dic 2026 las estrellas no se animan.
 // Spec 004 T11 (RF-4, RF-5 recortado): cada reseña muestra además el avatar
 // del autor y sus fotos adjuntas cuando Google los devuelve, con textos
 // alternativos accesibles y omisión limpia si ausentan o fallan (sin huecos
 // ni cambios de orden, sin desbordamiento a 320 px); el bloque
 // «Datos de Google» solo lista dirección, teléfono y editorial
 // disponibles, más nombre solo si difiere.
-// Spec 004 T13 (RF-15): el fondo completo de la sección usa el mismo
-// degradado de la cabecera de ubicación; las tarjetas internas quedan
-// intactas. El objetivo de contraste se mantiene en 4,5:1; si la medición
-// real en la cola transparente queda por debajo, se declara como riesgo
-// sin recortar contenido (RNF-7).
+// Spec 004 T13 (RF-15), sustituido por el /feature del 1 dic 2026: la
+// sección ya no usa el degradado de la cabecera, sino un velo fijo
+// bg-black/20 + backdrop-blur-md con borde completo; las tarjetas internas
+// quedan intactas. El objetivo de contraste se mantiene en 4,5:1; si la
+// medición real sobre zonas claras de la foto queda por debajo, se declara
+// como riesgo sin recortar contenido (RNF-7).
 export default function ReviewsSection({
   view,
 }: {
@@ -34,7 +35,7 @@ export default function ReviewsSection({
   return (
     <section
       aria-labelledby="reviews-heading"
-      className="mx-auto mb-6 flex w-full max-w-6xl flex-col gap-5 rounded-lg border border-white/10 border-b-0 bg-linear-to-b from-black/60 via-black/40 via-80% to-transparent px-4 py-8 backdrop-blur-md md:mb-8 md:px-6"
+      className="mx-auto mb-6 flex w-full max-w-6xl flex-col gap-5 rounded-lg border border-white/10 bg-black/20 px-4 py-8 backdrop-blur-md md:mb-8 md:px-6"
     >
       <div className="flex flex-col gap-2">
         <h2
@@ -50,7 +51,7 @@ export default function ReviewsSection({
               <span
                 role="img"
                 aria-label={`Valoración: ${view.ratingValue} de 5 estrellas`}
-                className="inline-block animate-float"
+                className="inline-block"
               >
                 <span aria-hidden="true">
                   {"⭐".repeat(5)}
