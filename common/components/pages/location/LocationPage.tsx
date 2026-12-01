@@ -4,16 +4,43 @@ import {
   MICHI_ADDRESS,
   MICHI_LOCATION,
   getDirectionsUrl,
-  getPlaceUrl,
 } from "@/common/utils/location";
 import Link from "next/link";
-import { Clock, MapPin, Navigation } from "lucide-react";
+import { Clock, MapPin, Navigation, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 import { montserrat } from "@/app/fonts/font";
-import { getDetailedScheduleRows } from "@/common/utils/home-content";
+import { getScheduleByService } from "@/common/utils/home-content";
+import { FOOTER_CONTACT } from "@/common/components/layout/footer-links";
 
 const DIRECTIONS_URL = getDirectionsUrl(MICHI_LOCATION);
-const PLACE_URL = getPlaceUrl(MICHI_LOCATION);
+const SCHEDULE = getScheduleByService();
+// Mismos datos que el pie; si falta una entrada, se omite su enlace.
+const PHONE_CONTACT = FOOTER_CONTACT.find(({ icon }) => icon === "phone");
+const WHATSAPP_CONTACT = FOOTER_CONTACT.find(({ icon }) => icon === "whatsapp");
+const CONTACT_LINK =
+  "w-fit text-sm text-zinc-300 underline underline-offset-4 hover:text-white hover:underline focus-visible:text-white focus-visible:underline";
+// Días abreviados + horas: caben en dos columnas incluso a 320 px.
+const SCHEDULE_GRID = "grid grid-cols-[auto_1fr] gap-x-4 gap-y-1";
+const SCHEDULE_TITLE =
+  "text-xs font-medium tracking-wide text-zinc-400 uppercase";
+const SCHEDULE_TIME =
+  "text-michi-aqua text-sm font-medium whitespace-nowrap tabular-nums";
+
+// Días abreviados a la vista; el nombre completo, para lectores de pantalla.
+function ScheduleDays({
+  days,
+  shortDays,
+}: {
+  days: string;
+  shortDays: string;
+}) {
+  return (
+    <>
+      <span aria-hidden="true">{shortDays}</span>
+      <span className="sr-only">{days}</span>
+    </>
+  );
+}
 
 // Spec 004 T7 — Ranura opcional para la sección inferior de reseñas
 // (RF-3, RF-11): se renderiza como hermana DESPUÉS de la sección 003,
@@ -68,18 +95,23 @@ export default function LocationPage({
               <div className="flex flex-col gap-1">
                 <h2 className="font-semibold text-white">Dirección</h2>
                 <p className="text-sm text-zinc-300">{MICHI_ADDRESS}</p>
-                <a
-                  href={PLACE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-zinc-300 underline underline-offset-4 hover:text-white hover:underline focus-visible:text-white focus-visible:underline"
+                <Button
+                  asChild
+                  size="lg"
+                  className="btn-michi-glow mt-2 w-fit bg-primary font-semibold hover:bg-primary!"
                 >
-                  Ver ubicación en Google Maps
-                  <span className="sr-only">
-                    {" "}
-                    (se abre en una pestaña nueva)
-                  </span>
-                </a>
+                  <a
+                    href={DIRECTIONS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Navigation className="size-4" aria-hidden="true" />
+                    Cómo llegar
+                    <span className="sr-only">
+                      (se abre en una pestaña nueva)
+                    </span>
+                  </a>
+                </Button>
               </div>
             </div>
 
@@ -87,64 +119,89 @@ export default function LocationPage({
               <div className="bg-michi-aqua/15 text-michi-aqua flex size-10 shrink-0 items-center justify-center rounded-full">
                 <Clock className="size-5" aria-hidden="true" />
               </div>
-              <div className="flex w-full flex-col gap-2">
+              <div className="flex min-w-0 flex-col gap-2">
                 <h2 className="font-semibold text-white">Horario</h2>
-                {getDetailedScheduleRows().map(({ days, services, status }) => (
-                  <div
-                    key={days}
-                    className="flex flex-col text-sm text-zinc-300"
-                  >
-                    <span>{days}</span>
-                    {status ? (
-                      <span className="font-semibold text-red-700">
-                        {status}
-                      </span>
-                    ) : (
-                      services.map(({ label, time }) => (
-                        <span key={label} className="text-michi-aqua font-medium text-sm">
-                          <span className="font-medium text-white">
-                            {(label === "Comida" || label === "Cena") && (
-                              <span aria-hidden="true">🍣 </span>
-                            )}
-                            {label === "Desayuno" && (
-                              <span aria-hidden="true">☕ </span>
-                            )}
-                            {label}{" "}
+                <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h3 className={SCHEDULE_TITLE}>{SCHEDULE.breakfast.title}</h3>
+                  {SCHEDULE.breakfast.rows.map(({ days, shortDays, time }) => (
+                    <p key={days} className="text-sm text-zinc-300">
+                      <ScheduleDays days={days} shortDays={shortDays} />
+                      <span aria-hidden="true"> · </span>
+                      <span className={SCHEDULE_TIME}>{time}</span>
+                    </p>
+                  ))}
+                </div>
+                <h3 className={`mt-1 ${SCHEDULE_TITLE}`}>
+                  {SCHEDULE.sushiBar.title}
+                </h3>
+                <dl className={SCHEDULE_GRID}>
+                  {SCHEDULE.sushiBar.rows.map(({ days, shortDays, services }) => (
+                    <div key={days} className="contents">
+                      <dt className="text-sm text-zinc-300">
+                        <ScheduleDays days={days} shortDays={shortDays} />
+                      </dt>
+                      <dd className="flex flex-col">
+                        {services.map(({ time }) => (
+                          <span key={time} className={SCHEDULE_TIME}>
+                            {time}
                           </span>
-                          {time}
-                        </span>
-                      ))
-                    )}
-                  </div>
-                ))}
+                        ))}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                {SCHEDULE.closed.length > 0 && (
+                  <dl className={`mt-1 ${SCHEDULE_GRID}`}>
+                    {SCHEDULE.closed.map(({ days, shortDays, status }) => (
+                      <div key={days} className="contents">
+                        <dt className="text-sm text-zinc-300">
+                          <ScheduleDays days={days} shortDays={shortDays} />
+                        </dt>
+                        <dd className="text-sm font-semibold text-red-700">
+                          {status}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
               </div>
             </div>
 
-            <div className="mt-auto flex flex-col gap-3">
+            <div className="flex gap-4">
+              <div className="bg-michi-aqua/15 text-michi-aqua flex size-10 shrink-0 items-center justify-center rounded-full">
+                <Phone className="size-5" aria-hidden="true" />
+              </div>
+              <div className="flex flex-col gap-1">
+                <h2 className="font-semibold text-white">Contacto</h2>
+                {PHONE_CONTACT && (
+                  <a href={PHONE_CONTACT.href} className={CONTACT_LINK}>
+                    {PHONE_CONTACT.display ?? PHONE_CONTACT.label}
+                  </a>
+                )}
+                {WHATSAPP_CONTACT && (
+                  <a
+                    href={WHATSAPP_CONTACT.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={CONTACT_LINK}
+                  >
+                    {WHATSAPP_CONTACT.label}
+                    <span className="sr-only">
+                      {" "}
+                      (se abre en una pestaña nueva)
+                    </span>
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-auto flex flex-col">
               <Button
                 asChild
                 size="lg"
-                className="bg-primary font-semibold hover:bg-primary! hover:brightness-110"
+                className="btn-michi-glow bg-primary font-semibold hover:bg-primary!"
               >
                 <Link href="/reservation">Reserva ahora</Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="bg-transparent text-white"
-              >
-                <a
-                  href={DIRECTIONS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Navigation className="size-4" aria-hidden="true" />
-                  Cómo llegar
-                  <span className="sr-only">
-                    (se abre en una pestaña nueva)
-                  </span>
-                </a>
               </Button>
             </div>
           </aside>

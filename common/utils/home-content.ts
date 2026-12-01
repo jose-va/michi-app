@@ -115,10 +115,35 @@ export interface CompactScheduleRow {
   hours: string;
 }
 
-interface ScheduleDay {
+export interface ScheduleDay {
   days: string;
   meals?: Partial<Record<MealKey, string>>;
   status?: string;
+}
+
+/** `days` es el nombre completo (lectores de pantalla); `shortDays`, el visible. */
+export interface BreakfastScheduleRow {
+  days: string;
+  shortDays: string;
+  time: string;
+}
+
+export interface SushiBarScheduleRow {
+  days: string;
+  shortDays: string;
+  services: { label: string; time: string }[];
+}
+
+export interface ClosedScheduleRow {
+  days: string;
+  shortDays: string;
+  status: string;
+}
+
+export interface ScheduleByService {
+  breakfast: { title: string; rows: BreakfastScheduleRow[] };
+  sushiBar: { title: string; rows: SushiBarScheduleRow[] };
+  closed: ClosedScheduleRow[];
 }
 
 function scheduleDays(): ScheduleDay[] {
@@ -144,6 +169,103 @@ export function getDetailedScheduleRows(): DetailedScheduleRow[] {
     services: mealEntries(day),
     status: day.status,
   }));
+}
+
+const WEEK_DAYS = [
+  "Lunes",
+  "Martes",
+  "Miércoles",
+  "Jueves",
+  "Viernes",
+  "Sábado",
+  "Domingo",
+] as const;
+
+const DAY_ABBREVIATIONS: Record<string, string> = {
+  Lunes: "Lun",
+  Martes: "Mar",
+  Miércoles: "Mié",
+  Jueves: "Jue",
+  Viernes: "Vie",
+  Sábado: "Sáb",
+  Domingo: "Dom",
+};
+
+/** «Martes a Sábado» → «Mar – Sáb»; «Lunes» → «Lun»; otro texto, intacto. */
+export function abbreviateDays(days: string): string {
+  return days
+    .split(" a ")
+    .map((part) => DAY_ABBREVIATIONS[part.trim()] ?? part.trim())
+    .join(" – ");
+}
+
+/** «Martes a Sábado» → { start: "Martes", end: "Sábado" }; «Lunes» → ambos «Lunes». */
+function dayRange(days: string): { start: string; end: string } {
+  const [start, end = start] = days.split(" a ").map((part) => part.trim());
+  return { start, end };
+}
+
+function isNextDay(previousEnd: string, nextStart: string): boolean {
+  const index = WEEK_DAYS.indexOf(previousEnd as (typeof WEEK_DAYS)[number]);
+  return index >= 0 && WEEK_DAYS[index + 1] === nextStart;
+}
+
+/**
+ * Horario agrupado por servicio (/location): desayunos fusionando días
+ * consecutivos con la misma hora, sushi bar (Comida/Cena) por día y días
+ * cerrados aparte; cada fila lleva además los días abreviados. `days` es inyectable para las pruebas.
+ */
+export function getScheduleByService(
+  days: ScheduleDay[] = scheduleDays(),
+): ScheduleByService {
+  const breakfastRows: { start: string; end: string; time: string }[] = [];
+  const sushiBarRows: SushiBarScheduleRow[] = [];
+  const closed: ClosedScheduleRow[] = [];
+
+  for (const day of days) {
+    if (day.status) {
+      closed.push({
+        days: day.days,
+        shortDays: abbreviateDays(day.days),
+        status: day.status,
+      });
+      continue;
+    }
+
+    const breakfast = day.meals?.breakfast;
+    if (breakfast) {
+      const { start, end } = dayRange(day.days);
+      const last = breakfastRows.at(-1);
+      if (last && last.time === breakfast && isNextDay(last.end, start)) {
+        last.end = end;
+      } else {
+        breakfastRows.push({ start, end, time: breakfast });
+      }
+    }
+
+    const services = mealEntries(day).filter(
+      ({ label }) => label !== MEAL_LABELS.breakfast,
+    );
+    if (services.length > 0) {
+      sushiBarRows.push({
+        days: day.days,
+        shortDays: abbreviateDays(day.days),
+        services,
+      });
+    }
+  }
+
+  return {
+    breakfast: {
+      title: "Desayunos",
+      rows: breakfastRows.map(({ start, end, time }) => {
+        const days = start === end ? start : `${start} a ${end}`;
+        return { days, shortDays: abbreviateDays(days), time };
+      }),
+    },
+    sushiBar: { title: "Sushi bar", rows: sushiBarRows },
+    closed,
+  };
 }
 
 function compactHours(day: ScheduleDay): string {

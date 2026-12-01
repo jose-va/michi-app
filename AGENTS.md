@@ -38,6 +38,7 @@ Las pruebas TypeScript usan el runner integrado de Node mediante `tsx`: ejecuta 
 - Reutiliza los tipos de `common/types/` y los servicios existentes para llamadas al backend; evita duplicar lógica de API en componentes.
 - Tipografías en `app/fonts/font.ts` (Montserrat global, Geist en nav, Sigokae/Century Gothic editoriales); textos sobre fondo oscuro: `font-normal` (400) en cuerpo base, `font-medium` (500) en `text-xs/sm` atenuados; nunca `font-light`/`font-extralight` en texto funcional (lema italic y decorativos exentos).
 - CTA primario de las secciones de home: `.btn-michi-primary` en `app/globals.css` (pill sake, elevación hover, focus-ring y flecha `ArrowRight` con `group-hover`); solo secciones, sin duplicar el `className` largo.
+- Botones primarios de páginas internas (no home): `bg-primary` + `.btn-michi-glow` (`app/globals.css`: halo, elevación al hover y movimiento reducido); `.btn-michi-primary` sigue reservado a las secciones de home.
 - Avisos con Sonner 2.0.8 en tema oscuro fijo, sin `next-themes`; el `<Toaster>` se monta en `app/layout.tsx` antes de `UserProvider`.
 - Paneles `Sheet`: `showCloseButton={false}` y, como primer hijo, un botón propio «Cerrar panel».
 - La inicial y el rol salen solo de `common/utils/profile-identity.ts` (`getInitial`, `getRolePresentation`); solo `ROLE_ADMIN` es admin y esa lógica no se duplica en componentes.
