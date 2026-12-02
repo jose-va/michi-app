@@ -12,7 +12,7 @@ import {
 import TapTooltip from "@/common/components/ui/TapTooltip";
 import { Badge } from "@/shadcn/components/badge";
 import Image from "next/image";
-import { BadgeCheck } from "lucide-react";
+import { Crown} from "lucide-react";
 import { normalizeFeatured } from "@/common/utils/product-featured";
 import { useState } from "react";
 import {
@@ -44,11 +44,16 @@ export default function ProductCard({
   const isFeatured = normalizeFeatured(product.featured);
   const featuredIcon = (
     <TapTooltip content="Producto destacado">
-      <BadgeCheck
-        role="img"
-        aria-label="Producto destacado"
-        className="size-6 text-yellow-400 stroke-[2.5]"
-      />
+      <span
+        title="Producto destacado"
+        className="inline-flex size-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-100 to-amber-300/90 text-amber-800 shadow-sm ring-1 ring-amber-400/70 backdrop-blur-md"
+      >
+        <Crown
+          role="img"
+          aria-label="Producto destacado"
+          className="size-4 fill-amber-600/25 stroke-2"
+        />
+      </span>
     </TapTooltip>
   );
   const formatted = formatPriceES(product.price);
