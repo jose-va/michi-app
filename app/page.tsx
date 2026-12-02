@@ -15,6 +15,7 @@ import { Metadata } from "next";
 import { homeJsonLd } from "@/lib/schema";
 import { MichiCta } from "@/common/components/MichiCta";
 import { ArrowRight } from "lucide-react";
+import ReservationStatusBadge from "@/common/components/ui/reservation/ReservationStatusBadge";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -250,6 +251,7 @@ export default function Home() {
               </div>
 
               <div className="order-2 flex flex-col items-start gap-4">
+                <ReservationStatusBadge />
                 <h2
                   className={`${montserrat.className} text-4xl font-extrabold tracking-tight text-white uppercase md:text-5xl`}
                 >

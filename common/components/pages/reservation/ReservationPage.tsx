@@ -26,6 +26,7 @@ import { useUser } from "../../provider/UserProvider";
 import { Hours } from "@/common/types/hour.types";
 import { useLoadedHours } from "@/common/hooks/use-loaded-hours";
 import { getHoursKey } from "@/common/utils/reservation-hours";
+import ReservationStatusBadge from "@/common/components/ui/reservation/ReservationStatusBadge";
 
 const SIDE_IMAGE_SRC = "/images/2326ceaf-1ded-46d3-b174-c7c6cfe55ed6.webp";
 const SIDE_IMAGE_ALT = "Local Michi Sushi Granada";
@@ -193,6 +194,7 @@ export function ReservationPage({
               quality={90}
               onError={() => setImageFailed(true)}
             />
+            <ReservationStatusBadge className="absolute top-3 left-3 z-10 border-emerald-400/40 bg-black/70 backdrop-blur-sm" />
             <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent p-5 pt-16">
               <p className="text-lg leading-tight font-semibold text-white">
                 Michi Sushi
@@ -212,6 +214,8 @@ export function ReservationPage({
         >
           <header className="flex items-start justify-between gap-4 px-6 pt-6 md:px-8 md:pt-8">
             <div className="space-y-1">
+              {/* Sin imagen lateral, la píldora pasa a la cabecera. */}
+              {imageFailed && <ReservationStatusBadge className="mb-2" />}
               <p className="text-muted-foreground text-xs">Paso {step} de 2</p>
               <h1 className="text-xl leading-tight font-semibold">
                 {copy.title}
