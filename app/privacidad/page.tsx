@@ -104,7 +104,7 @@ export default function PrivacidadPage() {
             </p>
             <p className="mt-3 leading-relaxed font-normal">
               Con Uber Eats solo compartimos datos de la carta y del catálogo
-              para mantener actualizada su aplicación. Noedemos datos personales 
+              para mantener actualizada su aplicación. No cedemos datos personales 
               de los usuarios a Uber Eats, salvo que realices pedidos directamente 
               en su plataforma, que se rige por su propia política de privacidad.
             </p>
