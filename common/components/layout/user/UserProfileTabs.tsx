@@ -16,7 +16,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/shadcn/components/tabs";
-import { CalendarSearch, Shrimp } from "lucide-react";
+import { CalendarSearch, BowlChopsticks } from "lucide-react";
 import Link from "next/link";
 import UserOptions from "@/common/components/ui/product/UserOptions";
 import FavoriteProductPhoto from "./FavoriteProductPhoto";
@@ -28,11 +28,7 @@ function FavoriteDetail({ product, user }: { product: Product; user: User }) {
       <FavoriteProductPhoto name={product.name} />
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex min-w-0 items-baseline gap-1.5">
-          <p className="truncate font-medium">{product.name}</p>
-          <span className="shrink-0 text-xs font-medium">
-            {product.pieces == 1 && `${product.pieces.toString()} pieza`}
-            {product.pieces > 1 && `${product.pieces.toString()} piezas`}
-          </span>
+          <p className="font-sm truncate">{product.name}</p>
         </div>
         <div className="flex min-w-0 items-center gap-2">
           <p className="text-muted-foreground min-w-0 flex-1 truncate text-sm">
@@ -40,8 +36,8 @@ function FavoriteDetail({ product, user }: { product: Product; user: User }) {
           </p>
           <Badge
             className={cn(
-              "px-2 py-0 text-[10px] mr-1",
-              getCategoryBadge(product.category),
+              "mr-1 px-2 py-0 text-[10px]",
+              getCategoryBadge(product.category)
             )}
           >
             {getCategoryTitle(product.category)}
@@ -77,7 +73,7 @@ export default async function UserProfileTabs({ user }: { user: User }) {
           initialDate={today}
           initialReservations={reservations}
         />
-      
+
         <nav className="mt-4 flex flex-col gap-4">
           <Separator />
           <div className="flex items-center gap-2 text-zinc-300 transition-colors hover:scale-101 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
@@ -105,10 +101,10 @@ export default async function UserProfileTabs({ user }: { user: User }) {
         )}
         <nav className="mt-4 flex flex-col gap-4">
           <Separator />
-          <div className="flex items-center gap-2 text-zinc-300 transition-colors hover:scale-101 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-            <Shrimp className="size-4" />
+          <div className="flex items-center gap-2 text-zinc-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            <BowlChopsticks className="size-4" />
             <SheetClose asChild>
-              <Link href="/product">Ver productos</Link>
+              <Link href="/product">Ver todos los productos</Link>
             </SheetClose>
           </div>
           <Separator />
