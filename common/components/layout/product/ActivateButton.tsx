@@ -58,7 +58,7 @@ export default function ActivateAllButton() {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel variant="outline">Cancelar</AlertDialogCancel>
-          <AlertDialogAction onClick={handleActivate}>Activar</AlertDialogAction>
+          <AlertDialogAction onClick={handleActivate} className="bg-yellow-500/70 hover:bg-yellow-500/80 hover:brightness-105">Activar</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

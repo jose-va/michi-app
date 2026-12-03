@@ -1,36 +1,24 @@
-import type { PublicView } from "@/common/utils/reviews-content";
-import ReviewsCoverPhoto from "@/common/components/ui/location/ReviewsCoverPhoto";
-import {
-  ReviewsAuthorAvatar,
-  ReviewsReviewPhotos,
-} from "@/common/components/ui/location/ReviewsReviewMedia";
+import Image from "next/image";
+import ReviewAuthorAvatar from "@/common/components/ui/location/ReviewAuthorAvatar";
+import { REVIEWS_TEXT } from "@/common/utils/reviews-content";
+import type { ReviewsView } from "@/common/types/reviews.types";
 
-// Spec 004 T5 — Sección presentacional pura (RF-4, RF-6, RF-7, RF-13, RNF-7).
-// Recibe la vista pública ya saneada o null (omisión limpia, RF-10).
-// Sin red, sin secretos, sin h1: la marca 003 queda intacta (RF-13).
-// Contraste: texto blanco/zinc sobre fondo oscuro (≥4,5:1, RNF-7).
-// Spec 004 T10 (RF-4): junto al literal intacto de valoración, 5 estrellas
-// globales solo visuales (ocultas a lectores salvo la etiqueta con la
-// puntuación) en tono claro sobre fondo oscuro (≥4,5:1, RNF-7), sin cambiar
-// color. Desde el /feature del 1 dic 2026 las estrellas no se animan.
-// Spec 004 T11 (RF-4, RF-5 recortado): cada reseña muestra además el avatar
-// del autor y sus fotos adjuntas cuando Google los devuelve, con textos
-// alternativos accesibles y omisión limpia si ausentan o fallan (sin huecos
-// ni cambios de orden, sin desbordamiento a 320 px); el bloque
-// «Datos de Google» solo lista dirección, teléfono y editorial
-// disponibles, más nombre solo si difiere.
-// Spec 004 T13 (RF-15), sustituido por el /feature del 1 dic 2026: la
-// sección ya no usa el degradado de la cabecera, sino un velo fijo
-// bg-black/20 + backdrop-blur-md con borde completo; las tarjetas internas
-// quedan intactas. El objetivo de contraste se mantiene en 4,5:1; si la
-// medición real sobre zonas claras de la foto queda por debajo, se declara
-// como riesgo sin recortar contenido (RNF-7).
-export default function ReviewsSection({
-  view,
-}: {
-  view: PublicView | null;
-}) {
-  if (view === null) return null;
+// Spec 004 T20 — Sección presentacional pura a partir de `ReviewsView`
+// (plan §4; RF-4, RF-7, RF-10, RF-13, RF-15, RF-17–RF-19; RNF-6–RNF-8).
+// Velo bg-black/20 + backdrop-blur-md con borde completo y tarjetas internas
+// actuales (RF-15); estrellas sin animar; sin h1 (RF-13). Completa: título
+// «Reseñas más relevantes», valoración, logotipo (sin aviso de orden, por
+// decisión del usuario del 2026-12-03), lista y enlace a la ficha;
+// reducida: sin lista (RF-10). Sin resumen, fotos de reseña, portada
+// ni «Datos de Google» (RF-5, RF-6). Logotipo propio de 16 px sin enlace ni
+// foco (D12). Enlaces de autor y reseña sin subrayado (riesgo WCAG 1.4.1
+// aceptado, RNF-7). Contraste objetivo 4,5:1 sobre el velo (RNF-7).
+
+const LINK_CLASS =
+  "rounded-sm no-underline transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-michi-aqua";
+
+export default function ReviewsSection({ view }: { view: ReviewsView }) {
+  const isFull = view.mode === "full";
 
   return (
     <section
@@ -42,116 +30,103 @@ export default function ReviewsSection({
           id="reviews-heading"
           className="text-2xl font-bold text-white md:text-3xl"
         >
-          Opiniones de Google
+          {REVIEWS_TEXT.title}
         </h2>
-        {view.ratingText !== "" && (
-          <p className="flex flex-wrap items-center gap-2 text-lg font-semibold text-white">
-            <span>{view.ratingText}</span>
-            {view.ratingValue !== null && (
-              <span
-                role="img"
-                aria-label={`Valoración: ${view.ratingValue} de 5 estrellas`}
-                className="inline-block"
-              >
-                <span aria-hidden="true">
-                  {"⭐".repeat(5)}
-                </span>
-              </span>
-            )}
-          </p>
-        )}
+        <p className="flex flex-wrap items-center gap-2 text-lg font-semibold text-white">
+          <span>{view.ratingText}</span>
+          <span
+            role="img"
+            aria-label={view.ratingLabel}
+            className="inline-block"
+          >
+            <span aria-hidden="true">{"⭐".repeat(5)}</span>
+          </span>
+        </p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <Image
+            src="/logos/google-maps.svg"
+            width={98}
+            height={18}
+            unoptimized
+            alt={REVIEWS_TEXT.logoAlt}
+            className="h-4 w-auto"
+          />
+        </div>
       </div>
 
-      {view.summary !== null && (
-        <figure className="flex flex-col gap-1">
-          <blockquote className="text-base text-zinc-200">
-            {view.summary}
-          </blockquote>
-          {view.summaryAttribution !== null && (
-            <figcaption className="text-sm wrap-break-word text-zinc-400">
-              Resumen de {view.summaryAttribution}
-            </figcaption>
-          )}
-        </figure>
-      )}
-
-      <ul className="flex flex-col gap-4">
-        {view.reviews.slice(0, 5).map((review, index) => (
-          <li
-            key={`${review.author}-${index}`}
-            className="flex flex-col gap-1 rounded-lg border border-white/10 bg-black/40 p-4"
-          >
-            <p className="flex flex-wrap items-center gap-2 text-sm font-semibold wrap-break-word text-white">
-              {review.authorAvatarUrl !== null && (
-                <ReviewsAuthorAvatar
-                  src={review.authorAvatarUrl}
-                  authorName={review.author}
-                />
+      {isFull && view.reviews.length > 0 && (
+        <ul className="flex flex-col gap-4">
+          {view.reviews.map((review) => (
+            <li
+              key={review.key}
+              className="flex flex-col gap-1 rounded-lg border border-white/10 bg-black/40 p-4"
+            >
+              <p className="flex flex-wrap items-center gap-2 text-sm font-semibold wrap-break-word text-white">
+                {review.avatarUrl !== null && (
+                  <ReviewAuthorAvatar
+                    src={review.avatarUrl}
+                    authorName={review.name}
+                  />
+                )}
+                {review.authorHref !== null && review.authorLinkLabel !== null ? (
+                  <a
+                    href={review.authorHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={review.authorLinkLabel}
+                    className={`min-w-0 wrap-break-word ${LINK_CLASS}`}
+                  >
+                    {review.name}
+                  </a>
+                ) : (
+                  <span className="min-w-0 wrap-break-word">{review.name}</span>
+                )}
+              </p>
+              {(review.stars !== null || review.timeText !== null) && (
+                <p className="flex flex-wrap items-center gap-2 text-sm text-zinc-300">
+                  {review.stars !== null && review.starsLabel !== null && (
+                    <span role="img" aria-label={review.starsLabel}>
+                      <span aria-hidden="true">
+                        {"★".repeat(review.stars)}
+                        {"☆".repeat(Math.max(0, 5 - review.stars))}
+                      </span>
+                    </span>
+                  )}
+                  {review.timeText !== null &&
+                    (review.timeHref !== null && review.timeLinkLabel !== null ? (
+                      <a
+                        href={review.timeHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={review.timeLinkLabel}
+                        className={LINK_CLASS}
+                      >
+                        {review.timeText}
+                      </a>
+                    ) : (
+                      <span>{review.timeText}</span>
+                    ))}
+                </p>
               )}
-              <span>{review.author !== "" ? review.author : "Autor de Google"}</span>
-            </p>
-            <p className="flex flex-wrap items-center gap-2 text-sm text-zinc-300">
-              <span role="img" aria-label={`${review.stars} de 5 estrellas`}>
-                <span aria-hidden="true">
-                  {"★".repeat(review.stars)}
-                  {"☆".repeat(Math.max(0, 5 - review.stars))}
-                </span>
-              </span>
-              {review.relativeTime !== "" && <span>{review.relativeTime}</span>}
-            </p>
-            {review.text !== "" && (
-              <p className="text-sm wrap-break-word text-zinc-200">{review.text}</p>
-            )}
-            {review.reviewPhotos.length > 0 && (
-              <ReviewsReviewPhotos
-                photos={review.reviewPhotos}
-                authorName={review.author}
-              />
-            )}
-          </li>
-        ))}
-      </ul>
-
-      {(view.contrastAddress !== null ||
-        view.contrastName !== null ||
-        view.contactPhone !== null ||
-        view.editorialSummary !== null) && (
-        <div className="flex flex-col gap-1">
-          
-          {view.contrastName !== null && (
-            <p className="text-sm wrap-break-word text-zinc-300">
-              {view.contrastName}
-            </p>
-          )}
-  
-          {view.contactPhone !== null && (
-            <p className="text-sm wrap-break-word text-zinc-300">
-              Teléfono: {view.contactPhone}
-            </p>
-          )}
-          {view.editorialSummary !== null && (
-            <p className="text-sm wrap-break-word text-zinc-300">
-              {view.editorialSummary}
-            </p>
-          )}
-        </div>
-      )}
-
-      {view.coverPhotoUrl !== null && (
-        <ReviewsCoverPhoto
-          src={view.coverPhotoUrl}
-          attribution={view.coverPhotoAttribution}
-        />
+              {review.text !== null && (
+                <p className="text-sm wrap-break-word text-zinc-200">{review.text}</p>
+              )}
+              {review.translated && (
+                <p className="text-xs text-zinc-400">{REVIEWS_TEXT.translated}</p>
+              )}
+            </li>
+          ))}
+        </ul>
       )}
 
       <a
-        href={view.reviewsUrl}
+        href={view.placeUrl}
         target="_blank"
         rel="noopener noreferrer"
         className="text-base font-semibold text-white/90 no-underline transition-colors hover:text-white hover:brightness-110 focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-michi-aqua"
       >
-        Ver reseñas en Google Maps
-        <span className="sr-only"> (se abre en una pestaña nueva)</span>
+        {REVIEWS_TEXT.placeLink}
+        <span className="sr-only"> {REVIEWS_TEXT.newTab}</span>
       </a>
     </section>
   );

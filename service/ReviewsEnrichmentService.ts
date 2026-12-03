@@ -1,187 +1,139 @@
-// Spec 004 T4 — Servicio servidor de enriquecimiento con timeout y saneado.
-// SOLO SERVIDOR: usa la clave de servidor (variable de entorno sin prefijo
-// público, nunca en logs ni en el cliente) en llamadas directas a Google
-// (nunca vía la URL del backend propio). Resuelve identidad (seam donde
-// se conecta Maps Grounding Lite), pide el detalle de lugar con timeout de
-// 3 s, aplica caché en memoria de 12 h por Place ID, sanea internos con
-// sanitizeForClient y devuelve solo la vista pública o ausencia.
-// Contrato verificado contra Places API (New) vigente:
+// Spec 004 — Servicio de reseñas de Google, SOLO SERVIDOR.
+// La clave de servidor (variable de entorno sin prefijo público) nunca sale
+// en logs ni al cliente. Contrato verificado contra Places API (New):
 // GET https://places.googleapis.com/v1/places/{placeId} con cabeceras
-// X-Goog-Api-Key y X-Goog-FieldMask obligatoria; campos reales del recurso
-// Place (id, displayName, rating, userRatingCount, reviews con
-// authorAttribution/photoUri, relativePublishTimeDescription, text y
-// fotos, formattedAddress,
-// photos, googleMapsUri,
-// googleMapsLinks, generativeSummary.overview, editorialSummary,
-// internationalPhoneNumber, name).
-import {
-  CACHE_TTL_MS,
-  isCacheFresh,
-  isIdentityUsable,
-  parsePlaceDetails,
-  sanitizeForClient,
-  shouldShowSection,
-  type PublicView,
-} from "@/common/utils/reviews-content";
+// X-Goog-Api-Key y X-Goog-FieldMask obligatoria.
+import type { PlaceReviews } from "@/common/types/reviews.types";
+import { isIdentifiedBot } from "@/common/utils/reviews-bots";
+import { normalizePlaceDetails } from "@/common/utils/reviews-places";
 
-// Tiempo máximo por petición de enriquecimiento (RF-9): 3 segundos.
-export const REVIEWS_TIMEOUT_MS = 3000;
+// ---------------------------------------------------------------------------
+// Spec 004 (cambio del 2026-12-03), T16 — Servicio nuevo, solo servidor.
+// Una única petición a Place Details por visita, plazo de 10 s, sin caché y
+// sin `console.*` (RF-1, RF-2, RF-8, RF-9, RF-12, RF-14, RF-16; RNF-2, RNF-3,
+// RNF-9, RNF-10; plan §3.1, D3, D4, D9).
+// ---------------------------------------------------------------------------
 
-// Clave de servidor configurada por el propietario (variable de entorno de
-// servidor, nunca con prefijo público, nunca en logs ni en el cliente).
-const SERVER_KEY_ENV = "GOOGLE_PLACES_SERVER_KEY";
-// Identidad del local configurada (seam de Maps Grounding Lite: la
-// resolución real —nombres/URLs a entidad con confianza— se conecta aquí).
-const PLACE_ID_ENV = "GOOGLE_PLACE_ID";
+/** Plazo de respuesta de Google (RF-9). */
+export const PLACES_TIMEOUT_MS = 10_000;
+/** Solo los datos pedidos (RF-14, RNF-3). */
+export const PLACES_FIELD_MASK = "rating,userRatingCount,reviews,googleMapsUri";
+/** Contenido en español (RF-1). */
+export const PLACES_LANGUAGE = "es";
 
-// Detalle de lugar (Places API New). Máscara con campos reales del recurso
-// Place necesarios para la vista pública acotada (RF-4, RF-5 recortado,
-// RF-6, RF-14). Recorte T12 (RF-5): sin horario (ni actual ni semanal),
-// sin coordenadas, sin precio, sin web, sin servicios y sin
-// accesibilidad; `reviews` trae
-// autor, avatar, estrellas, tiempo, texto y fotos adjuntas de la reseña,
-// más dirección, teléfono, editorial, nombre y foto.
-const PLACES_FIELD_MASK = [
-  "id",
-  "displayName",
-  "rating",
-  "userRatingCount",
-  "reviews",
-  "formattedAddress",
-  "photos",
-  "googleMapsUri",
-  "googleMapsLinks",
-  "generativeSummary",
-  "editorialSummary",
-  "internationalPhoneNumber",
-  "name",
-].join(",");
+const PLACES_DETAILS_BASE_URL = "https://places.googleapis.com/v1/places/";
 
-export type ResolvedIdentity = {
-  candidateCount: number;
-  confidence: string;
-  placeId: string | null;
-};
+export type ReviewsConfig = { apiKey: string; placeId: string };
 
-export type ReviewsEnrichmentDeps = {
-  fetchImpl?: typeof fetch;
-  resolveIdentity?: () => Promise<ResolvedIdentity>;
-  apiKey?: string;
-  placeId?: string;
+/** Clave e identificador de servidor recortados; si falta alguno → null (RF-12). */
+export function readReviewsConfig(
+  env: Record<string, string | undefined> = process.env,
+): ReviewsConfig | null {
+  const apiKey = env.GOOGLE_PLACES_SERVER_KEY?.trim() ?? "";
+  const placeId = env.GOOGLE_PLACE_ID?.trim() ?? "";
+  if (apiKey === "" || placeId === "") return null;
+  return { apiKey, placeId };
+}
+
+/** Petición a Place Details (Places API New): clave en cabecera, nunca en la URL. */
+export function buildPlaceDetailsRequest(
+  placeId: string,
+  apiKey: string,
+): { url: string; init: RequestInit } {
+  const url = `${PLACES_DETAILS_BASE_URL}${encodeURIComponent(placeId)}?languageCode=${PLACES_LANGUAGE}`;
+  return {
+    url,
+    init: {
+      method: "GET",
+      cache: "no-store",
+      headers: {
+        "X-Goog-Api-Key": apiKey,
+        "X-Goog-FieldMask": PLACES_FIELD_MASK,
+      },
+    },
+  };
+}
+
+/**
+ * Una sola llamada a Google con plazo (D4). `null` = fallo, plazo, abort entrante
+ * o sin ficha; `"empty"` = total 0. Nunca reintenta ni registra nada.
+ */
+export async function fetchPlaceReviews(deps: {
+  placeId: string;
+  apiKey: string;
+  fetcher: typeof fetch;
+  signal?: AbortSignal;
   timeoutMs?: number;
-  nowMs?: () => number;
-};
+  createController?: () => AbortController;
+  setTimer?: typeof setTimeout;
+  clearTimer?: typeof clearTimeout;
+}): Promise<PlaceReviews | "empty" | null> {
+  const {
+    placeId,
+    apiKey,
+    fetcher,
+    signal: incoming,
+    timeoutMs = PLACES_TIMEOUT_MS,
+    createController = () => new AbortController(),
+    setTimer = setTimeout,
+    clearTimer = clearTimeout,
+  } = deps;
 
-type CacheEntry = { view: PublicView; cachedAtMs: number };
+  const deadline = createController();
+  // El plazo empieza al lanzar la petición.
+  const timer = setTimer(() => deadline.abort(), timeoutMs);
+  const signal = incoming
+    ? AbortSignal.any([deadline.signal, incoming])
+    : deadline.signal;
+  const { url, init } = buildPlaceDetailsRequest(placeId, apiKey);
 
-// Caché en memoria de servidor, 12 h por Place ID (RF-8). Solo guarda
-// vistas públicas ya saneadas; los fallos nunca se cachean (RF-9).
-const cacheByPlaceId = new Map<string, CacheEntry>();
-
-function defaultIdentity(placeId: string | undefined): ResolvedIdentity {
-  if (placeId === undefined || placeId === "") {
-    return { candidateCount: 0, confidence: "", placeId: null };
+  try {
+    const response = await fetcher(url, { ...init, signal });
+    if (signal.aborted || !response.ok) return null; // 403, 429, 5xx, plazo
+    const raw: unknown = await response.json();
+    if (signal.aborted) return null; // respuesta tardía descartada (RF-9)
+    return normalizePlaceDetails(raw);
+  } catch {
+    return null; // red, JSON roto, abort
+  } finally {
+    clearTimer(timer);
   }
-  return { candidateCount: 1, confidence: "high", placeId };
 }
 
-function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const timeout = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error("timeout")), ms);
-  });
-  return Promise.race([promise, timeout]).finally(() => {
-    if (timer !== undefined) clearTimeout(timer);
-  });
+export type ReviewsResult = { status: 200; body: PlaceReviews } | { status: 204 };
+
+/** Robots → configuración → Google → 200/204 (plan §3.1). Sin caché (D3). */
+export async function handleReviewsRequest(deps: {
+  userAgent: string | null;
+  config: ReviewsConfig | null;
+  fetcher: typeof fetch;
+  signal?: AbortSignal;
+}): Promise<ReviewsResult> {
+  if (isIdentifiedBot(deps.userAgent)) return { status: 204 }; // RF-16
+  if (deps.config === null) return { status: 204 }; // RF-12
+
+  let outcome: PlaceReviews | "empty" | null;
+  try {
+    outcome = await fetchPlaceReviews({
+      placeId: deps.config.placeId,
+      apiKey: deps.config.apiKey,
+      fetcher: deps.fetcher,
+      signal: deps.signal,
+    });
+  } catch {
+    return { status: 204 };
+  }
+  // Fallo, plazo, total 0 o sin ficha → 204 (RF-9, RF-10, RF-12, D9).
+  if (outcome === null || outcome === "empty") return { status: 204 };
+  return { status: 200, body: outcome };
 }
 
-function placeUrlFor(placeId: string): string {
-  const resource = placeId.startsWith("places/") ? placeId : `places/${placeId}`;
-  // RF-1/RNF-1: pedir el detalle con idioma español para recibir el
-  // contenido original en español del local, sin traducir en nuestro código.
-  return `https://places.googleapis.com/v1/${resource}?languageCode=es`;
-}
+/** Cabecera común de 200 y 204: nada se guarda en ninguna capa (RF-8, D3). */
+const REVIEWS_NO_STORE = { "Cache-Control": "no-store, max-age=0" } as const;
 
-export class ReviewsEnrichmentService {
-  static clearCache(): void {
-    cacheByPlaceId.clear();
-  }
-
-  static async getPublicView(
-    deps: ReviewsEnrichmentDeps = {},
-  ): Promise<PublicView | null> {
-    const apiKey = deps.apiKey ?? process.env[SERVER_KEY_ENV] ?? "";
-    if (apiKey === "") return null;
-
-    const timeoutMs = deps.timeoutMs ?? REVIEWS_TIMEOUT_MS;
-    const nowMs = deps.nowMs ?? Date.now;
-    const fetchImpl = deps.fetchImpl ?? fetch;
-    const resolveIdentity =
-      deps.resolveIdentity ??
-      (async () =>
-        defaultIdentity(deps.placeId ?? process.env[PLACE_ID_ENV]));
-
-    let identity: ResolvedIdentity;
-    try {
-      identity = await withTimeout(resolveIdentity(), timeoutMs);
-    } catch {
-      return null;
-    }
-    if (
-      identity.placeId === null ||
-      identity.placeId === "" ||
-      !isIdentityUsable(identity.candidateCount, identity.confidence)
-    ) {
-      return null;
-    }
-    const placeId = identity.placeId;
-    const now = nowMs();
-    const cached = cacheByPlaceId.get(placeId);
-    if (cached !== undefined && isCacheFresh(cached.cachedAtMs, now, CACHE_TTL_MS)) {
-      return cached.view;
-    }
-
-    let response: Response;
-    try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        response = await withTimeout(
-          fetchImpl(placeUrlFor(placeId), {
-            headers: {
-              "X-Goog-Api-Key": apiKey,
-              "X-Goog-FieldMask": PLACES_FIELD_MASK,
-            },
-            signal: controller.signal,
-          }),
-          timeoutMs,
-        );
-      } finally {
-        clearTimeout(timer);
-      }
-    } catch {
-      return null;
-    }
-    // 429, 403, 5xx o cualquier error HTTP → ausencia, sin cachear (RF-9).
-    if (!response.ok) {
-      console.error(
-        `No se pudo obtener la valoración de Google (estado ${response.status})`,
-      );
-      return null;
-    }
-
-    let raw: unknown;
-    try {
-      raw = await response.json();
-    } catch {
-      return null;
-    }
-    const parsed = parsePlaceDetails(raw);
-    if (!shouldShowSection(parsed)) return null;
-    if (parsed === null) return null;
-    const view = sanitizeForClient(parsed);
-    if (view === null) return null;
-    cacheByPlaceId.set(placeId, { view, cachedAtMs: now });
-    return view;
-  }
+/** 200 con JSON o 204 sin cuerpo, siempre con `no-store` (T17, plan §3.1). */
+export function reviewsResponse(result: ReviewsResult): Response {
+  return result.status === 200
+    ? Response.json(result.body, { headers: REVIEWS_NO_STORE })
+    : new Response(null, { status: 204, headers: REVIEWS_NO_STORE });
 }

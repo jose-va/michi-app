@@ -25,7 +25,7 @@ Michi Sushi Granada es una plataforma para digitalizar la gestión interna de un
 - Los **clientes** pueden explorar la carta, guardar sus platos favoritos y reservar mesa en el bar.
 - Los **administradores** gestionan todas las reservas y los productos desde su panel de administrador.
 - Los **usuarios** pueden ingresar en su cuenta de Google, teniendo acceso a nuevas funcionalidades.
-- La página incluye la ubicación del bar en Google Maps y una sección de reseñas obtenida mediante conexion a la API de Maps Grounding Lite.
+- La página de ubicación muestra el bar en Google Maps y una sección de reseñas de Google obtenida con Places API (New).
 
 ## Funcionalidades
 
@@ -35,7 +35,7 @@ Michi Sushi Granada es una plataforma para digitalizar la gestión interna de un
 - Inicio de sesión con Google (OAuth 2.0) y perfiles con distintos roles.
 - Perfil de usuario con sus reservas y productos agregados como favoritos.
 - Panel de administración para gestión de reservas y productos (crear, editar, activar/desactivar y eliminar).
-- Ubicación del bar con Google Maps interactivo y conexión a Google Maps Grounding Lite.
+- Ubicación del bar con Google Maps interactivo y reseñas de Google obtenidas con Places API (New).
 
 ## Objetivos
 
@@ -104,7 +104,20 @@ NEXT_PUBLIC_GOOGLE_CLIENT_ID=tu_client_id
 
 # Google Maps
 NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=tu_api_key
+
+# Reseñas de Google (solo servidor, sin prefijo NEXT_PUBLIC_)
+GOOGLE_PLACES_SERVER_KEY=tu_clave_de_servidor
+GOOGLE_PLACE_ID=tu_place_id
 ```
+
+### Reseñas de Google
+
+- La página `/location` se pinta al momento; después, el navegador pide las reseñas a la ruta propia `/api/reviews`, que consulta Place Details de Places API (New) en español con la máscara `rating,userRatingCount,reviews,googleMapsUri`.
+- Sin caché: cada visita hace una única petición a Google y la respuesta lleva `Cache-Control: no-store`.
+- La clave (`GOOGLE_PLACES_SERVER_KEY`) y el identificador del local (`GOOGLE_PLACE_ID`) solo se leen en el servidor y nunca llegan al cliente. Si falta alguno, la sección no se muestra.
+- Si Google no responde en 10 s, falla o el local no tiene valoraciones, la sección no aparece y el resto de la página no cambia.
+- Las peticiones de robots identificados (buscadores, previsualizaciones de enlaces y monitores) se filtran por su agente de usuario y no llegan a Google.
+- La sección muestra la valoración, hasta cinco reseñas en el orden de Google y la atribución con el logotipo de Google Maps, con enlaces a la ficha del local.
 
 ## Vista previa
 

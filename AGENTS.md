@@ -63,9 +63,10 @@ Las pruebas TypeScript usan el runner integrado de Node mediante `tsx`: ejecuta 
 
 - Antes de modificar código, lee `AGENTS.md`, `MEMORY.md` y `docs/constitution.md`. Si la tarea pertenece a una spec, lee también su `spec.md`, `plan.md` y `tasks.md`; implementa solo requisitos aprobados.
 - Para cambios en varias rutas, contratos de API o autenticación, identifica primero los entrypoints y servicios afectados; mantén el cambio acotado al objetivo.
-- Al terminar, resume qué cambió y qué comprobaciones se ejecutaron, indicando las que no se pudieron ejecutar.
 - Cuando la tarea use Spec-Driven Development, sigue `.agents/skills/sdd/SKILL.md` y los comandos de `.opencode/commands/`: no avances de fase sin aprobación y, al implementar, trabaja en una sola tarea aprobada cada vez.
+- Al terminar, resume los cambios y las comprobaciones ejecutadas, indicando las que no se pudieron ejecutar.
 - Solo `implementer` puede cargar libremente skills instaladas vía `skill` cuando ayude a la tarea, respetando spec, plan y constitución; `coordinator`, `planner`, `reviewer` y `trainer` solo usan la skill `sdd`.
+- Los cambios muy pequeños (los que se piden con `/feature`) pueden no actualizar la spec vigente a la que afectan. Antes de empezar, pregunta al usuario si confirma aprobar la feature directamente, sin actualizar la spec: si confirma, impleméntala sin cambiar la spec; si no, sigue el cambio de requisitos del flujo SDD (spec primero).
 
 ## Commits
 
