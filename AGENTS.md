@@ -54,8 +54,10 @@ Las pruebas TypeScript usan el runner integrado de Node mediante `tsx`: ejecuta 
 - Las marcas `michi.auth.*` de `sessionStorage` (`pendingLogin`, `loggedOut`) guardan solo la hora en ms, caducan a los 10 min y se borran al leerlas; nunca llevan datos personales. Si se añade una marca nueva, actualiza los textos de cookies y privacidad.
 - Estados de reserva: `CONFIRMED`, `CANCELLED` (cancelación manual, `DELETE /reservations/{id}`) y `FINISHED` (automático a los 30 min del inicio en Europe/Madrid, vía `PATCH /reservations/{id}/finish`, solo admin). El marcado lo dispara el frontend al cargar las vistas de admin (`lib/admin-reservations.ts`); no hay tarea programada. Usa `isInactiveReservation` (`common/utils/reservation-day.ts`) para filtrar.
 - Las fechas de reserva viajan a las server actions como `yyyy-MM-dd` formateadas en cliente (`toReservationDateKey` en `common/utils/reservation-day.ts`); nunca pases un `Date` (el servidor corre en UTC y desplaza el día).
+- Los productos inactivos los filtra el backend según la sesión (la cookie `token` → `User-Role` en el gateway; `ROLE_ADMIN` lo ve todo). Las lecturas de productos de `ProductService` reenvían la cookie `token`; no ocultes inactivos con CSS/JS en el frontend. `GET /products/{id}` no filtra.
 - La implementación del backend no está aquí. No inventes endpoints ni payloads; verifica los cambios de contrato contra el código y el comportamiento esperado del backend.
 - Dominio canónico SEO: `https://michisushigranada.es` (apex sin `www`, también en `metadataBase`); `robots.txt` y `sitemap.xml` se generan en `app/robots.ts` y `app/sitemap.ts`, nunca en `public/`. En Vercel: `www` → apex 301 en `vercel.json` (`http` → `https` lo fuerza la plataforma); previews/local exentos.
+- La imagen principal de la home es `public/portada.jpg`: se declara en `og:image`/`twitter:image` (`app/layout.tsx`) y en `primaryImageOfPage`/`image` de `lib/schema.ts`, y se ve en la sección «Sobre nosotros» de la home. Si cambias la portada, actualiza todos esos puntos.
 
 ## Forma de trabajar
 

@@ -5,7 +5,6 @@ import {
   Card,
   CardAction,
   CardContent,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/shadcn/components/card";
@@ -13,7 +12,10 @@ import TapTooltip from "@/common/components/ui/TapTooltip";
 import { Badge } from "@/shadcn/components/badge";
 import Image from "next/image";
 import { Crown} from "lucide-react";
-import { normalizeFeatured } from "@/common/utils/product-featured";
+import {
+  isInactiveProduct,
+  normalizeFeatured,
+} from "@/common/utils/product-featured";
 import { useState } from "react";
 import {
   getAllergenIcon,
@@ -29,6 +31,7 @@ import { cn } from "@/lib/utils";
 import AdminOptions from "./AdminOptions";
 import UserOptions from "./UserOptions";
 import { ImageZoom } from "../ImageZoom";
+import InactiveProductBadge from "./InactiveProductBadge";
 
 export default function ProductCard({
   product,
@@ -42,6 +45,7 @@ export default function ProductCard({
   const favoriteProducts =
     user?.role === "ROLE_USER" ? user.favoriteProducts : [];
   const isFeatured = normalizeFeatured(product.featured);
+  const isInactive = isInactiveProduct(product);
   const featuredIcon = (
     <TapTooltip content="Producto destacado">
       <span
@@ -79,7 +83,7 @@ export default function ProductCard({
         className={cn(
           "black-glassmorphism hover:shadow-4xl relative mt-4 h-full rounded-lg border duration-500 hover:-translate-y-2",
           !imageFailed && "pt-0",
-          !product.status && "opacity-60 grayscale"
+          isInactive && "opacity-60 grayscale"
         )}
       >
         {imageFailed ? (
@@ -87,6 +91,7 @@ export default function ProductCard({
             <Badge className={getCategoryBadge(product.category)}>
               {getCategoryTitle(product.category)}
             </Badge>
+            {isInactive && <InactiveProductBadge />}
             {isFeatured && featuredIcon}
           </div>
         ) : (
@@ -99,14 +104,14 @@ export default function ProductCard({
               className="h-44 w-full object-cover"
               onError={() => setImageFailed(true)}
             />
-            <Badge
-              className={cn(
-                "absolute top-2 left-2 shadow-lg",
-                getCategoryBadge(product.category)
-              )}
-            >
-              {getCategoryTitle(product.category)}
-            </Badge>
+            <div className="absolute top-2 left-2 flex max-w-[calc(100%-3.5rem)] flex-wrap items-center gap-1.5">
+              <Badge
+                className={cn("shadow-lg", getCategoryBadge(product.category))}
+              >
+                {getCategoryTitle(product.category)}
+              </Badge>
+              {isInactive && <InactiveProductBadge />}
+            </div>
             {isFeatured && (
               <span className="absolute top-2 right-2 drop-shadow-[0_0_2px_rgba(0,0,0,0.9)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]">
                 {featuredIcon}
@@ -148,31 +153,31 @@ export default function ProductCard({
           {product.description?.trim() && (
             <p className="text-pretty">{product.description}</p>
           )}
+          <div className="mt-3 first:mt-0">
+            {product.allergens?.length ? (
+              <div className="flex min-h-[25px] items-center gap-1">
+                {product.allergens.map((allergen) => (
+                  <TapTooltip
+                    key={allergen}
+                    content={getAllergenTitle(allergen)}
+                    contentClassName="capitalize"
+                  >
+                    <Image
+                      src={getAllergenIcon(allergen)}
+                      alt={allergen}
+                      width={25}
+                      height={25}
+                    />
+                  </TapTooltip>
+                ))}
+              </div>
+            ) : (
+              <p className="flex min-h-[25px] items-center font-medium text-xs text-zinc-400">
+                Este plato no contiene alérgenos
+              </p>
+            )}
+          </div>
         </CardContent>
-        <CardFooter className="flex items-center justify-between">
-          {product.allergens?.length ? (
-            <div className="flex min-h-[25px] items-center gap-1">
-              {product.allergens.map((allergen) => (
-                <TapTooltip
-                  key={allergen}
-                  content={getAllergenTitle(allergen)}
-                  contentClassName="capitalize"
-                >
-                  <Image
-                    src={getAllergenIcon(allergen)}
-                    alt={allergen}
-                    width={25}
-                    height={25}
-                  />
-                </TapTooltip>
-              ))}
-            </div>
-          ) : (
-            <p className="flex min-h-[25px] items-center text-xs text-zinc-400">
-              Este plato no contiene alérgenos
-            </p>
-          )}
-        </CardFooter>
       </Card>
     </div>
   );

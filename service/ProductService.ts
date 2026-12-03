@@ -6,6 +6,12 @@ import {
 } from "@/common/utils/product-featured";
 import { cookies } from "next/headers";
 
+type ReadOverrides = {
+  fetcher?: typeof fetch;
+  baseUrl?: string;
+  headers?: HeadersInit;
+};
+
 export class ProductService {
   private static baseUrl = process.env.BACKEND_URL;
   private static async authHeader(): Promise<HeadersInit> {
@@ -17,11 +23,29 @@ export class ProductService {
     };
   }
 
-  static async all(): Promise<Product[]> {
+  /**
+   * Lecturas de la carta: el backend filtra los productos inactivos según la
+   * sesión (cookie `token` → `User-Role`; solo `ROLE_ADMIN` los ve), así que se
+   * reenvía la cookie y la respuesta no se guarda en la caché de Next.
+   * Con overrides (tests) no se leen las cookies: se usan `headers` o ninguna.
+   */
+  private static async readRequest(
+    overrides?: ReadOverrides,
+  ): Promise<{ fetcher: typeof fetch; baseUrl?: string; init: RequestInit }> {
+    const headers = overrides
+      ? (overrides.headers ?? {})
+      : await this.authHeader();
+    return {
+      fetcher: overrides?.fetcher ?? fetch,
+      baseUrl: overrides?.baseUrl ?? this.baseUrl,
+      init: { method: "GET", headers, cache: "no-store" },
+    };
+  }
+
+  static async all(overrides?: ReadOverrides): Promise<Product[]> {
     try {
-      const response = await fetch(`${this.baseUrl}/products/all`, {
-        method: "GET",
-      });
+      const { fetcher, baseUrl, init } = await this.readRequest(overrides);
+      const response = await fetcher(`${baseUrl}/products/all`, init);
 
       if (!response.ok) throw new Error(`${response.status}`);
       return response.json();
@@ -45,11 +69,13 @@ export class ProductService {
     }
   }
 
-  static async getProducts(page: number): Promise<Page<Product> | undefined> {
+  static async getProducts(
+    page: number,
+    overrides?: ReadOverrides,
+  ): Promise<Page<Product> | undefined> {
     try {
-      const response = await fetch(`${this.baseUrl}/products?page=${page}`, {
-        method: "GET",
-      });
+      const { fetcher, baseUrl, init } = await this.readRequest(overrides);
+      const response = await fetcher(`${baseUrl}/products?page=${page}`, init);
 
       if (!response.ok) throw new Error(`${response.status}`);
       return response.json();
@@ -65,11 +91,10 @@ export class ProductService {
       category?: string;
       allergens?: string[];
     },
-    overrides?: { fetcher?: typeof fetch; baseUrl?: string },
+    overrides?: ReadOverrides,
   ): Promise<Product[]> {
-    const fetcher = overrides?.fetcher ?? fetch;
-    const baseUrl = overrides?.baseUrl ?? this.baseUrl;
     try {
+      const { fetcher, baseUrl, init } = await this.readRequest(overrides);
       const searchParams = new URLSearchParams();
 
       if (params?.name) searchParams.set("name", params.name);
@@ -80,9 +105,7 @@ export class ProductService {
 
       const url = `${baseUrl}/products/search?${searchParams.toString()}`;
 
-      const response = await fetcher(url, {
-        method: "GET",
-      });
+      const response = await fetcher(url, init);
 
       if (!response.ok) return [];
       return await response.json();
@@ -94,14 +117,13 @@ export class ProductService {
 
   static async getFeaturedProducts(
     params?: { name?: string; allergens?: string[] },
-    overrides?: { fetcher?: typeof fetch; baseUrl?: string },
+    overrides?: ReadOverrides,
   ): Promise<Product[]> {
-    const fetcher = overrides?.fetcher ?? fetch;
-    const baseUrl = overrides?.baseUrl ?? this.baseUrl;
     try {
+      const { fetcher, baseUrl, init } = await this.readRequest(overrides);
       const query = buildFeaturedQuery(params ?? {});
       const url = `${baseUrl}/products/featured${query ? `?${query}` : ""}`;
-      const response = await fetcher(url, { method: "GET" });
+      const response = await fetcher(url, init);
 
       if (!response.ok) {
         console.error(

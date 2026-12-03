@@ -6,6 +6,14 @@ export function normalizeFeatured(value: boolean | null | undefined): boolean {
 }
 
 /**
+ * Un producto es inactivo si `status` no es `true` (falso o ausente). El
+ * backend solo envía inactivos al admin; aquí no se filtra por rol.
+ */
+export function isInactiveProduct(product: Pick<Product, "status">): boolean {
+  return product.status !== true;
+}
+
+/**
  * Query string (sin "?") del endpoint de destacados. Recorta el nombre,
  * ignora nombre en blanco y alérgenos vacíos, y nunca incluye `category`.
  */
