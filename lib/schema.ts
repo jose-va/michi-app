@@ -65,7 +65,7 @@ export const restaurantJsonLd = {
     "@type": "ReserveAction",
     target: {
       "@type": "EntryPoint",
-      urlTemplate: "https://michisushigranada.es/reservar",
+      urlTemplate: "https://michisushigranada.es/reservation",
       inLanguage: "es-ES",
       actionPlatform: [
         "http://schema.org/DesktopWebPlatform",
@@ -95,7 +95,28 @@ export const websiteJsonLd = {
 const { "@context": _websiteContext, ...websiteNode } = websiteJsonLd;
 const { "@context": _restaurantContext, ...restaurantNode } = restaurantJsonLd;
 
+// Imagen principal de la home (public/portada.jpg, 1200x630); coincide con og:image.
+export const homePrimaryImage = {
+  "@type": "ImageObject",
+  "@id": "https://michisushigranada.es/#primaryimage",
+  url: "https://michisushigranada.es/portada.jpg",
+  contentUrl: "https://michisushigranada.es/portada.jpg",
+  width: 1200,
+  height: 630,
+};
+
+const homeWebPageNode = {
+  "@type": "WebPage",
+  "@id": "https://michisushigranada.es/#webpage",
+  url: "https://michisushigranada.es/",
+  name: "Michi Sushi Granada",
+  inLanguage: "es-ES",
+  isPartOf: { "@id": "https://michisushigranada.es/#website" },
+  about: { "@id": "https://michisushigranada.es/#restaurant" },
+  primaryImageOfPage: homePrimaryImage,
+};
+
 export const homeJsonLd = {
   "@context": "https://schema.org",
-  "@graph": [websiteNode, restaurantNode],
+  "@graph": [websiteNode, homeWebPageNode, restaurantNode],
 };

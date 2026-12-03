@@ -32,8 +32,8 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
     title: "SOBRE NOSOTROS",
     description:
       "Fusionamos técnica nipona y alma atlántica en un espacio de libertad creativa, donde cada plato, es un lienzo.",
-    image: "/images/2326ceaf-1ded-46d3-b174-c7c6cfe55ed6.webp",
-    imageAlt: "Exterior de Michi Sushi",
+    image: "/portada.jpg",
+    imageAlt: "Tabla de sushi variado con el cartel de Michi Café & Sushi Bar",
     actionLabel: "Conócenos",
     actionHref: "/about",
   },
