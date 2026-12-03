@@ -1,5 +1,3 @@
-import { getCompactScheduleRows } from "@/common/utils/home-content";
-
 export interface FooterLink {
   label: string;
   href: string;
@@ -55,24 +53,6 @@ export const FOOTER_CONTACT: FooterContactItem[] = [
     icon: "mail",
   },
 ];
-
-export interface FooterScheduleRow {
-  days: string;
-  hours: string;
-}
-
-export interface FooterSchedule {
-  title: string;
-  rows: FooterScheduleRow[];
-}
-
-export const FOOTER_SCHEDULE: FooterSchedule = {
-  title: "Horario de Apertura",
-  rows: getCompactScheduleRows(),
-};
-
-export const FOOTER_SCHEDULE_EMPTY_TEXT =
-  "Horario pendiente de confirmación";
 
 export function getFooterYear(now: Date = new Date()): number {
   return now.getFullYear();

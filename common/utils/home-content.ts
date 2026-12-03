@@ -110,11 +110,6 @@ export interface DetailedScheduleRow {
   status: string | undefined;
 }
 
-export interface CompactScheduleRow {
-  days: string;
-  hours: string;
-}
-
 export interface ScheduleDay {
   days: string;
   meals?: Partial<Record<MealKey, string>>;
@@ -266,21 +261,4 @@ export function getScheduleByService(
     sushiBar: { title: "Sushi bar", rows: sushiBarRows },
     closed,
   };
-}
-
-function compactHours(day: ScheduleDay): string {
-  const { breakfast, lunch, dinner } = day.meals ?? {};
-  const start = breakfast?.match(/\d{2}:\d{2}/)?.[0];
-  const lunchEnd = lunch?.split("–")[1];
-  const first =
-    start && lunchEnd ? `${start}–${lunchEnd}` : (lunch ?? breakfast);
-  return [first, dinner].filter(Boolean).join(" y ");
-}
-
-/** Una sola línea por día, con desayuno y comida fusionados: pie de página. */
-export function getCompactScheduleRows(): CompactScheduleRow[] {
-  return scheduleDays().map((day) => ({
-    days: day.days,
-    hours: day.status ?? compactHours(day),
-  }));
 }
