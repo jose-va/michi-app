@@ -6,8 +6,14 @@
  * DuckAssistBot, por decisión del usuario), vistas previas de redes sociales y mensajería,
  * y monitorización/disponibilidad. No se incluyen los rastreadores de entrenamiento de IA
  * (GPTBot, ClaudeBot, CCBot, meta-externalagent…) ni Lighthouse/PageSpeed: cuentan como
- * visita. Los tokens evitan coincidir con navegadores integrados en apps (p. ej.
- * `linkedinbot` y no `linkedin`, `pinterestbot` y no `pinterest`).
+ * visita.
+ *
+ * Regla: ningún patrón puede coincidir con el agente de usuario de un navegador integrado en
+ * una aplicación (Facebook, Instagram, LinkedIn, X, Pinterest, Snapchat, Viber, Naver…): esas
+ * aperturas son personas y cuentan como visita. Por eso `linkedinbot` y no `linkedin`,
+ * `pinterestbot` y no `pinterest`. Ajuste del 2026-12-03 (bis, T24): `snap url preview` y no
+ * `snapchat`, solo `yeti` (rastreador de Naver) y no `naver`, y sin patrón de Viber (su robot
+ * de vista previa tampoco se filtra).
  */
 
 const SEARCH_ENGINES = [
@@ -33,7 +39,7 @@ const SEARCH_ENGINES = [
   "sogou",
   "seznambot",
   "qwantbot|qwantify",
-  "naver|yeti",
+  "yeti",
   "oai-searchbot",
   "perplexitybot",
 ];
@@ -54,8 +60,7 @@ const LINK_PREVIEWS = [
   "skypeuripreview",
   "embedly",
   "vkshare",
-  "viber",
-  "snapchat",
+  "snap url preview",
   "iframely",
 ];
 
