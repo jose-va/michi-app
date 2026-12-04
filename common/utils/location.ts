@@ -8,8 +8,10 @@ export const MICHI_LOCATION: LatLng = {
 export const MICHI_ADDRESS =
   "C/ Gutierre Tibón, Santiago Lozano, 8, Local 2, 18011 Granada";
 
-// Enlace corto de Google Maps para «Cómo llegar» en /location.
-export const MICHI_DIRECTIONS_URL = "https://maps.app.goo.gl/uzubvbhbkfnazDZv9";
+// «Cómo llegar» en /location: direcciones a MICHI_LOCATION sin origen, para que
+// Google Maps parta de la ubicación del usuario (no usar enlaces cortos
+// maps.app.goo.gl: conservan la ruta con la que se crearon).
+export const MICHI_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${MICHI_LOCATION.lat},${MICHI_LOCATION.lng}`;
 
 export function getEmbedUrl(location: LatLng = MICHI_LOCATION): string {
   return `https://maps.google.com/maps?q=${location.lat},${location.lng}&z=16&hl=es&output=embed`;
