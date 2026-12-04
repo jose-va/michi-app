@@ -45,14 +45,14 @@ yarn-error.log*
 next-env.d.ts
 
 # agents
-.agents/
-.opencode/
-.claude
 CLAUDE.md
 MEMORY.md
+.opencode/
+.agents/
+.claude
 specs/
 tests/
-
+docs/
 .mcp.json
 
 
