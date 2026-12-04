@@ -4,12 +4,33 @@ import {
   EMPTY_HOURS,
   shouldRequestHours,
 } from "@/common/utils/reservation-hours";
+import {
+  sharedOpenGraph,
+  sharedTwitter,
+  withSiteName,
+} from "@/lib/shared-metadata";
 import { Metadata } from "next";
 
+const RESERVATION_TITLE = "Reservar mesa online";
+const RESERVATION_DESCRIPTION =
+  "Reserva mesa en Michi Sushi, sushi bar en Granada: elige día, comensales y hora disponible online. ¿Sin hora libre? Escríbenos por WhatsApp.";
+
+// openGraph y twitter reemplazan los del layout: se repiten sus datos comunes.
 export const metadata: Metadata = {
-  title: "Reservar",
-  description: "Disfruta de una experiencia gastronómica japonesa auténtica y cercana en Granada. Reserva ya tu mesa online en Michi Sushi.",
+  title: RESERVATION_TITLE,
+  description: RESERVATION_DESCRIPTION,
   alternates: { canonical: "/reservation" },
+  openGraph: {
+    ...sharedOpenGraph,
+    title: withSiteName(RESERVATION_TITLE),
+    description: RESERVATION_DESCRIPTION,
+    url: "/reservation",
+  },
+  twitter: {
+    ...sharedTwitter,
+    title: withSiteName(RESERVATION_TITLE),
+    description: RESERVATION_DESCRIPTION,
+  },
 };
 
 export default async function ReservationDashboard({

@@ -1,14 +1,34 @@
 import ProductPage from "@/common/components/pages/product/ProductPage";
 import SkeletonCards from "@/common/components/skeletons/SkeletonCards";
+import {
+  sharedOpenGraph,
+  sharedTwitter,
+  withSiteName,
+} from "@/lib/shared-metadata";
 import { Metadata } from "next";
 import { Suspense } from "react";
 
+const PRODUCT_TITLE = "Carta de sushi con precios y alérgenos";
+const PRODUCT_DESCRIPTION =
+  "¿Qué pedir en Michi Sushi? Carta completa con precios: rolls, nigiris, makis especiales y platos calientes.";
+
+// openGraph y twitter reemplazan los del layout: se repiten sus datos comunes.
 export const metadata: Metadata = {
-  title: "Carta",
-  description:
-    "Explora la carta de Michi Sushi: entrantes, sushi clásico, makis especiales, combinados y platos calientes. Consulta la carta y precios online.",
+  title: PRODUCT_TITLE,
+  description: PRODUCT_DESCRIPTION,
   alternates: {
     canonical: "/product",
+  },
+  openGraph: {
+    ...sharedOpenGraph,
+    title: withSiteName(PRODUCT_TITLE),
+    description: PRODUCT_DESCRIPTION,
+    url: "/product",
+  },
+  twitter: {
+    ...sharedTwitter,
+    title: withSiteName(PRODUCT_TITLE),
+    description: PRODUCT_DESCRIPTION,
   },
 };
 

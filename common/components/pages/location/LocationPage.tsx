@@ -70,7 +70,8 @@ export default function LocationPage({
             Estamos en Granada
           </h1>
           <p className="max-w-xl text-lg text-white/80 md:text-xl">
-            
+            Consulte las opiniones de nuestros clientes en Google, nuestro
+            horario y cómo llegar a Michi Sushi Bar, en Granada.
           </p>
           <span
             aria-hidden="true"

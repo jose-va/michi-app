@@ -8,15 +8,22 @@ import { ProductDialogProvider } from "@/common/components/pages/product/Product
 import ServiceWorkerRegister from "@/common/components/pwa/ServiceWorkerRegister";
 import { UserService } from "@/service/UserService";
 import { montserrat } from "./fonts/font";
+import {
+  sharedOpenGraph,
+  sharedTwitter,
+  TITLE_TEMPLATE,
+} from "@/lib/shared-metadata";
+
+const HOME_DESCRIPTION =
+  "Sushi bar en Granada: nigiri sushi, maki rolls y tapeo japonés en C/ Gutierre Tibón. Reserva ya tu mesa online o pide a domicilio.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://michisushigranada.es"),
   title: {
     default: "Michi Sushi Granada | Sushi y tapeo japonés",
-    template: "%s | Michi Sushi Granada",
+    template: TITLE_TEMPLATE,
   },
-  description:
-    "Donde el arte del sushi se une al encanto de las tapas, creando una experiencia única que combina tradición japonesa con calidez granaína.",
+  description: HOME_DESCRIPTION,
   alternates: {
     canonical: "./",
   },
@@ -38,27 +45,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Michi Sushi Granada | Sushi y tapeo japonés",
-    description:
-      "Donde el arte del sushi se une al encanto de las tapas, creando una experiencia única que combina tradición japonesa con calidez granaína.",
+    description: HOME_DESCRIPTION,
     url: "./",
-    siteName: "Michi Sushi Granada",
-    images: [
-      {
-        url: "/portada.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Michi Sushi Granada",
-      },
-    ],
-    locale: "es_ES",
-    type: "website",
+    ...sharedOpenGraph,
   },
   twitter: {
-    card: "summary_large_image",
+    ...sharedTwitter,
     title: "Michi Sushi Granada | Sushi y tapeo japonés",
-    description:
-      "Donde el arte del sushi se une al encanto de las tapas, creando una experiencia única que combina tradición japonesa con calidez granaína.",
-    images: ["/portada.jpg"],
+    description: HOME_DESCRIPTION,
   },
   icons: {
     icon: [

@@ -11,13 +11,33 @@ import {
   buildAboutImageUrl,
   getAboutParagraphs,
 } from "@/common/utils/about-content";
+import {
+  sharedOpenGraph,
+  sharedTwitter,
+  withSiteName,
+} from "@/lib/shared-metadata";
 import { Metadata } from "next";
 
+const ABOUT_META_TITLE = "Sobre nosotros: el chef Milo Márquez";
+const ABOUT_META_DESCRIPTION =
+  "Conoce a Milo Márquez, chef y creador de Michi: une técnica japonesa tradicional y sabores de ambos lados del Atlántico.";
+
+// openGraph y twitter reemplazan los del layout: se repiten sus datos comunes.
 export const metadata: Metadata = {
-  title: "Sobre nosotros",
-  description:
-    "En japonés, Michi significa camino. Fusionamos técnica nipona y alma atlántica en un espacio de libertad creativa, donde cada plato, es un lienzo.",
+  title: ABOUT_META_TITLE,
+  description: ABOUT_META_DESCRIPTION,
   alternates: { canonical: "/about" },
+  openGraph: {
+    ...sharedOpenGraph,
+    title: withSiteName(ABOUT_META_TITLE),
+    description: ABOUT_META_DESCRIPTION,
+    url: "/about",
+  },
+  twitter: {
+    ...sharedTwitter,
+    title: withSiteName(ABOUT_META_TITLE),
+    description: ABOUT_META_DESCRIPTION,
+  },
 };
 
 const ABOUT_PARAGRAPH_STAGGER_MS = 120;
