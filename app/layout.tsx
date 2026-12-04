@@ -9,18 +9,17 @@ import ServiceWorkerRegister from "@/common/components/pwa/ServiceWorkerRegister
 import { UserService } from "@/service/UserService";
 import { montserrat } from "./fonts/font";
 import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
   sharedOpenGraph,
   sharedTwitter,
   TITLE_TEMPLATE,
 } from "@/lib/shared-metadata";
 
-const HOME_DESCRIPTION =
-  "Sushi bar en Granada: nigiri sushi, maki rolls y tapeo japonés en C/ Gutierre Tibón. Reserva ya tu mesa online o pide a domicilio.";
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://michisushigranada.es"),
   title: {
-    default: "Michi Sushi Granada | Sushi y tapeo japonés",
+    default: HOME_TITLE,
     template: TITLE_TEMPLATE,
   },
   description: HOME_DESCRIPTION,
@@ -44,14 +43,14 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Michi Sushi Granada | Sushi y tapeo japonés",
+    title: HOME_TITLE,
     description: HOME_DESCRIPTION,
     url: "./",
     ...sharedOpenGraph,
   },
   twitter: {
     ...sharedTwitter,
-    title: "Michi Sushi Granada | Sushi y tapeo japonés",
+    title: HOME_TITLE,
     description: HOME_DESCRIPTION,
   },
   icons: {

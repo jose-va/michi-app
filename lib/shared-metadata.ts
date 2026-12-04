@@ -23,5 +23,27 @@ export const sharedTwitter = {
   images: ["/portada.jpg"],
 };
 
+// Títulos y descripciones por ruta: los usan los metadatos de cada página y el
+// JSON-LD de `lib/schema.ts`, para no duplicar literales.
+export const HOME_TITLE = "Michi Sushi Granada | Sushi y tapeo japonés";
+export const HOME_DESCRIPTION =
+  "Sushi bar en Granada: nigiri sushi, maki rolls y tapeo japonés en C/ Gutierre Tibón. Reserva ya tu mesa online o pide a domicilio.";
+
+export const LOCATION_TITLE = "Dónde estamos, horario y opiniones";
+export const LOCATION_DESCRIPTION =
+  "Michi Sushi en Granada: C/ Gutierre Tibón 8, 18011. Mira el horario, cómo llegar y las opiniones de nuestros clientes en Google. Reserva tu mesa online.";
+
+export const PRODUCT_TITLE = "Carta de sushi con precios y alérgenos";
+export const PRODUCT_DESCRIPTION =
+  "¿Qué pedir en Michi Sushi? Carta completa con precios: rolls, nigiris, makis especiales y platos calientes.";
+
+export const RESERVATION_TITLE = "Reservar mesa online";
+export const RESERVATION_DESCRIPTION =
+  "Reserva mesa en Michi Sushi, sushi bar en Granada: elige día, comensales y hora disponible online. ¿Sin hora libre? Escríbenos por WhatsApp.";
+
+export const ABOUT_META_TITLE = "Sobre nosotros: el chef Milo Márquez";
+export const ABOUT_META_DESCRIPTION =
+  "Conoce a Milo Márquez, chef y creador de Michi: une técnica japonesa tradicional y sabores de ambos lados del Atlántico.";
+
 /** Título final de una página según la plantilla del layout raíz. */
 export const withSiteName = (title: string) => TITLE_TEMPLATE.replace("%s", title);

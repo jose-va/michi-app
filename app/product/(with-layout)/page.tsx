@@ -1,16 +1,16 @@
 import ProductPage from "@/common/components/pages/product/ProductPage";
 import SkeletonCards from "@/common/components/skeletons/SkeletonCards";
+import JsonLd from "@/common/components/JsonLd";
+import { productJsonLd } from "@/lib/schema";
 import {
+  PRODUCT_DESCRIPTION,
+  PRODUCT_TITLE,
   sharedOpenGraph,
   sharedTwitter,
   withSiteName,
 } from "@/lib/shared-metadata";
 import { Metadata } from "next";
 import { Suspense } from "react";
-
-const PRODUCT_TITLE = "Carta de sushi con precios y alérgenos";
-const PRODUCT_DESCRIPTION =
-  "¿Qué pedir en Michi Sushi? Carta completa con precios: rolls, nigiris, makis especiales y platos calientes.";
 
 // openGraph y twitter reemplazan los del layout: se repiten sus datos comunes.
 export const metadata: Metadata = {
@@ -46,6 +46,7 @@ export default async function ProductDashboard({
 
   return (
     <section>
+      <JsonLd data={productJsonLd} />
       <Suspense
         fallback={<SkeletonCards />}
         key={`${name}-${category}-${allergens}-${page}`}

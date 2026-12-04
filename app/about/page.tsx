@@ -11,16 +11,16 @@ import {
   buildAboutImageUrl,
   getAboutParagraphs,
 } from "@/common/utils/about-content";
+import JsonLd from "@/common/components/JsonLd";
+import { aboutJsonLd } from "@/lib/schema";
 import {
+  ABOUT_META_DESCRIPTION,
+  ABOUT_META_TITLE,
   sharedOpenGraph,
   sharedTwitter,
   withSiteName,
 } from "@/lib/shared-metadata";
 import { Metadata } from "next";
-
-const ABOUT_META_TITLE = "Sobre nosotros: el chef Milo Márquez";
-const ABOUT_META_DESCRIPTION =
-  "Conoce a Milo Márquez, chef y creador de Michi: une técnica japonesa tradicional y sabores de ambos lados del Atlántico.";
 
 // openGraph y twitter reemplazan los del layout: se repiten sus datos comunes.
 export const metadata: Metadata = {
@@ -45,6 +45,7 @@ const ABOUT_PARAGRAPH_STAGGER_MS = 120;
 export default function AboutPage() {
   return (
     <section className="relative px-0 pt-0 pb-4 md:pb-10 lg:pb-28">
+      <JsonLd data={aboutJsonLd} />
       <article
         lang="es"
         className={`${montserrat.className} relative mx-auto w-full max-w-prose overflow-hidden rounded-lg border border-white/10 bg-black/90 text-white shadow-lg backdrop-blur-md`}

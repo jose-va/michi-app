@@ -4,16 +4,16 @@ import {
   EMPTY_HOURS,
   shouldRequestHours,
 } from "@/common/utils/reservation-hours";
+import JsonLd from "@/common/components/JsonLd";
+import { reservationJsonLd } from "@/lib/schema";
 import {
+  RESERVATION_DESCRIPTION,
+  RESERVATION_TITLE,
   sharedOpenGraph,
   sharedTwitter,
   withSiteName,
 } from "@/lib/shared-metadata";
 import { Metadata } from "next";
-
-const RESERVATION_TITLE = "Reservar mesa online";
-const RESERVATION_DESCRIPTION =
-  "Reserva mesa en Michi Sushi, sushi bar en Granada: elige día, comensales y hora disponible online. ¿Sin hora libre? Escríbenos por WhatsApp.";
 
 // openGraph y twitter reemplazan los del layout: se repiten sus datos comunes.
 export const metadata: Metadata = {
@@ -49,6 +49,7 @@ export default async function ReservationDashboard({
 
   return (
     <div  className="flex flex-col gap-4">
+      <JsonLd data={reservationJsonLd} />
       <ReservationPage hoursPromise={hoursPromise} />
     </div>
   )

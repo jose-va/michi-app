@@ -13,6 +13,7 @@ import {
 } from "@/common/utils/home-content";
 import { Metadata } from "next";
 import { homeJsonLd } from "@/lib/schema";
+import JsonLd from "@/common/components/JsonLd";
 import { MichiCta } from "@/common/components/MichiCta";
 import { ArrowRight } from "lucide-react";
 import ReservationStatusBadge from "@/common/components/ui/reservation/ReservationStatusBadge";
@@ -33,10 +34,7 @@ export default function Home() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
-      />
+      <JsonLd data={homeJsonLd} />
       <div className="flex flex-col gap-16 bg-transparent pb-20 md:gap-26">
         <div className="mt-12 flex flex-col gap-8 md:gap-10 lg:grid lg:min-h-[calc(100svh-10rem)] lg:grid-cols-2 lg:items-center lg:gap-20 xl:gap-28">
           <section

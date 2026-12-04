@@ -15,7 +15,7 @@ export interface HomeSection {
 }
 
 export const UBER_EATS_URL =
-  "https://www.ubereats.com/store/michi-sushi-bar/C4prIh1gVIahmQgwtrvDTA/?analyticsUuid=1ad41473-1403-4d26-a8f3-5ae0165030bb&qrCodeScan=true&diningMode=DINE_IN" as const;
+  "https://www.ubereats.com/store/michi-sushi-bar/C4prIh1gVIahmQgwtrvDTA" as const;
 
 export const GLOVO_URL =
   "https://glovoapp.com/es/es/granada/stores/michi-cafe-sushi-bar-granada" as const;
