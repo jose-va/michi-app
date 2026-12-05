@@ -4,6 +4,11 @@
 export const SITE_NAME = "Michi Sushi Granada";
 export const TITLE_TEMPLATE = `%s | ${SITE_NAME}`;
 
+// Texto alternativo de `public/portada.jpg` al compartir (og:image:alt y
+// twitter:image:alt): describe la imagen, no repite la marca.
+export const PORTADA_ALT =
+  "Bandeja de rolls de sushi con tobiko y nigiris junto al cartel de Michi Café & Sushi Bar";
+
 export const sharedOpenGraph = {
   siteName: SITE_NAME,
   images: [
@@ -11,7 +16,7 @@ export const sharedOpenGraph = {
       url: "/portada.jpg",
       width: 1200,
       height: 630,
-      alt: SITE_NAME,
+      alt: PORTADA_ALT,
     },
   ],
   locale: "es_ES",
@@ -20,7 +25,7 @@ export const sharedOpenGraph = {
 
 export const sharedTwitter = {
   card: "summary_large_image" as const,
-  images: ["/portada.jpg"],
+  images: [{ url: "/portada.jpg", alt: PORTADA_ALT }],
 };
 
 // Títulos y descripciones por ruta: los usan los metadatos de cada página y el
