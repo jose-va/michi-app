@@ -3,6 +3,7 @@
 import { importLibrary, setOptions } from "@googlemaps/js-api-loader";
 import { useEffect, useRef, useState } from "react";
 
+import { observeNearViewport } from "@/common/utils/lazy-map-load";
 import { getEmbedUrl, MICHI_LOCATION } from "@/common/utils/location";
 
 const API_KEY = process.env.NEXT_PUBLIC_MAPS_API_KEY;
@@ -13,9 +14,20 @@ let optionsConfigured = false;
 export default function GoogleMaps({ zoom = 16 }: { zoom?: number }) {
   const mapRef = useRef<HTMLDivElement>(null);
   const [useFallback, setUseFallback] = useState(!API_KEY);
+  // La API de Maps solo se pide cuando el contenedor se acerca al viewport.
+  const [nearViewport, setNearViewport] = useState(false);
 
   useEffect(() => {
-    if (!API_KEY) return;
+    if (!API_KEY || nearViewport) return;
+    return observeNearViewport(
+      mapRef.current,
+      () => setNearViewport(true),
+      typeof IntersectionObserver === "undefined" ? undefined : IntersectionObserver
+    );
+  }, [nearViewport]);
+
+  useEffect(() => {
+    if (!API_KEY || !nearViewport) return;
 
     if (!optionsConfigured) {
       setOptions({ key: API_KEY, v: "quarterly", language: "es", region: "ES" });
@@ -67,7 +79,7 @@ export default function GoogleMaps({ zoom = 16 }: { zoom?: number }) {
         delete w.gm_authFailure;
       }
     };
-  }, [zoom]);
+  }, [zoom, nearViewport]);
 
   if (useFallback) {
     return (
