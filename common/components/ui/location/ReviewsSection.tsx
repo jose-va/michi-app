@@ -49,7 +49,7 @@ export default function ReviewsSection({ view }: { view: ReviewsView }) {
             height={18}
             unoptimized
             alt={REVIEWS_TEXT.logoAlt}
-            className="h-4 w-auto"
+            className="h-4 w-auto aspect-[98/18]"
           />
         </div>
       </div>

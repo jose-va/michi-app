@@ -84,7 +84,7 @@ export default function AboutPage() {
               alt={ABOUT_SIGNATURE_IMAGE_ALT}
               width={ABOUT_SIGNATURE_IMAGE_WIDTH}
               height={ABOUT_SIGNATURE_IMAGE_HEIGHT}
-              className="mx-auto h-auto w-36"
+              className="mx-auto h-auto w-36 aspect-[1264/385]"
             />
           </footer>
         </div>

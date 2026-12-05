@@ -96,9 +96,9 @@ export default function SiteFooter() {
               <Image
                 src="/logos/VILARE.svg"
                 alt="Desarrollado por Vilare"
-                width={160}
-                height={64}
-                className="h-14 w-auto cursor-pointer object-contain transition group-hover:brightness-125 group-hover:scale-110"
+                width={56}
+                height={56}
+                className="size-14 cursor-pointer object-contain transition group-hover:brightness-125 group-hover:scale-110"
                 loading="lazy"
               />
             </a>

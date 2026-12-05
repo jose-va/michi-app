@@ -91,7 +91,7 @@ export default function ProfileAuth({
                 alt=""
                 width={20}
                 height={20}
-                className="shrink-0"
+                className="size-5 shrink-0"
               />
               <span>Continuar con Google</span>
             </Link>

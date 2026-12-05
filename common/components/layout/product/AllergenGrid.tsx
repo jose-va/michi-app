@@ -44,7 +44,7 @@ export default function AllergenGrid({
               alt=""
               width={24}
               height={24}
-              className="shrink-0"
+              className="size-6 shrink-0"
             />
             <span className="text-xs font-medium leading-tight">
               {getAllergenTitle(allergen)}

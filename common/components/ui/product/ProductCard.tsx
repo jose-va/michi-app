@@ -167,6 +167,7 @@ export default function ProductCard({
                       alt={allergen}
                       width={25}
                       height={25}
+                      className="size-[25px]"
                     />
                   </TapTooltip>
                 ))}

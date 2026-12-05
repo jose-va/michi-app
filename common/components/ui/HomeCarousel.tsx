@@ -39,7 +39,7 @@ export function HomeCarousel() {
         setApi={setApi}
       >
         <CarouselContent>
-          {CAROUSEL_SLIDES.map(({ src, name }) => (
+          {CAROUSEL_SLIDES.map(({ src, name }, index) => (
             <CarouselItem key={src}>
               <div className="relative aspect-4/3 w-full">
                 <Image
@@ -48,6 +48,8 @@ export function HomeCarousel() {
                   fill
                   sizes="(min-width: 1024px) 42rem, 28rem"
                   className="object-cover"
+                  preload={index === 0}
+                  fetchPriority={index === 0 ? "high" : undefined}
                 />
               </div>
               <p

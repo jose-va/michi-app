@@ -17,6 +17,7 @@ export function ProductEmpty() {
             alt="sushi_icon"
             width="50"
             height="50"
+            className="size-8"
           />
         </EmptyMedia>
         <EmptyTitle>No hay productos</EmptyTitle>

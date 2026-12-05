@@ -298,7 +298,7 @@ export default function Home() {
                       alt="Pedir en Uber Eats"
                       width={1053}
                       height={466}
-                      className="h-14 w-auto rounded-lg"
+                      className="h-14 w-auto aspect-[1053/466] rounded-lg"
                       sizes="126px"
                     />
                     <span className="sr-only">
@@ -317,7 +317,7 @@ export default function Home() {
                       alt="Pedir en Glovo"
                       width={1053}
                       height={527}
-                      className="h-14 w-auto rounded-lg"
+                      className="h-14 w-auto aspect-[2/1] rounded-lg"
                       sizes="112px"
                     />
                     <span className="sr-only">

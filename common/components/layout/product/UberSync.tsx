@@ -23,8 +23,8 @@ export default function UberSync() {
           src="/logos/logo_uber.webp"
           alt="logo_uber"
           width={35}
-          height={32}
-          className="transition-transform duration-300 hover:cursor-pointer hover:brightness-120"
+          height={35}
+          className="size-[35px] transition-transform duration-300 hover:cursor-pointer hover:brightness-120"
         />
       </a>
     );
@@ -47,7 +47,8 @@ export default function UberSync() {
         src="/logos/logo_uber.webp"
         alt="logo_uber"
         width={35}
-        height={32}
+        height={35}
+        className="size-[35px]"
       />
     </button>
   );
