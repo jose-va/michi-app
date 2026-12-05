@@ -1,31 +1,15 @@
-import { Geist, Montserrat } from "next/font/google";
-import localFont from "next/font/local";
+import { Bricolage_Grotesque, Montserrat, Questrial } from "next/font/google";
 
 export const montserrat = Montserrat({ subsets: ["latin"] });
 
-export const geistSans = Geist({ subsets: ["latin"] });
-
-
-export const sigokae = localFont({
-  src: "./Sigokae Demo.otf",
+export const questrial = Questrial({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-questrial",
 });
 
-export const centuryGothic = localFont({
-  src: "./centurygothic.ttf",
+export const bricolageGrotesque = Bricolage_Grotesque({
+  weight: "500",
+  subsets: ["latin"],
+  variable: "--font-bricolage",
 });
-
-export const cabinetGrotesk = localFont({
-  src: [
-    {
-      path: "./cabinet-grotesk-medium.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "./cabinet-grotesk-bold.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-});
-

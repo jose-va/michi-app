@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { montserrat, centuryGothic } from "@/app/fonts/font";
+import { montserrat } from "@/app/fonts/font";
 import CatLottie from "@/common/components/CatLottie";
 import {
   ABOUT_KANJI,
@@ -53,13 +53,13 @@ export default function AboutPage() {
         <div className="relative p-5 md:p-8">
           <header className="mb-4 flex items-center justify-between gap-4 border-b border-white/20 pb-4">
             <h1
-              className={`${centuryGothic.className} text-lg font-semibold tracking-widest uppercase md:text-2xl`}
+              className="font-editorial text-lg font-semibold tracking-widest uppercase md:text-2xl"
             >
               {ABOUT_TITLE}
             </h1>
             <span
               aria-hidden="true"
-              className={`${centuryGothic.className} shadow-4xl text-2xl md:text-4xl`}
+              className="font-editorial shadow-4xl text-2xl md:text-4xl"
             >
               {ABOUT_KANJI}
             </span>

@@ -69,13 +69,12 @@ export default function LocationPage({
           >
             Estamos en Granada
           </h1>
-          <p className="max-w-xl text-lg text-white/80 md:text-xl">
-            Consulte las opiniones de nuestros clientes en Google, nuestro
-            horario y cómo llegar a Michi Sushi Bar, en Granada.
+          <p className="max-w-sm text-sm text-white/70 md:text-lg md:max-w-md">
+            Consulte cómo llegar, nuestro horario de apertura y las opiniones de los clientes.
           </p>
           <span
             aria-hidden="true"
-            className="bg-linear-to-r from-transparent via-michi-aqua to-transparent mx-auto mt-4 block h-0.5 w-28 rounded-full"
+            className="bg-linear-to-r from-transparent via-michi-aqua to-transparent mx-auto mt-3 block h-0.5 w-40 rounded-full"
           />
         </header>
 
@@ -203,7 +202,7 @@ export default function LocationPage({
                 size="lg"
                 className="btn-michi-glow bg-primary font-semibold hover:bg-primary!"
               >
-                <Link href="/reservation">Reserva ahora</Link>
+                <Link href="/reservation">Reservar una mesa</Link>
               </Button>
             </div>
           </aside>

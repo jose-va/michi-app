@@ -49,7 +49,7 @@ export default function ReviewsSection({ view }: { view: ReviewsView }) {
             height={18}
             unoptimized
             alt={REVIEWS_TEXT.logoAlt}
-            className="h-4 w-auto aspect-[98/18]"
+            className="aspect-98/18 h-4 w-auto"
           />
         </div>
       </div>
@@ -68,13 +68,14 @@ export default function ReviewsSection({ view }: { view: ReviewsView }) {
                     authorName={review.name}
                   />
                 )}
-                {review.authorHref !== null && review.authorLinkLabel !== null ? (
+                {review.authorHref !== null &&
+                review.authorLinkLabel !== null ? (
                   <a
                     href={review.authorHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={review.authorLinkLabel}
-                    className={`min-w-0 wrap-break-word ${LINK_CLASS}`}
+                    className={`min-w-0 wrap-break-word text-white/90 hover:text-white ${LINK_CLASS}`}
                   >
                     {review.name}
                   </a>
@@ -93,7 +94,8 @@ export default function ReviewsSection({ view }: { view: ReviewsView }) {
                     </span>
                   )}
                   {review.timeText !== null &&
-                    (review.timeHref !== null && review.timeLinkLabel !== null ? (
+                    (review.timeHref !== null &&
+                    review.timeLinkLabel !== null ? (
                       <a
                         href={review.timeHref}
                         target="_blank"
@@ -109,10 +111,14 @@ export default function ReviewsSection({ view }: { view: ReviewsView }) {
                 </p>
               )}
               {review.text !== null && (
-                <p className="text-sm wrap-break-word text-zinc-200">{review.text}</p>
+                <p className="text-sm wrap-break-word text-zinc-200">
+                  {review.text}
+                </p>
               )}
               {review.translated && (
-                <p className="text-xs text-zinc-400">{REVIEWS_TEXT.translated}</p>
+                <p className="text-xs text-zinc-400">
+                  {REVIEWS_TEXT.translated}
+                </p>
               )}
             </li>
           ))}
@@ -123,7 +129,7 @@ export default function ReviewsSection({ view }: { view: ReviewsView }) {
         href={view.placeUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-base font-semibold text-white/90 no-underline transition-colors hover:text-white hover:brightness-110 focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-michi-aqua"
+        className="focus-visible:outline-michi-aqua text-base font-semibold text-white/90 no-underline transition-colors hover:text-white hover:brightness-110 focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         {REVIEWS_TEXT.placeLink}
         <span className="sr-only"> {REVIEWS_TEXT.newTab}</span>

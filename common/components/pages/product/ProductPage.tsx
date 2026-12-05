@@ -1,5 +1,4 @@
 import { ProductService } from "@/service/ProductService";
-import { centuryGothic } from "@/app/fonts/font";
 import { FEATURED_CATEGORY, getCategoryDescription, getCategoryTitle } from "@/common/mappers/category.mapper";
 import { getMainCategoryDescription, getMainCategoryTitle, resolveCategoryFilter } from "@/common/mappers/main-category.mapper";
 import { paginateProducts } from "@/common/utils/product-pagination";
@@ -37,7 +36,7 @@ export default async function ProductPage({
 
     return (
       <>
-        <h2 className={`${centuryGothic.className} categoria-titulo mt-5 text-2xl md:text-3xl font-medium`}>{title}</h2>
+        <h2 className="font-editorial categoria-titulo mt-5 text-2xl md:text-3xl font-medium">{title}</h2>
         {description ? (
           <p className="my-2 ml-2 text-base text-zinc-300">{description}</p>
         ) : null}
@@ -61,7 +60,7 @@ export default async function ProductPage({
 
     return (
       <>
-        <h2 className={`${centuryGothic.className} categoria-titulo mt-5 text-2xl md:text-3xl font-medium`}>{title}</h2>
+        <h2 className="font-editorial categoria-titulo mt-5 text-2xl md:text-3xl font-medium">{title}</h2>
         {description ? (
           <p className="my-2 ml-2 text-base text-zinc-300">{description}</p>
         ) : null}

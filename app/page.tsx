@@ -1,6 +1,6 @@
 ﻿import Image from "next/image";
 import Link from "next/link";
-import { montserrat, centuryGothic } from "./fonts/font";
+import { montserrat } from "./fonts/font";
 import { HomeCarousel } from "@/common/components/ui/HomeCarousel";
 import FadeInLetters from "@/common/components/FadeInLetters";
 import { RevealOnScroll } from "@/common/components/ui/RevealOnScroll";
@@ -99,7 +99,7 @@ export default function Home() {
                 {mottoSection.title}
               </span>
               <p
-                className={`${centuryGothic.className} text-2xl leading-relaxed text-zinc-300 italic md:text-3xl`}
+                className="font-editorial text-2xl leading-relaxed text-zinc-300 italic md:text-3xl"
               >
                 &ldquo;
                 <FadeInLetters text={mottoSection.description} staggerMs={25} />

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useUser } from "../../provider/UserProvider";
 import { SideSheet } from "./SideSheet";
-import { User, XIcon } from "lucide-react";
+import { UserRound, XIcon } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/shadcn/components/button";
 import { isSameTabActivation } from "@/common/utils/auth-activation";
@@ -53,7 +53,7 @@ export default function ProfileAuth({
             aria-label="Abrir panel de usuario"
             className="group -mr-2 flex size-11 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none"
           >
-            <User className="size-6 text-white/90 transition-colors duration-300 group-hover:text-white lg:size-7" />
+            <UserRound className="size-6 text-white/90 transition-colors duration-300 group-hover:text-white lg:size-7" />
           </button>
         </SheetTrigger>
         <SheetContent showCloseButton={false}>

@@ -7,7 +7,7 @@ import SessionNotice from "@/common/components/provider/SessionNotice";
 import { ProductDialogProvider } from "@/common/components/pages/product/ProductDialogProvider";
 import ServiceWorkerRegister from "@/common/components/pwa/ServiceWorkerRegister";
 import { UserService } from "@/service/UserService";
-import { montserrat } from "./fonts/font";
+import { bricolageGrotesque, montserrat, questrial } from "./fonts/font";
 import {
   HOME_DESCRIPTION,
   HOME_TITLE,
@@ -83,7 +83,11 @@ export default async function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const user = await UserService.getProfile();
   return (
-    <html lang="es" className="dark" suppressHydrationWarning>
+    <html
+      lang="es"
+      className={`${questrial.variable} ${bricolageGrotesque.variable} dark`}
+      suppressHydrationWarning
+    >
       <body
         className={`${montserrat.className} min-h-screen bg-[#100d0b] antialiased`}
       >
