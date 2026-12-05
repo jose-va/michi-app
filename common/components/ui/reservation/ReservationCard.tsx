@@ -43,16 +43,18 @@ export default function ReservationCard({
     >
       <Card
         className={cn(
-          "black-glassmorphism hover:shadow-4xl relative h-full rounded-lg border duration-500 hover:-translate-y-2 mt-2",
+          "black-glassmorphism hover:shadow-4xl relative mt-2 h-full rounded-lg border duration-500 hover:-translate-y-2",
           isInactiveReservation(reservation.state) && "opacity-60 grayscale"
         )}
       >
         <CardHeader>
           <p className="flex items-center gap-2 text-sm font-semibold text-white/90">
             <CalendarDays className="size-4" aria-hidden="true" />
-            <span className="text-michi-aqua font-semibold">{dateLabel}</span> · <Clock className="size-4" aria-hidden="true" /> {reservation.startTime}
+            <span className="font-semibold text-white">{dateLabel}</span> ·{" "}
+            <Clock className="size-4" aria-hidden="true" />{" "}
+            {reservation.startTime}
           </p>
-          <div className="flex items-center justify-between mt-2">
+          <div className="mt-2 flex items-center justify-between">
             <div className="flex items-center gap-3">
               {!imageFailed && (
                 <img
@@ -77,7 +79,7 @@ export default function ReservationCard({
               {reservation.guests}
             </span>
           </div>
-          <span className="text-pretty flex text-white/90">
+          <span className="flex text-pretty text-white/90">
             {reservation.observations || "Sin observaciones"}
           </span>
         </CardContent>
@@ -85,13 +87,19 @@ export default function ReservationCard({
           {/* TODO: sustituye este href temporal por el enlace definitivo del teléfono */}
           <Link
             href={`tel:${reservation.phone}`}
-            className="flex items-center gap-2 font-normal hover:scale-101 text-white/90 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="flex items-center gap-2 font-normal text-white/90 transition-colors hover:scale-101 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <Phone className="size-4" /> {reservation.phone}
           </Link>
         </CardFooter>
         {reservation.id && !isInactiveReservation(reservation.state) && (
-          <ReservationCancel id={reservation.id} name={reservation.name} date={reservation.date} startTime={reservation.startTime} triggerButtonClassName="absolute top-2 right-4" />
+          <ReservationCancel
+            id={reservation.id}
+            name={reservation.name}
+            date={reservation.date}
+            startTime={reservation.startTime}
+            triggerButtonClassName="absolute top-2 right-4"
+          />
         )}
       </Card>
     </div>
