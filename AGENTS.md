@@ -22,7 +22,7 @@ Michi Sushi Granada es la plataforma web de un restaurante de sushi en Granada. 
 ```bash
 npm ci
 npm run dev
-npm test                                   # batería completa (tsx --test), antes de cada commit
+npm test                                   # batería completa (tsx --test), solo antes de cada commit
 npx tsx --test tests/<nombre>.test.ts      # solo los archivos de prueba indicados
 npm run lint
 npx tsc --noEmit
@@ -30,7 +30,7 @@ npm run build
 npm run start
 ```
 
-Las pruebas TypeScript usan el runner integrado de Node mediante `tsx` y están en `tests/` con el patrón `*.test.ts`. Durante el trabajo, ejecuta solo los archivos de prueba afectados por los cambios (`npx tsx --test tests/a.test.ts tests/b.test.ts`); la batería completa `npm test` se ejecuta una vez antes de cada commit o al cerrar una tanda de trabajo. Configura `BACKEND_URL` para las funciones que llaman al backend.
+Las pruebas TypeScript usan el runner integrado de Node mediante `tsx` y están en `tests/` con el patrón `*.test.ts`. Durante el trabajo, ejecuta solo los archivos de prueba afectados por los cambios (`npx tsx --test tests/a.test.ts tests/b.test.ts`); la batería completa `npm test` se ejecuta una sola vez, justo antes de cada commit (y en la validación final de una spec SDD), nunca al terminar una tarea o una feature. Configura `BACKEND_URL` para las funciones que llaman al backend.
 
 ## Convenciones
 
@@ -83,13 +83,13 @@ Las pruebas TypeScript usan el runner integrado de Node mediante `tsx` y están 
 
 - ✅ Reutiliza tipos y servicios existentes y ejecuta las verificaciones relevantes.
 - ⚠️ Consulta antes de añadir dependencias o cambiar contratos de datos/API o el flujo de autenticación.
-- 🚫 No omitas la verificación de cada tarea (pruebas afectadas, `npm run lint` y `npx tsc --noEmit`) ni la batería completa `npm test` antes de cada commit.
+- 🚫 No omitas la verificación de cada tarea (pruebas afectadas, `npm run lint` y `npx tsc --noEmit`) ni la batería completa `npm test` justo antes de cada commit.
 
 ## Verificación
 
 - Durante el trabajo, ejecuta solo los archivos de prueba afectados por los cambios: `npx tsx --test <archivos de prueba>`.
-- Al terminar cada tarea con cambios de código, ejecuta los archivos de prueba afectados (deben quedar en verde), `npm run lint` y `npx tsc --noEmit`; no ejecutes la batería completa en cada tarea. Si no hay cambios de código, no hace falta.
-- Ejecuta una vez la batería completa `npm test` antes de cada commit o al cerrar una tanda de trabajo (cuando lo pida el usuario o el coordinador); esta verificación previa al commit no se omite nunca y, si falla, no se hace commit. Añade `npm run build` si el cambio afecta al build, rutas o configuración.
+- Al terminar cada tarea con cambios de código, ejecuta los archivos de prueba afectados (deben quedar en verde), `npm run lint` y `npx tsc --noEmit`; no ejecutes la batería completa al terminar una tarea ni una feature (`/feature`). Si no hay cambios de código, no hace falta.
+- Ejecuta la batería completa `npm test` una sola vez, justo antes de cada commit; esta verificación no se omite nunca y, si falla, no se hace commit. En SDD también se ejecuta al cerrar una spec completa, en la validación final RF por RF de `reviewer`. Si los commits los hace el usuario, recuérdale que la ejecute antes. Añade `npm run build` si el cambio afecta al build, rutas o configuración.
 - En tareas SDD, escribe primero las pruebas (en rojo) y comprueba el rojo y el verde ejecutando solo esos archivos con `npx tsx --test <archivos de prueba>`; comunica cualquier limitación del entorno.
 - Para cambios de interfaz, comprueba el comportamiento en navegador. Si Chrome DevTools MCP está conectado, úsalo; si no está disponible, indícalo y describe qué verificación alternativa pudiste hacer.
 - La verificación end-to-end de páginas y acciones que llaman al backend requiere `BACKEND_URL` y un backend accesible.
