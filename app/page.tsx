@@ -30,6 +30,9 @@ export default function Home() {
     reservationsSection,
     deliverySection,
   ] = HOME_SECTIONS;
+  const [mottoLead, mottoHighlight] = mottoSection.description.split(
+    /(?=calidez granaína\.)/,
+  );
 
   return (
     <>
@@ -85,27 +88,30 @@ export default function Home() {
         </div>
 
         <div className="flex flex-col gap-20 md:gap-20">
-          <section
-            id="seccion-lema"
-            aria-label="Lema del restaurante"
-            className="mx-auto my-6 w-full max-w-3xl bg-transparent px-2 text-center md:my-10"
-          >
-            <div className="flex flex-col items-center space-y-6">
-              <blockquote className="font-editorial text-[22px] leading-relaxed text-balance text-zinc-100 [text-shadow:0_2px_16px_rgba(0,0,0,0.9)] md:text-4xl">
-                <span aria-hidden="true" className="text-michi-sake/80 mr-1">
-                  &ldquo;
+          <RevealOnScroll>
+            <section
+              id="seccion-lema"
+              aria-label="Lema del restaurante"
+              className="mx-auto my-6 w-full max-w-2xl px-2 md:my-10"
+            >
+              <div className="border-michi-sake/50 relative border-l-2 pl-5 md:pl-8">
+                <span
+                  aria-hidden="true"
+                  className="font-editorial text-michi-sand/20 pointer-events-none absolute -top-4 right-2 text-6xl select-none md:text-7xl"
+                >
+                  道
                 </span>
-                {mottoSection.description}
-                <span aria-hidden="true" className="text-michi-sake/80 ml-1">
-                  &rdquo;
-                </span>
-              </blockquote>
-              <span
-                aria-hidden="true"
-                className="via-michi-sake/60 block h-px w-32 bg-linear-to-r from-transparent to-transparent md:w-44"
-              />
-            </div>
-          </section>
+                <blockquote className="font-motto text-2xl leading-snug text-zinc-300 italic md:text-4xl md:leading-snug">
+                  {mottoLead}
+                  {mottoHighlight && (
+                    <span className="text-michi-sand font-medium not-italic">
+                      {mottoHighlight}
+                    </span>
+                  )}
+                </blockquote>
+              </div>
+            </section>
+          </RevealOnScroll>
 
           <RevealOnScroll>
             <section
@@ -143,16 +149,16 @@ export default function Home() {
                       aboutSection.imageAlt ||
                       "Sobre nosotros"
                     }
-                    className="aspect-[4/5] w-full shadow-2xl md:w-[360px] lg:w-[400px]"
+                    className="aspect-[3/4] w-full shadow-2xl md:w-[360px] lg:w-[400px]"
                   />
                 ) : (
                   aboutSection.image && (
-                    <div className="relative aspect-[4/5] w-full overflow-hidden md:w-[360px] lg:w-[400px]">
+                    <div className="relative aspect-[3/4] w-full overflow-hidden md:w-[360px] lg:w-[400px]">
                       <Image
                         src={aboutSection.image}
                         alt={aboutSection.imageAlt || "Sobre nosotros"}
                         fill
-                        className="object-cover transition-transform duration-700 ease-out hover:scale-105"
+                        className="object-cover transition-transform duration-700 ease-out"
                         sizes="(max-width: 768px) 100vw, 400px"
                       />
                     </div>
@@ -168,7 +174,7 @@ export default function Home() {
               aria-label="Ubicación de Michi Sushi"
               className="grid items-center gap-8 bg-transparent md:grid-cols-2"
             >
-              <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl">
+              <div className="relative aspect-4/3 w-full overflow-hidden">
                 <GoogleMaps zoom={12} />
               </div>
 
@@ -220,13 +226,13 @@ export default function Home() {
                 </Button>
               </div>
 
-              <div className="relative order-1 aspect-video w-full overflow-hidden rounded-2xl md:order-2">
+              <div className="relative order-1 aspect-video w-full overflow-hidden md:order-2">
                 {menuSection.image && (
                   <Image
                     src={menuSection.image}
                     alt={menuSection.imageAlt || "Carta de sushi"}
                     fill
-                    className="object-cover transition-transform duration-700 ease-out hover:scale-105"
+                    className="object-cover transition-transform duration-700 ease-out"
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 )}
@@ -246,9 +252,9 @@ export default function Home() {
             <section
               id="seccion-reservas"
               aria-label="Reservas en Michi Sushi"
-              className="grid items-center gap-8 bg-transparent md:grid-cols-2"
+              className="mt-8 grid items-center gap-8 bg-transparent md:mt-12 md:grid-cols-2"
             >
-              <div className="relative order-1 aspect-video w-full overflow-hidden rounded-2xl">
+              <div className="relative order-1 aspect-5/4 w-full overflow-hidden">
                 {reservationsSection.image && (
                   <Image
                     src={reservationsSection.image}
@@ -256,7 +262,7 @@ export default function Home() {
                       reservationsSection.imageAlt || "Reservas en restaurante"
                     }
                     fill
-                    className="scale-105 object-cover object-bottom transition-transform duration-700 ease-out hover:scale-110"
+                    className="object-cover object-top transition-transform duration-700 ease-out scale-105"
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 )}
@@ -304,7 +310,7 @@ export default function Home() {
                     href={UBER_EATS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center transition-transform hover:scale-105 hover:cursor-pointer hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="inline-flex items-center transition-transform hover:cursor-pointer hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     <Image
                       src="/logos/pedir_uber.webp"
@@ -324,7 +330,7 @@ export default function Home() {
                     href={GLOVO_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center transition-transform hover:scale-105 hover:cursor-pointer hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="inline-flex items-center transition-transform hover:cursor-pointer hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     <Image
                       src="/logos/pedir_glovo.webp"
@@ -352,7 +358,7 @@ export default function Home() {
                       "Sushi de Michi para pedir a domicilio"
                     }
                     fill
-                    className="object-cover transition-transform duration-700 ease-out hover:scale-105"
+                    className="object-cover transition-transform duration-700 ease-out"
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 )}

@@ -36,7 +36,7 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
       "Fusionamos técnica nipona y alma atlántica en un espacio de libertad creativa, donde cada plato, es un lienzo.",
     image: "/portada.jpg",
     imageAlt: "Tabla de sushi variado con el cartel de Michi Café & Sushi Bar",
-    video: "/videos/1208.mp4",
+    video: "/videos/michi-preview.mp4",
     videoLabel: "Presentación en vídeo de sushi en Michi Sushi Granada",
     actionLabel: "Conócenos",
     actionHref: "/about",

@@ -7,7 +7,12 @@ import SessionNotice from "@/common/components/provider/SessionNotice";
 import { ProductDialogProvider } from "@/common/components/pages/product/ProductDialogProvider";
 import ServiceWorkerRegister from "@/common/components/pwa/ServiceWorkerRegister";
 import { UserService } from "@/service/UserService";
-import { bricolageGrotesque, montserrat, questrial } from "./fonts/font";
+import {
+  bricolageGrotesque,
+  cormorantGaramond,
+  montserrat,
+  questrial,
+} from "./fonts/font";
 import {
   HOME_DESCRIPTION,
   HOME_TITLE,
@@ -85,7 +90,7 @@ export default async function RootLayout({
   return (
     <html
       lang="es"
-      className={`${questrial.variable} ${bricolageGrotesque.variable} dark`}
+      className={`${questrial.variable} ${bricolageGrotesque.variable} ${cormorantGaramond.variable} dark`}
       suppressHydrationWarning
     >
       <body
