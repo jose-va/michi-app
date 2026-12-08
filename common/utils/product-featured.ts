@@ -5,6 +5,11 @@ export function normalizeFeatured(value: boolean | null | undefined): boolean {
   return value === true;
 }
 
+/** Ausente, nulo o falso equivalen a no vegano. */
+export function normalizeVegan(value: boolean | null | undefined): boolean {
+  return value === true;
+}
+
 /**
  * Un producto es inactivo si `status` no es `true` (falso o ausente). El
  * backend solo envía inactivos al admin; aquí no se filtra por rol.
@@ -14,7 +19,7 @@ export function isInactiveProduct(product: Pick<Product, "status">): boolean {
 }
 
 /**
- * Query string (sin "?") del endpoint de destacados. Recorta el nombre,
+ * Query string (sin "?") de los endpoints de destacados y veganos. Recorta el nombre,
  * ignora nombre en blanco y alérgenos vacíos, y nunca incluye `category`.
  */
 export function buildFeaturedQuery({

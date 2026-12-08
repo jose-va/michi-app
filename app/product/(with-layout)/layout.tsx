@@ -5,6 +5,7 @@ import AllergenSelect from "@/common/components/layout/product/AllergenSelect";
 import CartaDownloadButton from "@/common/components/layout/product/CartaDownloadButton";
 import { UserService } from "@/service/UserService";
 import ActivateButton from "@/common/components/layout/product/ActivateButton";
+import SubcategoryChips from "@/common/components/layout/product/SubcategoryChips";
 
 export default async function ProductLayout({
   children,
@@ -29,6 +30,7 @@ export default async function ProductLayout({
           <UberSync />
         </div>
       </div>
+      <SubcategoryChips />
       {children}
     </>
   );

@@ -138,6 +138,27 @@ export class ProductService {
     }
   }
 
+  static async getVeganProducts(
+    params?: { name?: string; allergens?: string[] },
+    overrides?: ReadOverrides,
+  ): Promise<Product[]> {
+    try {
+      const { fetcher, baseUrl, init } = await this.readRequest(overrides);
+      const query = buildFeaturedQuery(params ?? {});
+      const url = `${baseUrl}/products/vegan${query ? `?${query}` : ""}`;
+      const response = await fetcher(url, init);
+
+      if (!response.ok) {
+        console.error(`Error al obtener productos veganos: ${response.status}`);
+        return [];
+      }
+      return parseFeaturedResponse(await response.json());
+    } catch (error) {
+      console.error("Error al obtener productos veganos:", error);
+      return [];
+    }
+  }
+
   static async create(
     data: ProductFormValues,
     overrides?: {

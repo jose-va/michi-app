@@ -11,10 +11,11 @@ import {
 import TapTooltip from "@/common/components/ui/TapTooltip";
 import { Badge } from "@/shadcn/components/badge";
 import Image from "next/image";
-import { Crown} from "lucide-react";
+import { Crown, Leaf } from "lucide-react";
 import {
   isInactiveProduct,
   normalizeFeatured,
+  normalizeVegan,
 } from "@/common/utils/product-featured";
 import { useState } from "react";
 import {
@@ -45,6 +46,9 @@ export default function ProductCard({
   const favoriteProducts =
     user?.role === "ROLE_USER" ? user.favoriteProducts : [];
   const isFeatured = normalizeFeatured(product.featured);
+  const isVegan = normalizeVegan(product.vegan);
+  // Con las dos marcas solo se muestra la de destacado.
+  const showVegan = isVegan && !isFeatured;
   const isInactive = isInactiveProduct(product);
   const featuredIcon = (
     <TapTooltip content="Producto destacado">
@@ -56,6 +60,21 @@ export default function ProductCard({
           role="img"
           aria-label="Producto destacado"
           className="size-4 fill-amber-600/25 stroke-2"
+        />
+      </span>
+    </TapTooltip>
+  );
+  const veganIcon = (
+    <TapTooltip content="Producto vegano">
+      <span
+        role="img"
+        aria-label="Producto vegano"
+        title="Producto vegano"
+        className="inline-flex size-8 items-center justify-center rounded-full bg-gradient-to-br from-green-100 to-green-300/90 text-green-800 shadow-sm ring-1 ring-green-400/70 backdrop-blur-md"
+      >
+        <Leaf
+          aria-hidden="true"
+          className="size-4 fill-green-600/25 stroke-2"
         />
       </span>
     </TapTooltip>
@@ -93,6 +112,7 @@ export default function ProductCard({
             </Badge>
             {isInactive && <InactiveProductBadge />}
             {isFeatured && featuredIcon}
+            {showVegan && veganIcon}
           </div>
         ) : (
           <div className="relative overflow-hidden rounded-t-lg">
@@ -115,6 +135,11 @@ export default function ProductCard({
             {isFeatured && (
               <span className="absolute top-2 right-2 drop-shadow-[0_0_2px_rgba(0,0,0,0.9)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]">
                 {featuredIcon}
+              </span>
+            )}
+            {showVegan && (
+              <span className="absolute top-2 right-2 drop-shadow-[0_0_2px_rgba(0,0,0,0.9)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]">
+                {veganIcon}
               </span>
             )}
           </div>
@@ -173,7 +198,7 @@ export default function ProductCard({
                 ))}
               </div>
             ) : (
-              <p className="flex min-h-[25px] items-center font-medium text-xs text-zinc-400">
+              <p className="flex min-h-[25px] items-center text-xs font-medium text-zinc-400">
                 Este plato no contiene alérgenos
               </p>
             )}

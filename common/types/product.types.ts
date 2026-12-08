@@ -11,6 +11,7 @@ export type Product = {
   price: number;
   status?: boolean;
   featured?: boolean | null;
+  vegan?: boolean | null;
 };
 
 export type Page<Product> = {

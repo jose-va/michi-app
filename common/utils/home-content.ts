@@ -60,7 +60,7 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
     title: "Reserva mesa",
     description:
       "Disfruta de una experiencia gastronómica japonesa auténtica y cercana. Reserva ya tu mesa online.",
-    image: "/images/IMG_1231.webp",
+    image: "/images/Exterior Michi.webp",
     imageAlt: "Reserva tu mesa en Michi Sushi",
     actionLabel: "Reservar",
     actionHref: "/reservation",
@@ -70,7 +70,7 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
     title: "PIDE A DOMICILIO",
     description:
       "Tu sushi favorito en casa con Uber Eats o Glovo. Pide desde su aplicación.",
-    image: "/images/Dish Composition [5_4-2304x2880-watermarked] d88.webp",
+    image: "/images/Dish Composition.webp",
     imageAlt: "Sushi de Michi para pedir a domicilio",
     actionLabel: "Pedir en Uber Eats",
     actionHref: UBER_EATS_URL,

@@ -1,7 +1,11 @@
 "use client";
 
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
-import { resetPageParam } from "@/common/utils/product-filters";
+import {
+  buildProductHref,
+  parseProductQuery,
+  withAllergens,
+} from "@/common/utils/product-query";
 import AllergenPicker from "@/common/components/layout/product/AllergenPicker";
 import { getAllergenCountLabel } from "@/common/mappers/allergen.mapper";
 
@@ -10,13 +14,14 @@ export default function AllergenSelect() {
   const pathname = usePathname();
   const router = useRouter();
 
-  const selected = searchParams.getAll("allergens");
+  const query = parseProductQuery(searchParams);
+  const selected = query.allergens;
 
-  const handleChange = (selected: string[]) => {
-    const params = resetPageParam(searchParams);
-    params.delete("allergens");
-    selected.forEach((a) => params.append("allergens", a));
-    router.push(`${pathname}?${params.toString()}`);
+  // Conserva la subcategoría y vuelve a la página 1, sin añadir historial ni
+  // desplazar la vista (RF-16, RF-19, RF-24).
+  const handleChange = (list: string[]) => {
+    const next = withAllergens(query, list);
+    router.replace(buildProductHref(pathname, next), { scroll: false });
   };
 
   return (

@@ -10,6 +10,13 @@ import {
 } from "@/shadcn/components/pagination";
 
 import { cn } from "@/lib/utils";
+import { paginationIntent } from "@/common/utils/listing-focus";
+import {
+  buildProductHref,
+  getProductQueryKey,
+  parseProductQuery,
+  withPage,
+} from "@/common/utils/product-query";
 
 interface Props {
   currentPage: number;
@@ -21,10 +28,13 @@ export function ProductPagination({ currentPage, totalPages }: Props) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
+  // Paginar añade entrada al historial (push) sin desplazar; el listado nuevo
+  // consume la intención y sube la vista y el foco (RF-19, RF-23).
   function goToPage(page: number) {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("page", String(page));
-    router.push(`${pathname}?${params.toString()}`);
+    const query = parseProductQuery(searchParams);
+    const next = withPage(query, page);
+    paginationIntent.mark(getProductQueryKey(next));
+    router.push(buildProductHref(pathname, next), { scroll: false });
   }
 
   return (

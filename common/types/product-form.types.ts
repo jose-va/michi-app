@@ -14,6 +14,7 @@ export const productFormSchema = z.object({
   pieces: z.number().int().min(0),
   position: z.number().int().min(0).optional(),
   featured: z.boolean().optional(),
+  vegan: z.boolean().optional(),
 });
 
 export type ProductFormValues = z.infer<typeof productFormSchema>;

@@ -20,7 +20,7 @@ export function ProductEmpty() {
             className="size-8"
           />
         </EmptyMedia>
-        <EmptyTitle>No hay productos</EmptyTitle>
+        <EmptyTitle tabIndex={-1} data-listing-focus>No hay productos</EmptyTitle>
         <EmptyDescription className="max-w-xs text-pretty">
           No se ha encontrado ningún producto, prueba con un nombre o categoría
           distinta.

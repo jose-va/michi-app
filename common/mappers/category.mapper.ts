@@ -24,13 +24,21 @@ export function isFeaturedCategory(value?: string): boolean {
   return value?.trim().toLowerCase() === FEATURED_CATEGORY;
 }
 
+export const VEGAN_CATEGORY = "vegan";
+
+export function isVeganCategory(value?: string): boolean {
+  return value?.trim().toLowerCase() === VEGAN_CATEGORY;
+}
+
 export function getCategoryTitle(category: string): string {
   if (isFeaturedCategory(category)) return "Destacados";
+  if (isVeganCategory(category)) return "Veganos";
   return categoryInfo.get(category)?.title ?? category;
 }
 
 export function getCategoryDescription(category: string): string {
   if (isFeaturedCategory(category)) return "Recomendaciones de la casa y platos más vendidos.";
+  if (isVeganCategory(category)) return "Platos elaborados sin ingredientes de origen animal.";
   return categoryInfo.get(category)?.description ?? "";
 }
 

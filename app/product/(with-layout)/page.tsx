@@ -3,6 +3,11 @@ import SkeletonCards from "@/common/components/skeletons/SkeletonCards";
 import JsonLd from "@/common/components/JsonLd";
 import { productJsonLd } from "@/lib/schema";
 import {
+  getProductQueryKey,
+  parseProductQuery,
+  toSearchParamsReader,
+} from "@/common/utils/product-query";
+import {
   PRODUCT_DESCRIPTION,
   PRODUCT_TITLE,
   sharedOpenGraph,
@@ -35,28 +40,18 @@ export const metadata: Metadata = {
 export default async function ProductDashboard({
   searchParams,
 }: {
-  searchParams: Promise<{
-    category?: string;
-    name?: string;
-    allergens?: string[];
-    page?: string;
-  }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { category, name, allergens, page } = await searchParams;
+  // Interpretación única de la consulta (RF-17); la clave canónica decide
+  // cuándo se vuelve a mostrar el esqueleto (RF-22).
+  const query = parseProductQuery(toSearchParamsReader(await searchParams));
+  const queryKey = getProductQueryKey(query);
 
   return (
     <section>
       <JsonLd data={productJsonLd} />
-      <Suspense
-        fallback={<SkeletonCards />}
-        key={`${name}-${category}-${allergens}-${page}`}
-      >
-        <ProductPage
-          category={category}
-          name={name}
-          allergens={allergens}
-          page={page ? parseInt(page) : 0}
-        />
+      <Suspense fallback={<SkeletonCards />} key={queryKey}>
+        <ProductPage query={query} queryKey={queryKey} />
       </Suspense>
     </section>
   );

@@ -203,6 +203,24 @@ export default function ProductForm({
           </FormItem>
         )}
       />
+
+      <FormField
+        control={form.control}
+        name="vegan"
+        render={({ field }) => (
+          <FormItem className="flex flex-row items-center gap-2">
+            <FormControl>
+              <Checkbox
+                checked={field.value === true}
+                onCheckedChange={(checked) => field.onChange(checked === true)}
+                onBlur={field.onBlur}
+              />
+            </FormControl>
+            <FormLabel>Vegano <span className="font-normal text-muted-foreground">(opcional)</span></FormLabel>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
     </div>
   );
 }

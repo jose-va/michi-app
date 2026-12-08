@@ -1,29 +1,55 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { Search } from "lucide-react";
-import { resetPageParam } from "@/common/utils/product-filters";
 import { Input } from "@/shadcn/components/input";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { shouldSyncSearchInput } from "@/common/utils/listing-focus";
+import {
+  buildProductHref,
+  parseProductQuery,
+  withName,
+} from "@/common/utils/product-query";
 
 export default function ProductSearch() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
 
-  function handleSearch(value: string) {
-    const params = resetPageParam(searchParams);
-    params.set("name", value.toLocaleLowerCase());
+  const query = parseProductQuery(searchParams);
+  const inputRef = useRef<HTMLInputElement>(null);
+  // Direcciones que ha escrito el propio buscador y aún no ha alcanzado la URL.
+  const pendingTyped = useRef<string[]>([]);
 
-    router.replace(`${pathname}?${params.toString()}`);
+  // Cada pulsación conserva la subcategoría y vuelve a la página 1, sin añadir
+  // historial ni desplazar la vista (RF-16, RF-19, RF-24).
+  function handleSearch(value: string) {
+    const next = withName(query, value);
+    pendingTyped.current.push(next.name);
+    router.replace(buildProductHref(pathname, next), { scroll: false });
   }
+
+  // El campo no es controlado: muestra `name` al cargar (defaultValue) y se
+  // sincroniza con Atrás/Adelante o un enlace sin reescribir lo tecleado (RF-27).
+  useEffect(() => {
+    const input = inputRef.current;
+    if (!input) return;
+    if (pendingTyped.current.at(-1) === query.name) pendingTyped.current = [];
+    if (shouldSyncSearchInput(query.name, input.value, pendingTyped.current)) {
+      input.value = query.name;
+      pendingTyped.current = [];
+    }
+  }, [query.name]);
 
   return (
     <div className="filter-input w-full max-w-sm gap-1.5 focus-within:ring-1 focus-within:ring-white/20 focus-within:text-white">
       <Search className="text-muted-foreground h-4 w-4" />
       <Input
+        ref={inputRef}
         type="search"
         placeholder="Buscar productos..."
         className="border-0 bg-transparent! focus-visible:ring-0 text-md dark:hover:bg-black/20 hover:cursor-text"
+        defaultValue={query.name}
         onChange={(e) => handleSearch(e.target.value)}
       />
     </div>

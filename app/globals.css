@@ -448,7 +448,7 @@
 }
 
 .categoria-titulo {
-  --trazo: #090B0C;
+  --trazo: #181b1d;
   --texto: #ffffff;
   --alto: 64px;
   --ext-izq: calc(var(--alto) * 1.17);
@@ -465,6 +465,9 @@
   padding: 0 calc(var(--ext-izq) * .9) var(--ajuste) calc(var(--ext-der) * .45);
   color: var(--texto);
   z-index: 0;
+  /* sombra que sigue la forma del trazo: va aquí y no en ::before porque la máscara
+     se aplica después del filter y recortaría la sombra; borde claro tenue + sombra suave */
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.14)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
 }
 
 /* 2. El trazo (pseudo-elemento) */
@@ -475,7 +478,7 @@
   z-index: -1;
   background: var(--trazo);    /* el COLOR */
   transform: scaleX(-1);       /* ESPEJO: parte gruesa a la izquierda, cerdas a la derecha */
-  -webkit-mask:                /* la FORMA (los SVG) */
+  -webkit-mask:              /* la FORMA (los SVG) */
     url("/pincel/trazo-izq.svg")    left  / var(--ext-izq) 100% no-repeat,
     url("/pincel/trazo-der.svg")    right / var(--ext-der) 100% no-repeat,
     url("/pincel/trazo-centro.svg") calc(var(--ext-izq) - 1px) 0 / calc(100% - var(--ext-izq) - var(--ext-der) + 2px) 100% no-repeat;

@@ -28,7 +28,7 @@ import { useLoadedHours } from "@/common/hooks/use-loaded-hours";
 import { getHoursKey } from "@/common/utils/reservation-hours";
 import ReservationStatusBadge from "@/common/components/ui/reservation/ReservationStatusBadge";
 
-const SIDE_IMAGE_SRC = "/images/2326ceaf-1ded-46d3-b174-c7c6cfe55ed6.webp";
+const SIDE_IMAGE_SRC = "/images/Foto sushi.webp";
 const SIDE_IMAGE_ALT = "Local Michi Sushi Granada";
 
 const STEP_COPY = {

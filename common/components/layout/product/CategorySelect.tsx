@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  MAIN_FILTER_OPTIONS,
-  resolveCategoryFilter,
-} from "@/common/mappers/main-category.mapper";
+import { MAIN_FILTER_OPTIONS } from "@/common/mappers/main-category.mapper";
 import {
   Select,
   SelectContent,
@@ -13,27 +10,32 @@ import {
   SelectTrigger,
 } from "@/shadcn/components/select";
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
-import { resetPageParam } from "@/common/utils/product-filters";
+import {
+  buildProductHref,
+  parseProductQuery,
+  withCategory,
+} from "@/common/utils/product-query";
 
 export const CategorySelect = () => {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
 
-  const rawCategory = searchParams.get("category");
-  const resolved = resolveCategoryFilter(rawCategory ?? undefined);
+  const query = parseProductQuery(searchParams);
   const currentCategory =
-    resolved.kind === "featured"
+    query.category.kind === "featured"
       ? "featured"
-      : resolved.kind === "main"
-        ? resolved.main
-        : undefined;
+      : query.category.kind === "vegan"
+        ? "vegan"
+        : query.category.kind === "main"
+          ? query.category.main
+          : undefined;
 
+  // Cambiar la principal quita la subcategoría y vuelve a la página 1, sin
+  // añadir historial ni desplazar la vista (RF-16, RF-19, RF-24).
   function handleCategory(value: string) {
-    const params = resetPageParam(searchParams);
-    params.set("category", value);
-
-    router.replace(`${pathname}?${params.toString()}`);
+    const next = withCategory(query, value);
+    router.replace(buildProductHref(pathname, next), { scroll: false });
   }
   return (
     <Select value={currentCategory} onValueChange={handleCategory}>

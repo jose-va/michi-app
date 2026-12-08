@@ -66,6 +66,7 @@ export function isMainCategory(value: unknown): value is MainCategory {
 export type ResolvedCategoryFilter =
   | { kind: "all" }
   | { kind: "featured" }
+  | { kind: "vegan" }
   | { kind: "main"; main: MainCategory }
   | { kind: "invalid" };
 
@@ -76,16 +77,18 @@ export function resolveCategoryFilter(raw?: string): ResolvedCategoryFilter {
   const lower = trimmed.toLowerCase();
   if (lower === "all") return { kind: "all" };
   if (lower === "featured") return { kind: "featured" };
+  if (lower === "vegan") return { kind: "vegan" };
   const upper = trimmed.toUpperCase();
   if (isMainCategory(upper)) return { kind: "main", main: upper };
   return { kind: "invalid" };
 }
 
 export const MAIN_FILTER_OPTIONS: ReadonlyArray<{
-  value: "featured" | MainCategory;
+  value: "featured" | "vegan" | MainCategory;
   label: string;
 }> = [
   { value: "featured", label: "Destacados" },
+  { value: "vegan", label: "Veganos" },
   ...MAIN_CATEGORIES.filter((main) => main !== "DESSERTS").map((main) => ({
     value: main,
     label: mainCategoryInfo[main].title,

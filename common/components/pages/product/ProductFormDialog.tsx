@@ -35,7 +35,7 @@ import {
   shouldDeleteOldProductImage,
   validateProductImageFile,
 } from "@/common/utils/product-image";
-import { normalizeFeatured } from "@/common/utils/product-featured";
+import { normalizeFeatured, normalizeVegan } from "@/common/utils/product-featured";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { XIcon } from "lucide-react";
@@ -71,6 +71,7 @@ export default function ProductFormDialog({
       pieces: product?.pieces ?? 0,
       position: product?.position, // valor oculto: se reenvía en el PUT; se gestiona en base de datos
       featured: normalizeFeatured(product?.featured),
+      vegan: normalizeVegan(product?.vegan),
     },
   });
 
@@ -119,7 +120,11 @@ export default function ProductFormDialog({
   };
 
   const onSubmit = async (data: ProductFormValues) => {
-    const payload = { ...data, featured: normalizeFeatured(data.featured) };
+    const payload = {
+      ...data,
+      featured: normalizeFeatured(data.featured),
+      vegan: normalizeVegan(data.vegan),
+    };
     if (product?.id) {
       const updated = await updateProduct(product.id, payload);
       if (updated) {
