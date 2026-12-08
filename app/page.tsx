@@ -92,12 +92,16 @@ export default function Home() {
             <section
               id="seccion-lema"
               aria-label="Lema del restaurante"
-              className="mx-auto my-6 w-full max-w-2xl px-2 md:my-10"
+              className="mx-auto mt-10 mb-2 w-full max-w-2xl px-2 md:mt-14 md:mb-6"
             >
-              <div className="border-michi-sake/50 relative border-l-2 pl-5 md:pl-8">
+              <div className="border-michi-sake/50 relative border-l-2 pt-4 pl-5 md:pt-6 md:pl-8">
                 <span
                   aria-hidden="true"
-                  className="font-editorial text-michi-sand/20 pointer-events-none absolute -top-4 right-2 text-6xl select-none md:text-7xl"
+                  className="bg-michi-sake/50 pointer-events-none absolute top-full -left-0.5 h-30 w-0.5 md:hidden"
+                />
+                <span
+                  aria-hidden="true"
+                  className="font-editorial text-michi-sand/20 pointer-events-none absolute top-2 right-2 text-6xl select-none md:top-3 md:text-7xl"
                 >
                   道
                 </span>

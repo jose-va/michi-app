@@ -45,7 +45,7 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
     id: "location",
     title: "Dónde estamos",
     description:
-      "Visítenos en Calle Gutierre Tibón, Santiago Lozano, 8, local 2. Nos encontramos cerca del campus universitario de Cartuja.",
+      "Visítenos en Calle Gutierre Tibón, Santiago Lozano, 8, Local 2. Nos encontramos cerca del campus universitario de Cartuja.",
     actionLabel: "Cómo llegar",
     actionHref: "/location",
   },
@@ -53,7 +53,7 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
     id: "menu",
     title: "NUESTRA CARTA",
     description:
-      "Entrantes, platos calientes, sushi, makis especiales y combinados. Todos los platos se preparan con ingredientes de calidad.",
+      "Entrantes, platos calientes, sushi, maki rolls y combinados. Todos los platos se preparan con ingredientes de calidad.",
     image: "/images/Ebi Pasión.webp",
     imageAlt: "Ebi Pasión",
     actionLabel: "Ver carta",
