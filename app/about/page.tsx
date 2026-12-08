@@ -48,9 +48,9 @@ export default function AboutPage() {
       <JsonLd data={aboutJsonLd} />
       <article
         lang="es"
-        className={`${montserrat.className} relative mx-auto w-full max-w-prose overflow-hidden rounded-lg border border-white/10 bg-black/90 text-white shadow-lg backdrop-blur-md`}
+        className={`${montserrat.className} relative mx-auto w-full max-w-prose overflow-hidden rounded-lg border border-white/20 bg-zinc-950/90 text-white shadow-2xl backdrop-blur-md`}
       >
-        <div className="relative p-5 md:p-8">
+        <div className="relative z-20 p-5 md:p-8">
           <header className="mb-4 flex items-center justify-between gap-4 border-b border-white/20 pb-4">
             <h1
               className="font-editorial text-lg font-semibold tracking-widest uppercase md:text-2xl"
@@ -90,7 +90,7 @@ export default function AboutPage() {
         </div>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10"
+          className="pointer-events-none absolute inset-0 z-0"
         >
           <Image
             src={buildAboutImageUrl()}
@@ -98,8 +98,9 @@ export default function AboutPage() {
             fill
             priority
             sizes="(min-width: 768px) 65ch, 100vw"
-            className="object-cover object-top opacity-30 brightness-75"
+            className="object-cover object-top opacity-40 brightness-90"
           />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black/60" />
         </div>
       </article>
       <div

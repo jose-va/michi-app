@@ -10,6 +10,8 @@ export interface HomeSection {
   description: string;
   image?: string;
   imageAlt?: string;
+  video?: string;
+  videoLabel?: string;
   actionLabel?: string;
   actionHref?: string;
 }
@@ -23,17 +25,19 @@ export const GLOVO_URL =
 export const HOME_SECTIONS: readonly HomeSection[] = [
   {
     id: "motto",
-    title: " GRANADA",
+    title: "GRANADA",
     description:
       "Donde el arte del sushi se une al encanto de las tapas, creando una experiencia única que combina tradición japonesa con calidez granaína.",
   },
   {
     id: "about",
-    title: "SOBRE NOSOTROS",
+    title: "Quienes somos",
     description:
       "Fusionamos técnica nipona y alma atlántica en un espacio de libertad creativa, donde cada plato, es un lienzo.",
     image: "/portada.jpg",
     imageAlt: "Tabla de sushi variado con el cartel de Michi Café & Sushi Bar",
+    video: "/videos/1208.mp4",
+    videoLabel: "Presentación en vídeo de sushi en Michi Sushi Granada",
     actionLabel: "Conócenos",
     actionHref: "/about",
   },
@@ -41,7 +45,7 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
     id: "location",
     title: "Dónde estamos",
     description:
-      "Visítenos en Calle Gutierre Tibón, Santiago Lozano, 8, local 2. Consulta cómo llegar y nuestros horarios de apertura.",
+      "Visítenos en Calle Gutierre Tibón, Santiago Lozano, 8, local 2. Nos encontramos cerca del campus universitario de Cartuja.",
     actionLabel: "Cómo llegar",
     actionHref: "/location",
   },

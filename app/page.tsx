@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { montserrat } from "./fonts/font";
 import { HomeCarousel } from "@/common/components/ui/HomeCarousel";
-import FadeInLetters from "@/common/components/FadeInLetters";
+import { HomeVideo } from "@/common/components/ui/HomeVideo";
 import { RevealOnScroll } from "@/common/components/ui/RevealOnScroll";
 import GoogleMaps from "@/common/components/ui/location/GoogleMaps";
 import { Button } from "@/shadcn/components/button";
@@ -16,7 +16,6 @@ import { homeJsonLd } from "@/lib/schema";
 import JsonLd from "@/common/components/JsonLd";
 import { MichiCta } from "@/common/components/MichiCta";
 import { ArrowRight } from "lucide-react";
-import ReservationStatusBadge from "@/common/components/ui/reservation/ReservationStatusBadge";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -89,22 +88,22 @@ export default function Home() {
           <section
             id="seccion-lema"
             aria-label="Lema del restaurante"
-            className="mx-auto -mt-2 w-full max-w-3xl bg-transparent text-center md:mt-0"
+            className="mx-auto my-6 w-full max-w-3xl bg-transparent px-2 text-center md:my-10"
           >
-            <div className="space-y-4">
-              <span className="text-xs font-bold tracking-widest text-zinc-200 uppercase brightness-120">
-                Michi Café & Sushi Bar
-              </span>
-              <span className="text-michi-sake text-xs font-bold tracking-widest uppercase">
-                {mottoSection.title}
-              </span>
-              <p
-                className="font-editorial text-2xl leading-relaxed text-zinc-300 italic md:text-3xl"
-              >
-                &ldquo;
-                <FadeInLetters text={mottoSection.description} staggerMs={25} />
-                &rdquo;
-              </p>
+            <div className="flex flex-col items-center space-y-6">
+              <blockquote className="font-editorial text-[22px] leading-relaxed text-balance text-zinc-100 [text-shadow:0_2px_16px_rgba(0,0,0,0.9)] md:text-4xl">
+                <span aria-hidden="true" className="text-michi-sake/80 mr-1">
+                  &ldquo;
+                </span>
+                {mottoSection.description}
+                <span aria-hidden="true" className="text-michi-sake/80 ml-1">
+                  &rdquo;
+                </span>
+              </blockquote>
+              <span
+                aria-hidden="true"
+                className="via-michi-sake/60 block h-px w-32 bg-linear-to-r from-transparent to-transparent md:w-44"
+              />
             </div>
           </section>
 
@@ -112,9 +111,9 @@ export default function Home() {
             <section
               id="seccion-sobre-nosotros"
               aria-label="Sobre nosotros"
-              className="mt-8 grid grid-cols-1 items-center gap-8 bg-transparent md:grid-cols-2"
+              className="my-8 grid grid-cols-1 items-center gap-6 bg-transparent md:my-12 md:grid-cols-[1fr_auto] md:gap-12 lg:gap-16"
             >
-              <div className="order-2 flex flex-col items-start gap-4 md:order-1">
+              <div className="order-2 flex max-w-xl flex-col items-start gap-4 md:order-1">
                 <h2
                   className={`${montserrat.className} text-4xl font-extrabold tracking-tight text-white uppercase md:text-5xl`}
                 >
@@ -134,15 +133,30 @@ export default function Home() {
                 </Button>
               </div>
 
-              <div className="relative order-1 aspect-video w-full overflow-hidden rounded-2xl md:order-2">
-                {aboutSection.image && (
-                  <Image
-                    src={aboutSection.image}
-                    alt={aboutSection.imageAlt || "Sobre nosotros"}
-                    fill
-                    className="object-cover transition-transform duration-700 ease-out hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 50vw"
+              <div className="order-1 flex justify-center md:order-2 md:justify-end">
+                {aboutSection.video ? (
+                  <HomeVideo
+                    src={aboutSection.video}
+                    poster={aboutSection.image || "/portada.jpg"}
+                    label={
+                      aboutSection.videoLabel ||
+                      aboutSection.imageAlt ||
+                      "Sobre nosotros"
+                    }
+                    className="aspect-[4/5] w-full shadow-2xl md:w-[360px] lg:w-[400px]"
                   />
+                ) : (
+                  aboutSection.image && (
+                    <div className="relative aspect-[4/5] w-full overflow-hidden md:w-[360px] lg:w-[400px]">
+                      <Image
+                        src={aboutSection.image}
+                        alt={aboutSection.imageAlt || "Sobre nosotros"}
+                        fill
+                        className="object-cover transition-transform duration-700 ease-out hover:scale-105"
+                        sizes="(max-width: 768px) 100vw, 400px"
+                      />
+                    </div>
+                  )
                 )}
               </div>
             </section>
@@ -154,8 +168,8 @@ export default function Home() {
               aria-label="Ubicación de Michi Sushi"
               className="grid items-center gap-8 bg-transparent md:grid-cols-2"
             >
-              <div className="relative aspect-video w-full overflow-hidden rounded-2xl">
-                <GoogleMaps zoom={13} />
+              <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl">
+                <GoogleMaps zoom={12} />
               </div>
 
               <div className="flex flex-col items-start gap-4">
@@ -216,11 +230,11 @@ export default function Home() {
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 )}
-                <span className="animate-float-badge absolute right-4 bottom-4 flex size-24 flex-col items-center justify-center rounded-full bg-linear-to-br from-amber-400 via-orange-400 to-amber-600 p-2.5 text-center text-white shadow-lg ring-2 shadow-orange-950/20 ring-white/50 md:size-28">
-                  <span className="text-[9px] font-bold tracking-widest text-amber-100 uppercase drop-shadow-sm">
+                <span className="animate-float-badge absolute right-3 bottom-3 flex size-20 flex-col items-center justify-center rounded-full bg-linear-to-br from-amber-400 via-orange-400 to-amber-600 p-2 text-center text-white shadow-lg ring-2 shadow-orange-950/20 ring-white/50 md:right-4 md:bottom-4 md:size-24">
+                  <span className="text-[8px] font-bold tracking-wider text-amber-100 uppercase drop-shadow-sm md:text-[9px]">
                     Fusión Tropical
                   </span>
-                  <span className="mt-0.5 text-xs leading-tight font-black tracking-tight text-white drop-shadow md:text-sm">
+                  <span className="mt-0.5 text-[11px] leading-tight font-black tracking-tight text-white drop-shadow md:text-xs">
                     Ebi &amp; Maracuyá
                   </span>
                 </span>
@@ -249,7 +263,6 @@ export default function Home() {
               </div>
 
               <div className="order-2 flex flex-col items-start gap-4">
-                <ReservationStatusBadge />
                 <h2
                   className={`${montserrat.className} text-4xl font-extrabold tracking-tight text-white uppercase md:text-5xl`}
                 >
@@ -275,7 +288,7 @@ export default function Home() {
             <section
               id="seccion-pedido"
               aria-label="Pedir a domicilio en Uber Eats y Glovo"
-              className="grid items-center gap-8 bg-transparent md:grid-cols-2"
+              className="mt-8 grid items-center gap-8 bg-transparent md:mt-12 md:grid-cols-2"
             >
               <div className="order-2 flex flex-col items-start gap-4 md:order-1">
                 <h2
@@ -291,15 +304,16 @@ export default function Home() {
                     href={UBER_EATS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center rounded-lg transition-transform hover:scale-105 hover:cursor-pointer hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="inline-flex items-center transition-transform hover:scale-105 hover:cursor-pointer hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     <Image
                       src="/logos/pedir_uber.webp"
                       alt="Pedir en Uber Eats"
                       width={1053}
                       height={466}
-                      className="h-14 w-auto aspect-[1053/466] rounded-lg"
-                      sizes="126px"
+                      quality={90}
+                      className="h-14 w-auto aspect-[1053/466]"
+                      sizes="256px"
                     />
                     <span className="sr-only">
                       {" "}
@@ -310,15 +324,16 @@ export default function Home() {
                     href={GLOVO_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center rounded-lg transition-transform hover:scale-105 hover:cursor-pointer hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="inline-flex items-center transition-transform hover:scale-105 hover:cursor-pointer hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     <Image
                       src="/logos/pedir_glovo.webp"
                       alt="Pedir en Glovo"
                       width={1053}
                       height={527}
-                      className="h-14 w-auto aspect-[2/1] rounded-lg"
-                      sizes="112px"
+                      quality={90}
+                      className="h-14 w-auto aspect-[2/1]"
+                      sizes="256px"
                     />
                     <span className="sr-only">
                       {" "}
@@ -328,7 +343,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="relative order-1 aspect-video w-full overflow-hidden rounded-2xl md:order-2">
+              <div className="relative order-1 aspect-4/3 w-full overflow-hidden md:order-2">
                 {deliverySection.image && (
                   <Image
                     src={deliverySection.image}

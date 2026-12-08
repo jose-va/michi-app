@@ -38,7 +38,7 @@ export default function ActivateAllButton() {
             <button
               type="button"
               aria-label="Activar todos los productos"
-              className="cursor-pointer rounded-sm bg-transparent p-0 text-yellow-400 hover:scale-105 transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="cursor-pointer rounded-sm bg-transparent p-0 text-yellow-500 hover:scale-105 transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <PackageCheck aria-hidden="true" className="size-8" />
             </button>

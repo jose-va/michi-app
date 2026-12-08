@@ -74,7 +74,7 @@ export default function LocationPage({
           </p>
           <span
             aria-hidden="true"
-            className="bg-linear-to-r from-transparent via-michi-aqua to-transparent mx-auto mt-3 block h-0.5 w-40 rounded-full"
+            className="primary-glow-line mx-auto mt-3 block h-0.5 w-40 rounded-full"
           />
         </header>
 
@@ -196,11 +196,11 @@ export default function LocationPage({
               </div>
             </div>
 
-            <div className="mt-auto flex flex-col">
+            <div className="mt-auto flex flex-col pl-14">
               <Button
                 asChild
                 size="lg"
-                className="btn-michi-glow bg-primary font-semibold hover:bg-primary!"
+                className="btn-michi-glow w-fit bg-primary font-semibold hover:bg-primary!"
               >
                 <Link href="/reservation">Reservar una mesa</Link>
               </Button>
