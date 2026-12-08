@@ -39,12 +39,12 @@ export const CategorySelect = () => {
   }
   return (
     <Select value={currentCategory} onValueChange={handleCategory}>
-      <SelectTrigger className="filter-input w-full max-w-50">
+      <SelectTrigger className="filter-input w-fit shrink-0 gap-1.5 pr-2.5 pl-3 text-zinc-200! data-[size=default]:h-10 md:mt-0.5">
         <span>Categorías</span>
       </SelectTrigger>
       <SelectContent position="popper" sideOffset={4} className="max-h-80">
         <SelectGroup >
-          <SelectLabel>Categorías</SelectLabel>
+          <SelectLabel>Elige una categoría</SelectLabel>
           {MAIN_FILTER_OPTIONS.map((option) => (
             <SelectItem key={option.value} value={option.value}>
               {option.label}

@@ -110,8 +110,11 @@
     @apply shadow-lg shadow-primary/20 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40 hover:brightness-110 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-stone-950 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0;
   }
 
+  /* Fondo casi opaco y neutro: contraste constante sobre la foto del fondo.
+     `!` en el fondo para que no lo pisen las clases propias del SelectTrigger
+     de shadcn (bg-black/60, hover:bg-black/20). */
   .filter-input {
-    @apply text-muted-foreground flex h-9 items-center rounded-lg border border-white/10 bg-black/60 px-2.5 text-sm shadow-lg backdrop-blur-md transition-colors hover:bg-gray-500/20 hover:text-white;
+    @apply text-muted-foreground flex h-10 items-center rounded-lg border border-white/15 bg-zinc-950/90! px-2.5 text-sm shadow-lg backdrop-blur-md transition-colors hover:bg-zinc-900! hover:text-white;
   }
 }
 
@@ -340,6 +343,45 @@
       transform: scaleX(1);
     }
   }
+
+  /* Subrayado primario: como .sake-underline, con degradado teal→aqua que
+     nace del centro (el aqua da el contraste sobre fondo oscuro). Estado
+     fijo con .primary-underline-on. */
+  .primary-underline {
+    position: relative;
+  }
+
+  .primary-underline::after {
+    content: "";
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.125rem;
+    left: 0.5rem;
+    height: 0.125rem;
+    transform: scaleX(0);
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--color-michi-teal),
+      var(--color-michi-aqua),
+      var(--color-michi-teal),
+      transparent
+    );
+    transition: transform 0.3s;
+  }
+
+  .primary-underline:focus-visible::after,
+  .primary-underline-on::after {
+    transform: scaleX(1);
+  }
+
+  /* Solo con puntero que permite hover real (en táctil quedaría pegado). */
+  @media (hover: hover) {
+    .primary-underline:hover::after {
+      transform: scaleX(1);
+    }
+  }
 }
 
 /* Sello home: vaivén con traslación + giro + escala. */
@@ -434,6 +476,9 @@
   .sake-underline::after {
     transition: none;
   }
+  .primary-underline::after {
+    transition: none;
+  }
 }
 
 /* Sheet modal + toast sonner: con modal=true Radix (DismissableLayer con
@@ -448,7 +493,7 @@
 }
 
 .categoria-titulo {
-  --trazo: #181b1d;
+  --trazo: #09090b;
   --texto: #ffffff;
   --alto: 64px;
   --ext-izq: calc(var(--alto) * 1.17);
@@ -465,9 +510,9 @@
   padding: 0 calc(var(--ext-izq) * .9) var(--ajuste) calc(var(--ext-der) * .45);
   color: var(--texto);
   z-index: 0;
-  /* sombra que sigue la forma del trazo: va aquí y no en ::before porque la máscara
-     se aplica después del filter y recortaría la sombra; borde claro tenue + sombra suave */
-  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.14)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+  /* sombra oscura suave que sigue la forma del trazo: va aquí y no en ::before porque
+     la máscara se aplica después del filter y recortaría la sombra */
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
 }
 
 /* 2. El trazo (pseudo-elemento) */

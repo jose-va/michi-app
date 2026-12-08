@@ -16,21 +16,24 @@ export default async function ProductLayout({
 
   return (
     <>
-
-      <div className="relative flex w-full flex-wrap items-center gap-4">
-        <ProductSearch />
-        <div className="flex items-center gap-3">
+      <div className="mb-3 flex w-full flex-col gap-2.5">
+        <div className="relative flex w-full items-center gap-2">
+          <ProductSearch />
           <AllergenSelect />
-          <CategorySelect /> 
-          
+          {user?.role === "ROLE_ADMIN" ? (
+            <>
+              <ActivateButton />
+              <UberSync />
+            </>
+          ) : (
+            <CartaDownloadButton />
+          )}
         </div>
-
-        <div className="ml-auto flex gap-3">  
-          {user?.role === "ROLE_ADMIN" ? <ActivateButton /> : <CartaDownloadButton />}
-          <UberSync />
+        <div className="flex w-full items-center gap-2.5 md:items-start">
+          <CategorySelect />
+          <SubcategoryChips />
         </div>
       </div>
-      <SubcategoryChips />
       {children}
     </>
   );

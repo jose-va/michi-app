@@ -17,13 +17,13 @@ export default function CartaDownloadButton() {
           href={CARTA_URL}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Visualizar carta (se abre en una pestaña nueva)"
-          className="flex items-center"
+          aria-label="Descargar carta en PDF"
+          className="filter-input h-10 w-10 shrink-0 justify-center p-0! text-zinc-200!"
         >
-          <Download className="size-7 text-white hover:scale-105 hover:cursor-pointer hover:text-white" />
+          <Download aria-hidden="true" className="size-5" />
         </a>
       </TooltipTrigger>
-      <TooltipContent>Visualizar carta</TooltipContent>
+      <TooltipContent>Descargar carta en PDF</TooltipContent>
     </Tooltip>
   );
 }

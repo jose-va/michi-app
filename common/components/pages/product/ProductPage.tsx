@@ -36,7 +36,7 @@ export default async function ProductPage({
   return (
     <ListingFocus queryKey={queryKey} regionLabel={view.regionLabel}>
       {view.title ? (
-        <h2 tabIndex={-1} data-listing-focus className="font-editorial categoria-titulo mt-5 text-2xl md:text-3xl">{view.title}</h2>
+        <h2 tabIndex={-1} data-listing-focus className="categoria-titulo text-2xl font-medium md:text-3xl">{view.title}</h2>
       ) : null}
       {view.description ? (
         <p className="mt-4 mb-2 ml-2 text-base text-zinc-300">{view.description}</p>

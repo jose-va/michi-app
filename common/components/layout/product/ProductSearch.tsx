@@ -42,13 +42,14 @@ export default function ProductSearch() {
   }, [query.name]);
 
   return (
-    <div className="filter-input w-full max-w-sm gap-1.5 focus-within:ring-1 focus-within:ring-white/20 focus-within:text-white">
-      <Search className="text-muted-foreground h-4 w-4" />
+    <div className="filter-input min-w-0 flex-1 gap-2 px-3 focus-within:ring-1 focus-within:ring-white/20 focus-within:text-white md:max-w-sm">
+      <Search aria-hidden="true" className="text-muted-foreground size-4 shrink-0" />
       <Input
         ref={inputRef}
         type="search"
-        placeholder="Buscar productos..."
-        className="border-0 bg-transparent! focus-visible:ring-0 text-md dark:hover:bg-black/20 hover:cursor-text"
+        aria-label="Buscar platos"
+        placeholder="Buscar platos..."
+        className="h-full border-0 bg-transparent! px-0 text-sm focus-visible:ring-0 hover:cursor-text dark:bg-transparent! dark:hover:bg-transparent"
         defaultValue={query.name}
         onChange={(e) => handleSearch(e.target.value)}
       />

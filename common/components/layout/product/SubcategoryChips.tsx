@@ -65,38 +65,41 @@ export default function SubcategoryChips() {
   }
 
   return (
-    <div
-      role="radiogroup"
-      aria-label="Subcategorías"
-      className="mt-4 flex w-full min-w-0 flex-nowrap gap-2 overflow-x-auto p-1 [scrollbar-width:thin] md:flex-wrap md:overflow-visible"
-    >
-      {chips.map((chip, index) => {
-        const isChecked = chip.value === checked;
-        return (
-          <button
-            key={chip.value}
-            ref={(element) => {
-              chipRefs.current[index] = element;
-            }}
-            type="button"
-            role="radio"
-            aria-checked={isChecked}
-            aria-posinset={index + 1}
-            aria-setsize={chips.length}
-            tabIndex={isChecked ? 0 : -1}
-            onClick={() => handlePress(chip.value)}
-            onKeyDown={(event) => handleKeyDown(index, event)}
-            onFocus={(event) => revealChip(event.currentTarget)}
-            className={cn(
-              "text-muted-foreground inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/60 px-4 text-sm font-medium whitespace-nowrap shadow-lg backdrop-blur-md transition-colors motion-reduce:transition-none hover:bg-gray-500/20 hover:text-white md:min-h-9",
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
-              "aria-checked:border-white aria-checked:bg-white/10 aria-checked:font-semibold aria-checked:text-white aria-checked:ring-1 aria-checked:ring-white",
-            )}
-          >
-            {chip.label}
-          </button>
-        );
-      })}
-    </div>
+    <>
+      <div aria-hidden="true" className="h-5 w-px shrink-0 bg-white/15 md:mt-3" />
+      <div
+        role="radiogroup"
+        aria-label="Subcategorías"
+        className="flex min-w-0 flex-1 flex-nowrap gap-2 overflow-x-auto p-1 pr-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,black_88%,transparent)] md:flex-wrap md:overflow-visible md:pr-1 md:[mask-image:none]"
+      >
+        {chips.map((chip, index) => {
+          const isChecked = chip.value === checked;
+          return (
+            <button
+              key={chip.value}
+              ref={(element) => {
+                chipRefs.current[index] = element;
+              }}
+              type="button"
+              role="radio"
+              aria-checked={isChecked}
+              aria-posinset={index + 1}
+              aria-setsize={chips.length}
+              tabIndex={isChecked ? 0 : -1}
+              onClick={() => handlePress(chip.value)}
+              onKeyDown={(event) => handleKeyDown(index, event)}
+              onFocus={(event) => revealChip(event.currentTarget)}
+              className={cn(
+                "inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-zinc-950/90 px-4 text-sm font-medium whitespace-nowrap text-zinc-200 shadow-lg backdrop-blur-md transition-colors motion-reduce:transition-none hover:bg-zinc-900 hover:text-white md:min-h-9",
+                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+                "aria-checked:border-primary aria-checked:bg-primary aria-checked:font-semibold aria-checked:text-primary-foreground aria-checked:hover:bg-primary aria-checked:hover:text-primary-foreground aria-checked:hover:brightness-110",
+              )}
+            >
+              {chip.label}
+            </button>
+          );
+        })}
+      </div>
+    </>
   );
 }
