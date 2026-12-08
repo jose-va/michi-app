@@ -13,8 +13,8 @@ export type SessionNotice = { type: "success" | "error"; message: string };
 // Textos aprobados (RF-36).
 export const SESSION_TEXTS = {
   welcomeNamed: (name: string) =>
-    `¡Hola, ${name}! Te damos la bienvenida a Michi.`,
-  welcomeAnonymous: "Sesión iniciada. ¡Te damos la bienvenida a Michi!",
+    `¡Hola, ${name}! Te damos la bienvenida.`,
+  welcomeAnonymous: "Sesión iniciada. ¡Te damos la bienvenida!",
   loginError: "No se ha podido iniciar sesión. Inténtalo de nuevo",
   loggedOut: "Sesión cerrada. ¡Hasta pronto!",
   logoutError: "No se ha podido cerrar la sesión. Inténtalo de nuevo.",

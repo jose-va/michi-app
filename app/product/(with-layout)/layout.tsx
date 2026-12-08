@@ -23,7 +23,7 @@ export default async function ProductLayout({
           {user?.role === "ROLE_ADMIN" ? (
             <>
               <ActivateButton />
-              <UberSync />
+              {/* <UberSync /> */}
             </>
           ) : (
             <CartaDownloadButton />

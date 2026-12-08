@@ -38,7 +38,7 @@ export default function ActivateAllButton() {
             <button
               type="button"
               aria-label="Activar todos los productos"
-              className="cursor-pointer rounded-sm bg-transparent p-0 text-zinc-200 hover:scale-105 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="cursor-pointer rounded-sm bg-transparent p-0 text-yellow-400 hover:scale-105 transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <PackageCheck aria-hidden="true" className="size-8" />
             </button>
@@ -58,7 +58,7 @@ export default function ActivateAllButton() {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel variant="outline">Cancelar</AlertDialogCancel>
-          <AlertDialogAction onClick={handleActivate} className="bg-yellow-500/70 hover:bg-yellow-500/80 hover:brightness-105">Activar</AlertDialogAction>
+          <AlertDialogAction onClick={handleActivate} className="bg-yellow-500/80 hover:bg-yellow-500/90 hover:brightness-105">Activar</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

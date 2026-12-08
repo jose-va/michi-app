@@ -100,7 +100,7 @@ export default function ProductCard({
     >
       <Card
         className={cn(
-          "black-glassmorphism hover:shadow-4xl relative mt-4 h-full rounded-lg border duration-500 hover:-translate-y-2",
+          "black-glassmorphism hover:shadow-4xl relative mt-4 h-full rounded-lg border duration-500 hover:-translate-y-0.5 hover:shadow-lg motion-reduce:hover:translate-y-0 motion-reduce:hover:shadow-none",
           !imageFailed && "pt-0",
           isInactive && "opacity-60 grayscale"
         )}
