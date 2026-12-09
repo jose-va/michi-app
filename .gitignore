@@ -55,6 +55,8 @@ tests/
 docs/
 .mcp.json
 
+public/sushi/*
+
 
 
 

@@ -7,14 +7,13 @@ import { isReservationDateKey } from "@/common/utils/reservation-day";
 import { ProductFormValues } from "@/common/types/product-form.types";
 import { Product } from "@/common/types/product.types";
 import { ProductService } from "@/service/ProductService";
+import { validateProductImageFile } from "@/common/utils/product-image";
 import {
-  buildProductImageFileName,
-  validateProductImageFile,
-} from "@/common/utils/product-image";
+  deleteCloudinaryProductImage,
+  renameCloudinaryProductImage,
+  uploadCloudinaryProductImage,
+} from "@/lib/cloudinary-product-images";
 import { convertToWebpBuffer } from "@/lib/product-image-conversion";
-import { moveImageFile } from "@/lib/product-image-files";
-import { unlink, writeFile } from "node:fs/promises";
-import { join } from "node:path";
 import { revalidatePath } from "next/cache";
 import { UserService } from "@/service/UserService";
 import { clearSessionCookie } from "@/lib/session-cookie";
@@ -202,14 +201,13 @@ export async function uploadProductImage(formData: FormData): Promise<boolean> {
     const validation = validateProductImageFile(photo.name, photo.size);
     if (!validation.ok) return false;
 
-    const fileName = buildProductImageFileName(name);
     const webp = await convertToWebpBuffer(
       Buffer.from(await photo.arrayBuffer()),
       photo.name
     );
-    await writeFile(join(process.cwd(), "public", "images", fileName), webp);
-    revalidatePath("/product");
-    return true;
+    const uploaded = await uploadCloudinaryProductImage(name, webp);
+    if (uploaded) revalidatePath("/product");
+    return uploaded;
   } catch (error) {
     console.error("No se ha podido guardar la imagen del producto: " + error);
     return false;
@@ -218,15 +216,10 @@ export async function uploadProductImage(formData: FormData): Promise<boolean> {
 
 export async function deleteProductImage(name: string): Promise<boolean> {
   try {
-    const fileName = buildProductImageFileName(name);
-    await unlink(join(process.cwd(), "public", "images", fileName));
-    revalidatePath("/product");
-    return true;
+    const deleted = await deleteCloudinaryProductImage(name);
+    if (deleted) revalidatePath("/product");
+    return deleted;
   } catch (error) {
-    if ((error as NodeJS.ErrnoException)?.code === "ENOENT") {
-      revalidatePath("/product");
-      return true;
-    }
     console.error("No se ha podido eliminar la imagen del producto: " + error);
     return false;
   }
@@ -237,13 +230,7 @@ export async function renameProductImage(
   newName: string
 ): Promise<"renamed" | "missing" | "exists" | "error"> {
   try {
-    const oldFile = buildProductImageFileName(oldName);
-    const newFile = buildProductImageFileName(newName);
-    const result = await moveImageFile(
-      join(process.cwd(), "public", "images"),
-      oldFile,
-      newFile
-    );
+    const result = await renameCloudinaryProductImage(oldName, newName);
     if (result === "renamed") revalidatePath("/product");
     return result;
   } catch (error) {

@@ -1,7 +1,37 @@
 export const PRODUCT_IMAGE_DIR = "/images";
+export const CLOUDINARY_PRODUCTS_FOLDER = "products";
+
+export function toProductImageSlug(name: string): string {
+  return sanitizeProductImageName(name)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+export function buildCloudinaryPublicId(productName: string): string {
+  const slug = toProductImageSlug(productName);
+  if (!slug) throw new Error("El nombre del producto es obligatorio");
+  return `${CLOUDINARY_PRODUCTS_FOLDER}/${slug}`;
+}
+
+/**
+ * Resuelve la URL de la foto de producto en Cloudinary usando un slug
+ * normalizado (insensible a mayúsculas, espacios y tildes).
+ */
+export function resolveProductImageSrc(
+  name: string,
+  cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME?.trim() ?? "",
+): string {
+  const slug = toProductImageSlug(name);
+  if (!slug) return `${PRODUCT_IMAGE_DIR}/.webp`;
+  if (!cloudName) return `${PRODUCT_IMAGE_DIR}/${name}.webp`;
+  return `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto/${CLOUDINARY_PRODUCTS_FOLDER}/${slug}`;
+}
 
 export function getProductImageSrc(name: string): string {
-  return `${PRODUCT_IMAGE_DIR}/${name}.webp`;
+  return resolveProductImageSrc(name);
 }
 
 export const PRODUCT_IMAGE_MAX_BYTES = 10 * 1024 * 1024;
@@ -65,17 +95,21 @@ export function planProductImageOperation(input: {
 }
 
 /**
- * ¿Hay que borrar la foto antigua tras subir la nueva? Solo si el nombre
- * cambia de verdad; un cambio solo de mayúsculas se ignora porque en
- * sistemas de archivos insensibles (Windows) es el mismo archivo.
+ * ¿Hay que borrar la foto antigua tras subir la nueva? Solo si cambia el
+ * identificador normalizado en Cloudinary; cambios de mayúsculas o tildes
+ * apuntan al mismo `public_id`.
  */
 export function shouldDeleteOldProductImage(
   oldName: string,
   newName: string,
 ): boolean {
-  const a = sanitizeProductImageName(oldName);
-  const b = sanitizeProductImageName(newName);
-  return a.toLowerCase() !== b.toLowerCase();
+  const a = toProductImageSlug(oldName);
+  const b = toProductImageSlug(newName);
+  if (a && b) return a !== b;
+  return (
+    sanitizeProductImageName(oldName).toLowerCase() !==
+    sanitizeProductImageName(newName).toLowerCase()
+  );
 }
 
 export type ProductImageValidation =

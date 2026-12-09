@@ -19,5 +19,5 @@ export async function convertToWebpBuffer(
       .toBuffer();
   }
 
-  return sharp(input).webp({ quality: 80, effort: 4 }).toBuffer();
+  return sharp(input).rotate().webp({ quality: 80, effort: 4 }).toBuffer();
 }
