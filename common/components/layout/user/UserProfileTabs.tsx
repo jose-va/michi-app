@@ -4,7 +4,10 @@ import { ReservationService } from "@/service/ReservationService";
 import { ProductService } from "@/service/ProductService";
 import { getTodayKey } from "@/common/utils/profile-day";
 import { resolveFavoriteProducts } from "@/common/utils/profile-favorites";
-import { getProductImageVersion } from "@/common/utils/product-image";
+import {
+  getProductImageVersion,
+  hasProductPhoto,
+} from "@/common/utils/product-image";
 import { fetchCloudinaryProductImageVersions } from "@/lib/cloudinary-product-images";
 import { Separator } from "@/shadcn/components/separator";
 import { SheetClose } from "@/shadcn/components/sheet";
@@ -28,14 +31,20 @@ function FavoriteDetail({
   product,
   user,
   imageVersion,
+  hasPhoto,
 }: {
   product: Product;
   user: User;
   imageVersion?: string;
+  hasPhoto: boolean;
 }) {
   return (
     <li className="flex min-w-0 items-center gap-3">
-      <FavoriteProductPhoto name={product.name} version={imageVersion} />
+      <FavoriteProductPhoto
+        name={product.name}
+        version={imageVersion}
+        hasPhoto={hasPhoto}
+      />
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex min-w-0 items-baseline gap-1.5">
           <p className="font-sm truncate">{product.name}</p>
@@ -108,12 +117,17 @@ export default async function UserProfileTabs({ user }: { user: User }) {
                 imageVersions,
                 product.name
               );
+              const hasPhoto = hasProductPhoto(
+                imageVersions,
+                product.name
+              );
               return (
                 <FavoriteDetail
-                  key={`${product.id ?? product.name}-${imageVersion ?? ""}`}
+                  key={`${product.id ?? product.name}-${imageVersion ?? ""}-${hasPhoto}`}
                   product={product}
                   user={user}
                   imageVersion={imageVersion}
+                  hasPhoto={hasPhoto}
                 />
               );
             })}

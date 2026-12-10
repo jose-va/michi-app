@@ -1,7 +1,10 @@
 import { ProductService } from "@/service/ProductService";
 import { loadProductListing, type ProductListingSource } from "@/common/utils/product-listing";
 import type { ProductQuery } from "@/common/utils/product-query";
-import { getProductImageVersion } from "@/common/utils/product-image";
+import {
+  getProductImageVersion,
+  hasProductPhoto,
+} from "@/common/utils/product-image";
 import { fetchCloudinaryProductImageVersions } from "@/lib/cloudinary-product-images";
 import ProductCard from "../../ui/product/ProductCard";
 import { ProductPagination } from "../../ui/product/ProductPagination";
@@ -52,12 +55,17 @@ export default async function ProductPage({
             imageVersions,
             product.name
           );
+          const hasPhoto = hasProductPhoto(
+            imageVersions,
+            product.name
+          );
           return (
             <ProductCard
-              key={`${product.id ?? product.name}-${imageVersion ?? ""}`}
+              key={`${product.id ?? product.name}-${imageVersion ?? ""}-${hasPhoto}`}
               product={{ ...product }}
               index={index}
               imageVersion={imageVersion}
+              hasPhoto={hasPhoto}
             />
           );
         })}

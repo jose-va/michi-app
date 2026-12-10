@@ -19,13 +19,30 @@ export function buildCloudinaryPublicId(productName: string): string {
 }
 
 export function getProductImageVersion(
-  versions: ProductImageVersions | undefined,
+  versions: ProductImageVersions | null | undefined,
   name: string,
 ): string | undefined {
   if (!versions) return undefined;
   const slug = toProductImageSlug(name);
   if (!slug) return undefined;
   return versions[`${CLOUDINARY_PRODUCTS_FOLDER}/${slug}`];
+}
+
+/**
+ * ¿Se debe pedir la foto del producto? Con el mapa desconocido (`null`:
+ * sin credenciales, error o lista truncada) se intenta cargar como siempre;
+ * con el mapa conocido, solo si su `public_id` está en él. Tras borrar una
+ * foto nunca se pide la URL sin versión, que sirven en caché el CDN,
+ * `/_next/image` y el navegador.
+ */
+export function hasProductPhoto(
+  versions: ProductImageVersions | null | undefined,
+  name: string,
+): boolean {
+  if (!versions) return true;
+  const slug = toProductImageSlug(name);
+  if (!slug) return false;
+  return Object.hasOwn(versions, `${CLOUDINARY_PRODUCTS_FOLDER}/${slug}`);
 }
 
 /**

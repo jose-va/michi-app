@@ -39,17 +39,21 @@ export default function ProductCard({
   product,
   index,
   imageVersion,
+  hasPhoto,
 }: {
   product: Product;
   index: number;
   imageVersion?: string;
+  hasPhoto: boolean;
 }) {
   const user = useUser();
   const [imageFailed, setImageFailed] = useState(false);
+  // Sin foto conocida no se pide la imagen: se usa la variante sin foto.
+  const showPhoto = hasPhoto && !imageFailed;
 
   useEffect(() => {
-    syncProductImageVersion(product.name, imageVersion);
-  }, [product.name, imageVersion]);
+    syncProductImageVersion(product.name, imageVersion, hasPhoto);
+  }, [product.name, imageVersion, hasPhoto]);
   const favoriteProducts =
     user?.role === "ROLE_USER" ? user.favoriteProducts : [];
   const isFeatured = normalizeFeatured(product.featured);
@@ -108,11 +112,11 @@ export default function ProductCard({
       <Card
         className={cn(
           "black-glassmorphism hover:shadow-4xl relative mt-4 h-full rounded-lg border duration-500 hover:-translate-y-0.5 hover:shadow-lg motion-reduce:hover:translate-y-0 motion-reduce:hover:shadow-none",
-          !imageFailed && "pt-0",
+          showPhoto && "pt-0",
           isInactive && "opacity-60 grayscale"
         )}
       >
-        {imageFailed ? (
+        {!showPhoto ? (
           <div className="flex flex-wrap items-center gap-2 px-4">
             <Badge className={getCategoryBadge(product.category)}>
               {getCategoryTitle(product.category)}

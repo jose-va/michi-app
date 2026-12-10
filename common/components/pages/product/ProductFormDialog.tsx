@@ -35,7 +35,10 @@ import {
   shouldDeleteOldProductImage,
   validateProductImageFile,
 } from "@/common/utils/product-image";
-import { getKnownProductImageVersion } from "@/common/utils/product-image-versions";
+import {
+  getKnownProductImagePresence,
+  getKnownProductImageVersion,
+} from "@/common/utils/product-image-versions";
 import { normalizeFeatured, normalizeVegan } from "@/common/utils/product-featured";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
@@ -281,7 +284,9 @@ export default function ProductFormDialog({
                 <ProductForm
                   form={form}
                   existingImageSrc={
-                    product
+                    // Sin foto conocida no se pide la URL sin versión (caché).
+                    product &&
+                    getKnownProductImagePresence(product.name) !== false
                       ? getProductImageSrc(
                           product.name,
                           getKnownProductImageVersion(product.name),

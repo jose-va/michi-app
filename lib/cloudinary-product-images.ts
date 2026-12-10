@@ -251,12 +251,15 @@ type CloudinaryResourcesResponse = {
 /**
  * Obtiene el mapa `public_id -> version` de las fotos en `products/` mediante
  * la Admin API de Cloudinary (cacheado con etiqueta para invalidar tras editar).
+ * Devuelve `null` si el listado es desconocido (sin credenciales, error de
+ * cualquier página, excepción/timeout o lista truncada); un mapa (aunque esté
+ * vacío) solo si la lista es completa.
  */
 export async function fetchCloudinaryProductImageVersions(
   deps?: CloudinaryDeps & { revalidateSeconds?: number },
-): Promise<ProductImageVersions> {
+): Promise<ProductImageVersions | null> {
   const config = tryLoadCloudinaryConfig(deps?.config);
-  if (!config) return {};
+  if (!config) return null;
 
   const fetcher = deps?.fetcher ?? fetch;
   const revalidate = deps?.revalidateSeconds ?? ADMIN_LIST_REVALIDATE_SECONDS;
@@ -288,7 +291,7 @@ export async function fetchCloudinaryProductImageVersions(
         console.error(
           `Error al listar versiones en Cloudinary (${response.status})`,
         );
-        return page === 0 ? {} : versions;
+        return null;
       }
 
       const data = (await response.json()) as CloudinaryResourcesResponse;
@@ -302,13 +305,16 @@ export async function fetchCloudinaryProductImageVersions(
       }
 
       if (typeof data.next_cursor !== "string" || !data.next_cursor) {
-        break;
+        return versions;
       }
       cursor = data.next_cursor;
     }
-    return versions;
+    console.error(
+      `Listado de versiones en Cloudinary truncado (más de ${ADMIN_LIST_MAX_PAGES} páginas)`,
+    );
+    return null;
   } catch (error) {
     console.error("Error al consultar versiones en Cloudinary:", error);
-    return {};
+    return null;
   }
 }
