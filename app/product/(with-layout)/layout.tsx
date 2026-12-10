@@ -22,7 +22,7 @@ export default async function ProductLayout({
           <AllergenSelect />
           {user?.role === "ROLE_ADMIN" ? (
             <>
-              <ActivateButton />
+              {/* <ActivateButton /> */}
               {/* <UberSync /> */}
             </>
           ) : (
