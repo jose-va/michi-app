@@ -121,6 +121,28 @@ export function withCategory(query: ProductQuery, value: string): ProductQuery {
   return { ...query, category: resolveCategoryFilter(value), subcategory: { kind: "none" }, page: 0 };
 }
 
+/**
+ * Opción marcada en el desplegable de categorías: "all" («Todos») sin
+ * `category` o con `all`; "" (sin selección) si no es válida.
+ */
+export function getSelectedCategoryOption(query: ProductQuery): string {
+  const { category } = query;
+  if (category.kind === "main") return category.main;
+  if (category.kind === "invalid") return "";
+  return category.kind;
+}
+
+/**
+ * Pulsación en el desplegable: otra opción la elige; repulsar la elegida
+ * vuelve a «Todos»; pulsar «Todos» ya elegido no navega (`null`).
+ */
+export function decideCategoryPress(current: ProductQuery, pressed: string): ProductQuery | null {
+  const selected = getSelectedCategoryOption(current);
+  if (pressed !== selected) return withCategory(current, pressed);
+  if (selected === "all") return null;
+  return withCategory(current, "all");
+}
+
 /** `null` = «Todas»; vuelve a la página 1 (RF-4, RF-5). */
 export function withSubcategory(query: ProductQuery, code: string | null): ProductQuery {
   return {

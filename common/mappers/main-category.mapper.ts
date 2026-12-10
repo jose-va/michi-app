@@ -83,14 +83,22 @@ export function resolveCategoryFilter(raw?: string): ResolvedCategoryFilter {
   return { kind: "invalid" };
 }
 
+function mainOption(main: MainCategory) {
+  return { value: main, label: mainCategoryInfo[main].title };
+}
+
+/** Desplegable de `/product`: «Todos» primero; Postres solo por URL directa. */
 export const MAIN_FILTER_OPTIONS: ReadonlyArray<{
-  value: "featured" | "vegan" | MainCategory;
+  value: "all" | "featured" | "vegan" | MainCategory;
   label: string;
 }> = [
+  { value: "all", label: "Todos" },
   { value: "featured", label: "Destacados" },
+  mainOption("STARTERS"),
+  mainOption("HOT_KITCHEN"),
+  mainOption("SUSHI_CLASSIC"),
+  mainOption("MAKIS_ROLLS"),
+  mainOption("SPECIAL"),
   { value: "vegan", label: "Veganos" },
-  ...MAIN_CATEGORIES.filter((main) => main !== "DESSERTS").map((main) => ({
-    value: main,
-    label: mainCategoryInfo[main].title,
-  })),
+  mainOption("COMBOS"),
 ];
