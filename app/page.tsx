@@ -208,9 +208,9 @@ export default function Home() {
             <section
               id="seccion-carta"
               aria-label="Carta de Michi Sushi"
-              className="mt-8 grid grid-cols-1 items-center gap-8 bg-transparent md:grid-cols-2"
+              className="mt-8 grid grid-cols-1 items-center gap-6 bg-transparent md:grid-cols-[1fr_auto] md:gap-12 lg:gap-16"
             >
-              <div className="order-2 flex flex-col items-start gap-4 md:order-1">
+              <div className="order-2 flex max-w-xl flex-col items-start gap-4 md:order-1">
                 <h2
                   className={`${montserrat.className} text-4xl font-extrabold tracking-tight text-white uppercase md:text-5xl`}
                 >
@@ -230,24 +230,31 @@ export default function Home() {
                 </Button>
               </div>
 
-              <div className="relative order-1 aspect-video w-full overflow-hidden md:order-2">
-                {menuSection.image && (
-                  <Image
-                    src={menuSection.image}
-                    alt={menuSection.imageAlt || "Carta de sushi"}
-                    fill
-                    className="object-cover transition-transform duration-700 ease-out"
-                    sizes="(max-width: 768px) 100vw, 50vw"
+              <div className="order-1 flex justify-center md:order-2 md:justify-end">
+                {menuSection.video ? (
+                  <HomeVideo
+                    src={menuSection.video}
+                    poster={menuSection.image || "/portada.jpg"}
+                    label={
+                      menuSection.videoLabel ||
+                      menuSection.imageAlt ||
+                      "Carta de sushi"
+                    }
+                    className="aspect-[3/4] w-full shadow-2xl md:w-[360px] lg:w-[400px]"
                   />
+                ) : (
+                  menuSection.image && (
+                    <div className="relative aspect-[3/4] w-full overflow-hidden md:w-[360px] lg:w-[400px]">
+                      <Image
+                        src={menuSection.image}
+                        alt={menuSection.imageAlt || "Carta de sushi"}
+                        fill
+                        className="object-cover transition-transform duration-700 ease-out"
+                        sizes="(max-width: 768px) 100vw, 400px"
+                      />
+                    </div>
+                  )
                 )}
-                <span className="animate-float-badge absolute right-3 bottom-3 flex size-20 flex-col items-center justify-center rounded-full bg-linear-to-br from-amber-400 via-orange-400 to-amber-600 p-2 text-center text-white shadow-lg ring-2 shadow-orange-950/20 ring-white/50 md:right-4 md:bottom-4 md:size-24">
-                  <span className="text-[8px] font-bold tracking-wider text-amber-100 uppercase drop-shadow-sm md:text-[9px]">
-                    Fusión Tropical
-                  </span>
-                  <span className="mt-0.5 text-[11px] leading-tight font-black tracking-tight text-white drop-shadow md:text-xs">
-                    Ebi &amp; Maracuyá
-                  </span>
-                </span>
               </div>
             </section>
           </RevealOnScroll>
