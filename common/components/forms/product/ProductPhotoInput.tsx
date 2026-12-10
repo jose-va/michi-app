@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/shadcn/components/button";
 import { ImageOff } from "lucide-react";
@@ -60,9 +61,12 @@ export default function ProductPhotoInput({
           <ImageOff className="h-10 w-10" />
         </div>
       ) : previewUrl && file ? (
-        <img
+        <Image
           src={previewUrl}
           alt={`Vista previa de ${file.name}`}
+          width={400}
+          height={225}
+          unoptimized
           className="h-44 w-full rounded-md object-cover"
         />
       ) : file && needsHeicConversion(file.name) ? (
@@ -72,11 +76,15 @@ export default function ProductPhotoInput({
             La imagen se convertirá a WebP al guardar.
           </p>
         </div>
-      ) : showExisting ? (
-        <img
-          src={existingSrc ?? ""}
+      ) : showExisting && existingSrc ? (
+        <Image
+          src={existingSrc}
           alt={existingAlt}
-          className="h-44 w-full rounded-md object-cover"
+          width={400}
+          height={225}
+          sizes="(min-width: 768px) 400px, 100vw"
+          loading="eager"
+          className="h-44 w-full rounded-md bg-black/60 object-cover"
           onError={() => setFailedSrc(existingSrc)}
         />
       ) : (

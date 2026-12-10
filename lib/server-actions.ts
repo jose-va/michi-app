@@ -9,12 +9,13 @@ import { Product } from "@/common/types/product.types";
 import { ProductService } from "@/service/ProductService";
 import { validateProductImageFile } from "@/common/utils/product-image";
 import {
+  CLOUDINARY_IMAGES_CACHE_TAG,
   deleteCloudinaryProductImage,
   renameCloudinaryProductImage,
   uploadCloudinaryProductImage,
 } from "@/lib/cloudinary-product-images";
 import { convertToWebpBuffer } from "@/lib/product-image-conversion";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { UserService } from "@/service/UserService";
 import { clearSessionCookie } from "@/lib/session-cookie";
 
@@ -206,7 +207,10 @@ export async function uploadProductImage(formData: FormData): Promise<boolean> {
       photo.name
     );
     const uploaded = await uploadCloudinaryProductImage(name, webp);
-    if (uploaded) revalidatePath("/product");
+    if (uploaded) {
+      updateTag(CLOUDINARY_IMAGES_CACHE_TAG);
+      revalidatePath("/product");
+    }
     return uploaded;
   } catch (error) {
     console.error("No se ha podido guardar la imagen del producto: " + error);
@@ -217,7 +221,10 @@ export async function uploadProductImage(formData: FormData): Promise<boolean> {
 export async function deleteProductImage(name: string): Promise<boolean> {
   try {
     const deleted = await deleteCloudinaryProductImage(name);
-    if (deleted) revalidatePath("/product");
+    if (deleted) {
+      updateTag(CLOUDINARY_IMAGES_CACHE_TAG);
+      revalidatePath("/product");
+    }
     return deleted;
   } catch (error) {
     console.error("No se ha podido eliminar la imagen del producto: " + error);
@@ -231,7 +238,10 @@ export async function renameProductImage(
 ): Promise<"renamed" | "missing" | "exists" | "error"> {
   try {
     const result = await renameCloudinaryProductImage(oldName, newName);
-    if (result === "renamed") revalidatePath("/product");
+    if (result === "renamed") {
+      updateTag(CLOUDINARY_IMAGES_CACHE_TAG);
+      revalidatePath("/product");
+    }
     return result;
   } catch (error) {
     console.error("No se ha podido mover la imagen del producto: " + error);

@@ -17,7 +17,7 @@ import {
   normalizeFeatured,
   normalizeVegan,
 } from "@/common/utils/product-featured";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   getAllergenIcon,
   getAllergenTitle,
@@ -25,6 +25,7 @@ import {
 import { getCategoryBadge } from "@/common/mappers/badge.mapper";
 import { getCategoryTitle } from "@/common/mappers/category.mapper";
 import { getProductImageSrc } from "@/common/utils/product-image";
+import { syncProductImageVersion } from "@/common/utils/product-image-versions";
 import { formatPriceES } from "@/common/utils/product-price";
 
 import { useUser } from "../../provider/UserProvider";
@@ -37,12 +38,18 @@ import InactiveProductBadge from "./InactiveProductBadge";
 export default function ProductCard({
   product,
   index,
+  imageVersion,
 }: {
   product: Product;
   index: number;
+  imageVersion?: string;
 }) {
   const user = useUser();
   const [imageFailed, setImageFailed] = useState(false);
+
+  useEffect(() => {
+    syncProductImageVersion(product.name, imageVersion);
+  }, [product.name, imageVersion]);
   const favoriteProducts =
     user?.role === "ROLE_USER" ? user.favoriteProducts : [];
   const isFeatured = normalizeFeatured(product.featured);
@@ -117,7 +124,7 @@ export default function ProductCard({
         ) : (
           <div className="relative overflow-hidden rounded-t-lg">
             <ImageZoom
-              src={getProductImageSrc(product.name)}
+              src={getProductImageSrc(product.name, imageVersion)}
               alt={`Fotografía de ${product.name}`}
               width={400}
               height={225}

@@ -1,6 +1,8 @@
 export const PRODUCT_IMAGE_DIR = "/images";
 export const CLOUDINARY_PRODUCTS_FOLDER = "products";
 
+export type ProductImageVersions = Record<string, string>;
+
 export function toProductImageSlug(name: string): string {
   return sanitizeProductImageName(name)
     .normalize("NFD")
@@ -16,22 +18,36 @@ export function buildCloudinaryPublicId(productName: string): string {
   return `${CLOUDINARY_PRODUCTS_FOLDER}/${slug}`;
 }
 
+export function getProductImageVersion(
+  versions: ProductImageVersions | undefined,
+  name: string,
+): string | undefined {
+  if (!versions) return undefined;
+  const slug = toProductImageSlug(name);
+  if (!slug) return undefined;
+  return versions[`${CLOUDINARY_PRODUCTS_FOLDER}/${slug}`];
+}
+
 /**
  * Resuelve la URL de la foto de producto en Cloudinary usando un slug
- * normalizado (insensible a mayúsculas, espacios y tildes).
+ * normalizado (insensible a mayúsculas, espacios y tildes) y, si se conoce,
+ * la versión de Cloudinary para evitar caché obsoleta.
  */
 export function resolveProductImageSrc(
   name: string,
   cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME?.trim() ?? "",
+  version?: string,
 ): string {
   const slug = toProductImageSlug(name);
   if (!slug) return `${PRODUCT_IMAGE_DIR}/.webp`;
   if (!cloudName) return `${PRODUCT_IMAGE_DIR}/${name}.webp`;
-  return `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto/${CLOUDINARY_PRODUCTS_FOLDER}/${slug}`;
+  const cleanVersion = version?.trim();
+  const versionSegment = cleanVersion ? `/v${cleanVersion}` : "";
+  return `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto${versionSegment}/${CLOUDINARY_PRODUCTS_FOLDER}/${slug}`;
 }
 
-export function getProductImageSrc(name: string): string {
-  return resolveProductImageSrc(name);
+export function getProductImageSrc(name: string, version?: string): string {
+  return resolveProductImageSrc(name, undefined, version);
 }
 
 export const PRODUCT_IMAGE_MAX_BYTES = 10 * 1024 * 1024;

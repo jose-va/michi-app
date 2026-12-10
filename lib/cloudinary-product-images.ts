@@ -2,8 +2,15 @@
 import { createHash } from "node:crypto";
 import {
   buildCloudinaryPublicId,
+  CLOUDINARY_PRODUCTS_FOLDER,
+  type ProductImageVersions,
   sanitizeProductImageName,
 } from "@/common/utils/product-image";
+
+export const CLOUDINARY_IMAGES_CACHE_TAG = "cloudinary-product-images";
+const ADMIN_LIST_TIMEOUT_MS = 5000;
+const ADMIN_LIST_REVALIDATE_SECONDS = 300;
+const ADMIN_LIST_MAX_PAGES = 5;
 
 export interface CloudinaryConfig {
   cloudName: string;
@@ -218,4 +225,90 @@ export async function renameCloudinaryProductImage(
     `Error al renombrar imagen en Cloudinary (${response.status}): ${message}`,
   );
   return "error";
+}
+
+function tryLoadCloudinaryConfig(
+  override?: CloudinaryConfig,
+): CloudinaryConfig | null {
+  if (override) return override;
+  try {
+    return loadCloudinaryConfig();
+  } catch {
+    return null;
+  }
+}
+
+type CloudinaryResourceItem = {
+  public_id?: unknown;
+  version?: unknown;
+};
+
+type CloudinaryResourcesResponse = {
+  resources?: CloudinaryResourceItem[];
+  next_cursor?: unknown;
+};
+
+/**
+ * Obtiene el mapa `public_id -> version` de las fotos en `products/` mediante
+ * la Admin API de Cloudinary (cacheado con etiqueta para invalidar tras editar).
+ */
+export async function fetchCloudinaryProductImageVersions(
+  deps?: CloudinaryDeps & { revalidateSeconds?: number },
+): Promise<ProductImageVersions> {
+  const config = tryLoadCloudinaryConfig(deps?.config);
+  if (!config) return {};
+
+  const fetcher = deps?.fetcher ?? fetch;
+  const revalidate = deps?.revalidateSeconds ?? ADMIN_LIST_REVALIDATE_SECONDS;
+  const auth = Buffer.from(`${config.apiKey}:${config.apiSecret}`).toString(
+    "base64",
+  );
+  const versions: ProductImageVersions = {};
+  let cursor = "";
+
+  try {
+    for (let page = 0; page < ADMIN_LIST_MAX_PAGES; page++) {
+      const params = new URLSearchParams({
+        prefix: `${CLOUDINARY_PRODUCTS_FOLDER}/`,
+        max_results: "500",
+      });
+      if (cursor) params.set("next_cursor", cursor);
+
+      const url = `https://api.cloudinary.com/v1_1/${config.cloudName}/resources/image/upload?${params.toString()}`;
+      const response = await fetcher(url, {
+        headers: { Authorization: `Basic ${auth}` },
+        signal: AbortSignal.timeout(ADMIN_LIST_TIMEOUT_MS),
+        next: {
+          revalidate,
+          tags: [CLOUDINARY_IMAGES_CACHE_TAG],
+        },
+      } as RequestInit);
+
+      if (!response.ok) {
+        console.error(
+          `Error al listar versiones en Cloudinary (${response.status})`,
+        );
+        return page === 0 ? {} : versions;
+      }
+
+      const data = (await response.json()) as CloudinaryResourcesResponse;
+      for (const item of data.resources ?? []) {
+        if (
+          typeof item.public_id === "string" &&
+          (typeof item.version === "number" || typeof item.version === "string")
+        ) {
+          versions[item.public_id] = String(item.version);
+        }
+      }
+
+      if (typeof data.next_cursor !== "string" || !data.next_cursor) {
+        break;
+      }
+      cursor = data.next_cursor;
+    }
+    return versions;
+  } catch (error) {
+    console.error("Error al consultar versiones en Cloudinary:", error);
+    return {};
+  }
 }

@@ -11,14 +11,20 @@ import Image from "next/image";
 import { useState } from "react";
 import { getProductImageSrc } from "@/common/utils/product-image";
 
-export default function FavoriteProductPhoto({ name }: { name: string }) {
+export default function FavoriteProductPhoto({
+  name,
+  version,
+}: {
+  name: string;
+  version?: string;
+}) {
   const [imageFailed, setImageFailed] = useState(false);
 
   return imageFailed ? (
     <div className="h-14 w-14 shrink-0 rounded-md bg-black/60" aria-hidden="true" />
   ) : (
     <Image
-      src={getProductImageSrc(name)}
+      src={getProductImageSrc(name, version)}
       alt={`Fotografía de ${name}`}
       width={56}
       height={56}

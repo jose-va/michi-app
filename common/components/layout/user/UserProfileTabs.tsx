@@ -4,6 +4,8 @@ import { ReservationService } from "@/service/ReservationService";
 import { ProductService } from "@/service/ProductService";
 import { getTodayKey } from "@/common/utils/profile-day";
 import { resolveFavoriteProducts } from "@/common/utils/profile-favorites";
+import { getProductImageVersion } from "@/common/utils/product-image";
+import { fetchCloudinaryProductImageVersions } from "@/lib/cloudinary-product-images";
 import { Separator } from "@/shadcn/components/separator";
 import { SheetClose } from "@/shadcn/components/sheet";
 import { Badge } from "@/shadcn/components/badge";
@@ -22,10 +24,18 @@ import UserOptions from "@/common/components/ui/product/UserOptions";
 import FavoriteProductPhoto from "./FavoriteProductPhoto";
 import UserReservationsByDay from "./UserReservationsByDay";
 
-function FavoriteDetail({ product, user }: { product: Product; user: User }) {
+function FavoriteDetail({
+  product,
+  user,
+  imageVersion,
+}: {
+  product: Product;
+  user: User;
+  imageVersion?: string;
+}) {
   return (
     <li className="flex min-w-0 items-center gap-3">
-      <FavoriteProductPhoto name={product.name} />
+      <FavoriteProductPhoto name={product.name} version={imageVersion} />
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex min-w-0 items-baseline gap-1.5">
           <p className="font-sm truncate">{product.name}</p>
@@ -57,8 +67,11 @@ function FavoriteDetail({ product, user }: { product: Product; user: User }) {
 
 export default async function UserProfileTabs({ user }: { user: User }) {
   const today = getTodayKey(new Date(), "Europe/Madrid");
-  const reservations = await ReservationService.getMyReservations(today);
-  const products = await ProductService.all();
+  const [reservations, products, imageVersions] = await Promise.all([
+    ReservationService.getMyReservations(today),
+    ProductService.all(),
+    fetchCloudinaryProductImageVersions(),
+  ]);
   const favorites = resolveFavoriteProducts(products, user.favoriteProducts);
 
   return (
@@ -90,13 +103,20 @@ export default async function UserProfileTabs({ user }: { user: User }) {
           <p className="text-michi-aqua">No tienes productos favoritos</p>
         ) : (
           <ul className="flex min-w-0 flex-col gap-5">
-            {favorites.map((product) => (
-              <FavoriteDetail
-                key={product.id ?? product.name}
-                product={product}
-                user={user}
-              />
-            ))}
+            {favorites.map((product) => {
+              const imageVersion = getProductImageVersion(
+                imageVersions,
+                product.name
+              );
+              return (
+                <FavoriteDetail
+                  key={`${product.id ?? product.name}-${imageVersion ?? ""}`}
+                  product={product}
+                  user={user}
+                  imageVersion={imageVersion}
+                />
+              );
+            })}
           </ul>
         )}
         <nav className="mt-4 flex flex-col gap-4">

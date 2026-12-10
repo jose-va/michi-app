@@ -1,6 +1,8 @@
 import { ProductService } from "@/service/ProductService";
 import { loadProductListing, type ProductListingSource } from "@/common/utils/product-listing";
 import type { ProductQuery } from "@/common/utils/product-query";
+import { getProductImageVersion } from "@/common/utils/product-image";
+import { fetchCloudinaryProductImageVersions } from "@/lib/cloudinary-product-images";
 import ProductCard from "../../ui/product/ProductCard";
 import { ProductPagination } from "../../ui/product/ProductPagination";
 import { ProductEmpty } from "../../ui/product/ProductEmpty";
@@ -23,7 +25,10 @@ export default async function ProductPage({
   queryKey: string;
   size?: number;
 }) {
-  const view = await loadProductListing(query, productListingSource, size);
+  const [view, imageVersions] = await Promise.all([
+    loadProductListing(query, productListingSource, size),
+    fetchCloudinaryProductImageVersions(),
+  ]);
 
   if (view.kind === "empty") {
     return (
@@ -42,9 +47,20 @@ export default async function ProductPage({
         <p className="mt-4 mb-2 ml-2 text-base text-zinc-300">{view.description}</p>
       ) : null}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {view.page.content.map((product, index) => (
-          <ProductCard key={product.id} product={{ ...product }} index={index} />
-        ))}
+        {view.page.content.map((product, index) => {
+          const imageVersion = getProductImageVersion(
+            imageVersions,
+            product.name
+          );
+          return (
+            <ProductCard
+              key={`${product.id ?? product.name}-${imageVersion ?? ""}`}
+              product={{ ...product }}
+              index={index}
+              imageVersion={imageVersion}
+            />
+          );
+        })}
       </div>
       <ProductPagination currentPage={view.page.number} totalPages={view.page.totalPages} />
     </ListingFocus>
