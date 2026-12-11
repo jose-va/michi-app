@@ -17,6 +17,7 @@ import {
 import { convertToWebpBuffer } from "@/lib/product-image-conversion";
 import { revalidatePath, updateTag } from "next/cache";
 import { UserService } from "@/service/UserService";
+import { revalidateProductPages } from "@/lib/product-revalidation";
 import { clearSessionCookie } from "@/lib/session-cookie";
 
 import {
@@ -166,7 +167,7 @@ export async function createProduct(
 ): Promise<Product | null> {
   try {
     const product = await ProductService.create(data);
-    revalidatePath("/product");
+    revalidateProductPages();
     return product;
   } catch (error) {
     console.error("No se ha podido crear el producto: " + error);
@@ -185,7 +186,7 @@ export async function updateProduct(
     };
     const product = await ProductService.update(id, payload);
 
-    revalidatePath("/product");
+    revalidateProductPages();
     return product;
   } catch (error) {
     console.error("No se ha podido actualizar el producto: " + error);
@@ -209,7 +210,7 @@ export async function uploadProductImage(formData: FormData): Promise<boolean> {
     const uploaded = await uploadCloudinaryProductImage(name, webp);
     if (uploaded) {
       updateTag(CLOUDINARY_IMAGES_CACHE_TAG);
-      revalidatePath("/product");
+      revalidateProductPages();
     }
     return uploaded;
   } catch (error) {
@@ -223,7 +224,7 @@ export async function deleteProductImage(name: string): Promise<boolean> {
     const deleted = await deleteCloudinaryProductImage(name);
     if (deleted) {
       updateTag(CLOUDINARY_IMAGES_CACHE_TAG);
-      revalidatePath("/product");
+      revalidateProductPages();
     }
     return deleted;
   } catch (error) {
@@ -240,7 +241,7 @@ export async function renameProductImage(
     const result = await renameCloudinaryProductImage(oldName, newName);
     if (result === "renamed") {
       updateTag(CLOUDINARY_IMAGES_CACHE_TAG);
-      revalidatePath("/product");
+      revalidateProductPages();
     }
     return result;
   } catch (error) {
@@ -252,7 +253,7 @@ export async function renameProductImage(
 export async function deleteProduct(id: string): Promise<boolean> {
   try {
     await ProductService.delete(id);
-    revalidatePath("/product");
+    revalidateProductPages();
     return true;
   } catch (error) {
     console.error("No se ha podido eliminar el producto: " + error);
@@ -263,7 +264,7 @@ export async function deleteProduct(id: string): Promise<boolean> {
 export async function deactivateProduct(id: string): Promise<boolean> {
   try {
     await ProductService.deactivate(id);
-    revalidatePath("/product");
+    revalidateProductPages();
     return true;
   } catch (error) {
     console.error("No se ha podido desactivarr el producto: " + error);
@@ -274,7 +275,7 @@ export async function deactivateProduct(id: string): Promise<boolean> {
 export async function activateProducts(): Promise<boolean> {
   try {
     await ProductService.activateAll();
-    revalidatePath("/product");
+    revalidateProductPages();
     return true;
   } catch (error) {
     console.error("No se han podido activar los productos: " + error);
@@ -285,7 +286,7 @@ export async function activateProducts(): Promise<boolean> {
 export async function activateProduct(id: string): Promise<boolean> {
   try {
     await ProductService.activate(id);
-    revalidatePath("/product");
+    revalidateProductPages();
     return true;
   } catch (error) {
     console.error("No se han podido activar el producto: " + error);
@@ -296,7 +297,7 @@ export async function activateProduct(id: string): Promise<boolean> {
 export async function uberSync(): Promise<boolean> {
   try {
     await ProductService.sync();
-    revalidatePath("/product");
+    revalidateProductPages();
     return true;
   } catch (error) {
     console.error("No se ha podido sincronizar con Uber Eats: " + error);
@@ -316,7 +317,7 @@ export async function markFavorite(
 ): Promise<void> {
   try {
     await UserService.markFavorite(user, product);
-    revalidatePath("/product");
+    revalidateProductPages();
   } catch (error) {
     console.error("No se ha podido marcar como favorito" + error);
   }
@@ -328,7 +329,7 @@ export async function unmarkFavorite(
 ): Promise<void> {
   try {
     await UserService.unmarkFavorite(user, product);
-    revalidatePath("/product");
+    revalidateProductPages();
   } catch (error) {
     console.error("No se ha podido desmarcar como favorito" + error);
   }

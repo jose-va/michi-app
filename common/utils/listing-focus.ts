@@ -31,7 +31,7 @@ export function createPaginationIntentStore(): PaginationIntentStore {
 export const paginationIntent: PaginationIntentStore = createPaginationIntentStore();
 
 /**
- * Teclado del grupo de chips (RF-11, CL-18): izquierda/arriba → anterior,
+ * Teclado del grupo de chips (spec 014, RF-41, CL-49): izquierda/arriba → anterior,
  * derecha/abajo → siguiente, ambos con vuelta; Inicio → primero; Fin → último.
  * Devuelve `null` si la tecla no se gestiona (Intro y Espacio los gestiona el
  * propio botón) o si no hay chips.
@@ -52,6 +52,20 @@ export function getNextChipIndex(index: number, key: string, count: number): num
     default:
       return null;
   }
+}
+
+/**
+ * Parada de Tab de la tira de chips (spec 014, RF-41, CL-49): mientras el foco
+ * está dentro, el chip enfocado; si no, el elegido o, sin elegido, el primero.
+ * Los índices fuera de rango se ignoran; sin chips, `-1`.
+ */
+export function getChipTabStop(count: number, selectedIndex: number, focusedIndex: number | null): number {
+  if (count <= 0) return -1;
+  const inRange = (index: number | null): index is number =>
+    index !== null && Number.isInteger(index) && index >= 0 && index < count;
+  if (inRange(focusedIndex)) return focusedIndex;
+  if (inRange(selectedIndex)) return selectedIndex;
+  return 0;
 }
 
 /**

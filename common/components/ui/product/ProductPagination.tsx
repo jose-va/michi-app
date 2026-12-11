@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   Pagination,
   PaginationContent,
@@ -11,10 +11,10 @@ import {
 
 import { cn } from "@/lib/utils";
 import { paginationIntent } from "@/common/utils/listing-focus";
+import { useProductQuery } from "@/common/hooks/use-product-query";
 import {
   buildProductHref,
   getProductQueryKey,
-  parseProductQuery,
   withPage,
 } from "@/common/utils/product-query";
 
@@ -25,16 +25,14 @@ interface Props {
 
 export function ProductPagination({ currentPage, totalPages }: Props) {
   const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const query = useProductQuery();
 
   // Paginar añade entrada al historial (push) sin desplazar; el listado nuevo
   // consume la intención y sube la vista y el foco (RF-19, RF-23).
   function goToPage(page: number) {
-    const query = parseProductQuery(searchParams);
     const next = withPage(query, page);
     paginationIntent.mark(getProductQueryKey(next));
-    router.push(buildProductHref(pathname, next), { scroll: false });
+    router.push(buildProductHref(next), { scroll: false });
   }
 
   return (

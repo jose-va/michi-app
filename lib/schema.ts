@@ -2,11 +2,16 @@ import {
   FOOTER_CONTACT,
   FOOTER_SECTIONS,
 } from "@/common/components/layout/footer-links";
+import {
+  CATEGORY_ROUTES,
+  type CategorySlug,
+} from "@/common/mappers/category-route.mapper";
 import { buildAboutImageUrl } from "@/common/utils/about-content";
 import { MICHI_DIRECTIONS_URL, MICHI_LOCATION } from "@/common/utils/location";
 import {
   ABOUT_META_DESCRIPTION,
   ABOUT_META_TITLE,
+  CATEGORY_PAGE_META,
   HOME_DESCRIPTION,
   HOME_TITLE,
   LOCATION_DESCRIPTION,
@@ -256,6 +261,37 @@ export const productJsonLd = {
     breadcrumbNode("/product"),
   ],
 };
+
+/**
+ * Ruta de categoría de la carta (spec 014, RF-28): página web propia y migas
+ * Inicio › Carta › título visible de la categoría (sin plantilla). Sin Menu ni
+ * productos; el JSON-LD de `/product` no cambia.
+ */
+export function categoryJsonLd(slug: CategorySlug) {
+  const path = `/product/${slug}`;
+  const { title, description } = CATEGORY_PAGE_META[slug];
+  const route = CATEGORY_ROUTES.find((candidate) => candidate.slug === slug)!;
+  const carta = breadcrumbNode("/product");
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      pageNode(path, title, description),
+      {
+        ...carta,
+        "@id": `${ORIGIN}${path}#breadcrumb`,
+        itemListElement: [
+          ...carta.itemListElement,
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: route.label,
+            item: `${ORIGIN}${path}`,
+          },
+        ],
+      },
+    ],
+  };
+}
 
 export const reservationJsonLd = {
   "@context": "https://schema.org",

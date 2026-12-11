@@ -1,20 +1,15 @@
 "use client";
 
 import { WheatOff } from "lucide-react";
-import { useSearchParams, usePathname, useRouter } from "next/navigation";
-import {
-  buildProductHref,
-  parseProductQuery,
-  withAllergens,
-} from "@/common/utils/product-query";
+import { useRouter } from "next/navigation";
+import { useProductQuery } from "@/common/hooks/use-product-query";
+import { buildProductHref, withAllergens } from "@/common/utils/product-query";
 import AllergenPicker from "@/common/components/layout/product/AllergenPicker";
 
 export default function AllergenSelect() {
-  const searchParams = useSearchParams();
-  const pathname = usePathname();
   const router = useRouter();
 
-  const query = parseProductQuery(searchParams);
+  const query = useProductQuery();
   const selected = query.allergens;
   const activeCount = selected.length;
   const hasActive = activeCount > 0;
@@ -23,7 +18,7 @@ export default function AllergenSelect() {
   // desplazar la vista (RF-16, RF-19, RF-24).
   const handleChange = (list: string[]) => {
     const next = withAllergens(query, list);
-    router.replace(buildProductHref(pathname, next), { scroll: false });
+    router.replace(buildProductHref(next), { scroll: false });
   };
 
   return (

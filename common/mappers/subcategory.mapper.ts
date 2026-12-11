@@ -8,15 +8,12 @@ export const SUBCATEGORIES_BY_MAIN: Readonly<Record<ChipMainCategory, readonly s
   HOT_KITCHEN: Object.freeze(["HOT_DISHES", "ZUKE_DON"]),
   SUSHI_CLASSIC: Object.freeze(["NIGIRI_SUSHI", "GUNKAN_SUSHI", "TEMAKI"]),
   MAKIS_ROLLS: Object.freeze(["HOSOMAKI", "KATSUMAKI", "URAMAKI", "FUTOMAKI"]),
-  SPECIAL: Object.freeze(["HOT_MAKI", "SPECIAL_MAKI"]),
+  SPECIAL: Object.freeze(["SPECIAL_MAKI", "HOT_MAKI"]),
 });
 
 export const CHIP_MAIN_CATEGORIES = Object.keys(SUBCATEGORIES_BY_MAIN) as ChipMainCategory[];
 
-export const ALL_SUBCATEGORIES_CHIP = "all";
-export const ALL_SUBCATEGORIES_LABEL = "Todas";
-
-/** `value` es `ALL_SUBCATEGORIES_CHIP` o el código de subcategoría en MAYÚSCULAS. */
+/** `value` es el código de subcategoría en MAYÚSCULAS. */
 export type SubcategoryChip = { value: string; label: string };
 
 export function hasSubcategoryChips(main: MainCategory): main is ChipMainCategory {
@@ -27,10 +24,8 @@ export function isSubcategoryOf(main: MainCategory, code: string): boolean {
   return hasSubcategoryChips(main) && SUBCATEGORIES_BY_MAIN[main].includes(code);
 }
 
+/** Solo la lista fija de la principal, en su orden, sin chip «Todas» (spec 014, RF-37). */
 export function getSubcategoryChips(main: MainCategory): SubcategoryChip[] {
   if (!hasSubcategoryChips(main)) return [];
-  return [
-    { value: ALL_SUBCATEGORIES_CHIP, label: ALL_SUBCATEGORIES_LABEL },
-    ...SUBCATEGORIES_BY_MAIN[main].map((code) => ({ value: code, label: getCategoryTitle(code) })),
-  ];
+  return SUBCATEGORIES_BY_MAIN[main].map((code) => ({ value: code, label: getCategoryTitle(code) }));
 }

@@ -1,4 +1,4 @@
-import { CategorySelect } from "@/common/components/layout/product/CategorySelect";
+import { CategoryMenu } from "@/common/components/layout/product/CategoryMenu";
 import ProductSearch from "@/common/components/layout/product/ProductSearch";
 import UberSync from "@/common/components/layout/product/UberSync";
 import AllergenSelect from "@/common/components/layout/product/AllergenSelect";
@@ -30,7 +30,7 @@ export default async function ProductLayout({
           )}
         </div>
         <div className="flex w-full items-center gap-2.5 md:items-start">
-          <CategorySelect />
+          <CategoryMenu />
           <SubcategoryChips />
         </div>
       </div>

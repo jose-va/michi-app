@@ -1,10 +1,9 @@
-import ProductPage from "@/common/components/pages/product/ProductPage";
-import SkeletonCards from "@/common/components/skeletons/SkeletonCards";
+import ProductRoute from "@/common/components/pages/product/ProductRoute";
 import JsonLd from "@/common/components/JsonLd";
 import { productJsonLd } from "@/lib/schema";
 import {
-  getProductQueryKey,
   parseProductQuery,
+  resolveLegacyProductRedirect,
   toSearchParamsReader,
 } from "@/common/utils/product-query";
 import {
@@ -15,7 +14,7 @@ import {
   withSiteName,
 } from "@/lib/shared-metadata";
 import { Metadata } from "next";
-import { Suspense } from "react";
+import { permanentRedirect } from "next/navigation";
 
 // openGraph y twitter reemplazan los del layout: se repiten sus datos comunes.
 export const metadata: Metadata = {
@@ -42,17 +41,21 @@ export default async function ProductDashboard({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  // Interpretación única de la consulta (RF-17); la clave canónica decide
-  // cuándo se vuelve a mostrar el esqueleto (RF-22).
-  const query = parseProductQuery(toSearchParamsReader(await searchParams));
-  const queryKey = getProductQueryKey(query);
+  const params = toSearchParamsReader(await searchParams);
+
+  // Direcciones antiguas con `category` (spec 014, RF-18 a RF-21): 308 con
+  // `Location` relativa, decidido antes de cualquier `Suspense` para que el
+  // estado HTTP sea real (sin `loading.tsx` por encima, plan §4).
+  const legacyTarget = resolveLegacyProductRedirect(params);
+  if (legacyTarget !== null) permanentRedirect(legacyTarget);
+
+  // La carta general es «Todos» (spec 014, RF-3).
+  const query = parseProductQuery({ kind: "all" }, params);
 
   return (
     <section>
       <JsonLd data={productJsonLd} />
-      <Suspense fallback={<SkeletonCards />} key={queryKey}>
-        <ProductPage query={query} queryKey={queryKey} />
-      </Suspense>
+      <ProductRoute query={query} />
     </section>
   );
 }

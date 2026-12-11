@@ -3,20 +3,15 @@
 import { useEffect, useRef } from "react";
 import { Search } from "lucide-react";
 import { Input } from "@/shadcn/components/input";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { shouldSyncSearchInput } from "@/common/utils/listing-focus";
-import {
-  buildProductHref,
-  parseProductQuery,
-  withName,
-} from "@/common/utils/product-query";
+import { useProductQuery } from "@/common/hooks/use-product-query";
+import { buildProductHref, withName } from "@/common/utils/product-query";
 
 export default function ProductSearch() {
-  const searchParams = useSearchParams();
-  const pathname = usePathname();
   const router = useRouter();
 
-  const query = parseProductQuery(searchParams);
+  const query = useProductQuery();
   const inputRef = useRef<HTMLInputElement>(null);
   // Direcciones que ha escrito el propio buscador y aún no ha alcanzado la URL.
   const pendingTyped = useRef<string[]>([]);
@@ -26,7 +21,7 @@ export default function ProductSearch() {
   function handleSearch(value: string) {
     const next = withName(query, value);
     pendingTyped.current.push(next.name);
-    router.replace(buildProductHref(pathname, next), { scroll: false });
+    router.replace(buildProductHref(next), { scroll: false });
   }
 
   // El campo no es controlado: muestra `name` al cargar (defaultValue) y se

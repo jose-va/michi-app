@@ -1,3 +1,8 @@
+import {
+  PRODUCT_BASE_PATH,
+  isProductRoutePath,
+} from "@/common/mappers/category-route.mapper";
+
 export interface FooterLink {
   label: string;
   href: string;
@@ -66,5 +71,10 @@ function normalizeFooterPath(path: string): string {
 }
 
 export function isCurrentFooterLink(href: string, pathname: string): boolean {
+  // «Carta» también es la página actual en las rutas de categoría válidas
+  // (no en una 404 bajo /product). Spec 014, RF-32.
+  if (normalizeFooterPath(href) === PRODUCT_BASE_PATH) {
+    return isProductRoutePath(pathname);
+  }
   return normalizeFooterPath(href) === normalizeFooterPath(pathname);
 }

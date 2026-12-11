@@ -1,6 +1,9 @@
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Toaster } from "@/shadcn/components/sonner";
+import { TOAST_DURATION_MS } from "@/common/utils/toast-config";
 import PageMenu from "@/common/components/layout/PageMenu";
 import { UserProvider } from "@/common/components/provider/UserProvider";
 import SessionNotice from "@/common/components/provider/SessionNotice";
@@ -59,9 +62,7 @@ export const metadata: Metadata = {
     description: HOME_DESCRIPTION,
   },
   icons: {
-    icon: [
-      { url: "/icon.png", type: "image/png", sizes: "192x192" },
-    ],
+    icon: [{ url: "/icon.png", type: "image/png", sizes: "192x192" }],
     apple: [
       {
         url: "/icons/apple-touch-icon-180.png",
@@ -100,7 +101,13 @@ export default async function RootLayout({
           aria-hidden="true"
           className="pointer-events-none fixed top-0 left-0 -z-10 h-lvh w-screen scale-105 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(12,10,9,0.45)_100%),url('/background/background_michi.webp')] bg-cover bg-center blur-[5px] brightness-80"
         />
-        <Toaster position="top-center" richColors />
+        <Analytics />
+        <SpeedInsights />
+        <Toaster
+          position="top-center"
+          richColors
+          duration={TOAST_DURATION_MS}
+        />
         <UserProvider initialUser={user}>
           <SessionNotice />
           <ServiceWorkerRegister />

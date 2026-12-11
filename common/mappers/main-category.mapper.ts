@@ -32,7 +32,7 @@ const mainCategoryInfo: Record<MainCategory, { title: string; description: strin
   },
   MAKIS_ROLLS: {
     title: "Rolls y makis",
-    description: "Hosomaki, uramaki, futomaki y katsumaki.",
+    description: "Piezas de sushi enrolladas hechas, alga nori y distintos rellenos.",
   },
   SPECIAL: {
     title: "Makis especiales",
@@ -87,7 +87,7 @@ function mainOption(main: MainCategory) {
   return { value: main, label: mainCategoryInfo[main].title };
 }
 
-/** Desplegable de `/product`: «Todos» primero; Postres solo por URL directa. */
+/** Menú de categorías de la carta (spec 014, RF-1, RF-5): «Todos» primero y «Postres» la última. */
 export const MAIN_FILTER_OPTIONS: ReadonlyArray<{
   value: "all" | "featured" | "vegan" | MainCategory;
   label: string;
@@ -101,4 +101,5 @@ export const MAIN_FILTER_OPTIONS: ReadonlyArray<{
   mainOption("SPECIAL"),
   { value: "vegan", label: "Veganos" },
   mainOption("COMBOS"),
+  mainOption("DESSERTS"),
 ];
