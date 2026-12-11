@@ -32,7 +32,7 @@ const mainCategoryInfo: Record<MainCategory, { title: string; description: strin
   },
   MAKIS_ROLLS: {
     title: "Rolls y makis",
-    description: "Piezas de sushi enrolladas hechas, alga nori y distintos rellenos.",
+    description: "Piezas de sushi enrolladas hechas de arroz, alga nori y distintos rellenos.",
   },
   SPECIAL: {
     title: "Makis especiales",
