@@ -179,7 +179,7 @@ export default function Home() {
               className="grid items-center gap-8 bg-transparent md:grid-cols-2"
             >
               <div className="relative aspect-4/3 w-full overflow-hidden">
-                <GoogleMaps zoom={12} />
+                <GoogleMaps zoom={13} />
               </div>
 
               <div className="flex flex-col items-start gap-4">
