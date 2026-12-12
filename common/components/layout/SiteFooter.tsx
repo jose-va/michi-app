@@ -87,10 +87,10 @@ export default function SiteFooter() {
           <div className="flex items-center">
             <span className="text-sm text-zinc-400">Desarrollador</span>
             <a
-              href="https://www.linkedin.com/in/vilare/"
+              href="https://vilare-portfolio.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Vilare en LinkedIn (se abre en una pestaña nueva)"
+              aria-label="Portfolio personal de Vilare"
               className="group flex h-14 items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <Image
