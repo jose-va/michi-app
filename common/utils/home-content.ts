@@ -33,7 +33,7 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
     id: "about",
     title: "Quienes somos",
     description:
-      "Fusionamos técnica nipona y alma atlántica en un espacio de libertad creativa, donde cada plato, es un lienzo.",
+      "Somos un espacio de libertad creativa donde cada plato, es un lienzo.",
     image: "/portada.jpg",
     imageAlt: "Tabla de sushi variado con el cartel de Michi Café & Sushi Bar",
     video: "/videos/michi-preview.mp4",

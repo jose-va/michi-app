@@ -51,7 +51,7 @@ export const RESERVATION_DESCRIPTION =
 
 export const ABOUT_META_TITLE = "Sobre nosotros: el chef Milo Márquez";
 export const ABOUT_META_DESCRIPTION =
-  "Conoce a Milo Márquez, chef y creador de Michi: une técnica japonesa tradicional y sabores de ambos lados del Atlántico.";
+  "Conoce a Milo Márquez, chef y creador de Michi: técnica japonesa tradicional y sabores de ambos lados del Atlántico.";
 
 // Página de no encontrado (spec 014, RF-31): título sin plantilla.
 export const NOT_FOUND_TITLE = "Página no encontrada";
