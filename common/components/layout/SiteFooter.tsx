@@ -87,7 +87,7 @@ export default function SiteFooter() {
           <div className="flex items-center">
             <span className="text-sm text-zinc-400">Desarrollador</span>
             <a
-              href="https://vilare-portfolio.vercel.app/"
+              href="https://vilare.online"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Portfolio personal de Vilare"
