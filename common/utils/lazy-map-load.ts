@@ -19,7 +19,8 @@ export type NearViewportObserverCtor = new (
 export function observeNearViewport(
   element: Element | null,
   onNear: () => void,
-  ObserverCtor: NearViewportObserverCtor | undefined
+  ObserverCtor: NearViewportObserverCtor | undefined,
+  rootMargin: string = MAP_LOAD_ROOT_MARGIN
 ): () => void {
   if (!element) return () => {};
 
@@ -36,7 +37,7 @@ export function observeNearViewport(
       observer.disconnect();
       onNear();
     },
-    { rootMargin: MAP_LOAD_ROOT_MARGIN }
+    { rootMargin }
   );
   observer.observe(element);
 

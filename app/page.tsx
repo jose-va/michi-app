@@ -147,7 +147,11 @@ export default function Home() {
                 {aboutSection.video ? (
                   <HomeVideo
                     src={aboutSection.video}
-                    poster={aboutSection.image || "/portada.jpg"}
+                    poster={
+                      aboutSection.videoPoster ||
+                      aboutSection.image ||
+                      "/portada.jpg"
+                    }
                     label={
                       aboutSection.videoLabel ||
                       aboutSection.imageAlt ||
@@ -234,7 +238,11 @@ export default function Home() {
                 {menuSection.video ? (
                   <HomeVideo
                     src={menuSection.video}
-                    poster={menuSection.image || "/portada.jpg"}
+                    poster={
+                      menuSection.videoPoster ||
+                      menuSection.image ||
+                      "/portada.jpg"
+                    }
                     label={
                       menuSection.videoLabel ||
                       menuSection.imageAlt ||

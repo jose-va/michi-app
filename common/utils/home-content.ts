@@ -11,6 +11,7 @@ export interface HomeSection {
   image?: string;
   imageAlt?: string;
   video?: string;
+  videoPoster?: string;
   videoLabel?: string;
   actionLabel?: string;
   actionHref?: string;
@@ -37,6 +38,7 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
     image: "/portada.jpg",
     imageAlt: "Tabla de sushi variado con el cartel de Michi Café & Sushi Bar",
     video: "/videos/michi-preview.mp4",
+    videoPoster: "/videos/michi-preview-poster.webp",
     videoLabel: "Presentación en vídeo de sushi en Michi Sushi Granada",
     actionLabel: "Conócenos",
     actionHref: "/about",
@@ -57,6 +59,7 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
     image: "/images/Ebi Pasión.webp",
     imageAlt: "Ebi Pasión",
     video: "/videos/kubawa.mp4",
+    videoPoster: "/videos/kubawa-poster.webp",
     videoLabel: "Vídeo del plato Kubawa de Michi Sushi Granada",
     actionLabel: "Ver carta",
     actionHref: "/product",
