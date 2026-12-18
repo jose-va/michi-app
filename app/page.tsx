@@ -3,6 +3,7 @@ import Link from "next/link";
 import { montserrat } from "./fonts/font";
 import { HomeCarousel } from "@/common/components/ui/HomeCarousel";
 import { HomeVideo } from "@/common/components/ui/HomeVideo";
+import { ChristmasPyramidsSection } from "@/common/components/ui/ChristmasPyramidsSection";
 import { RevealOnScroll } from "@/common/components/ui/RevealOnScroll";
 import GoogleMaps from "@/common/components/ui/location/GoogleMaps";
 import { Button } from "@/shadcn/components/button";
@@ -89,15 +90,19 @@ export default function Home() {
 
         <div className="flex flex-col gap-20 md:gap-20">
           <RevealOnScroll>
+            <ChristmasPyramidsSection />
+          </RevealOnScroll>
+
+          <RevealOnScroll className="md:hidden">
             <section
               id="seccion-lema"
               aria-label="Lema del restaurante"
-              className="mx-auto mt-10 mb-2 w-full max-w-2xl px-2 md:mt-14 md:mb-6"
+              className="mx-auto mt-10 -mb-12 w-full max-w-2xl px-2 md:mt-14 md:mb-6"
             >
               <div className="border-michi-sake/50 relative border-l-2 pt-4 pl-5 md:pt-6 md:pl-8">
                 <span
                   aria-hidden="true"
-                  className="bg-michi-sake/50 pointer-events-none absolute top-full -left-0.5 h-30 w-0.5 md:hidden"
+                  className="bg-michi-sake/50 pointer-events-none absolute top-full -left-0.5 h-16 w-0.5 md:hidden"
                 />
                 <span
                   aria-hidden="true"

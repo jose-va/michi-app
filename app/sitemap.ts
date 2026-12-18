@@ -12,7 +12,7 @@ const CATEGORY_ROUTES_LAST_MODIFIED = "2026-12-11";
 // Google los ignora.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: `${BASE_URL}/`, lastModified: "2026-12-11" },
+    { url: `${BASE_URL}/`, lastModified: "2026-12-18" },
     { url: `${BASE_URL}/product`, lastModified: "2026-12-11" },
     ...CATEGORY_ROUTES.map((route) => ({
       url: `${BASE_URL}/product/${route.slug}`,

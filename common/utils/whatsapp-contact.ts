@@ -56,3 +56,28 @@ export function buildEditWhatsappUrl(fecha: string, startTime: unknown): string 
     : `Hola, quiero modificar mi reserva del ${fechaLimpia}. ¿Pueden ayudarme?`;
   return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(mensaje)}`;
 }
+
+/**
+ * Compone la URL de WhatsApp para reservar una pirámide de sushi de Navidad.
+ * Si se indica un modelo concreto (con piezas y precio opcionales), lo incluye
+ * en el mensaje; si no, usa el mensaje genérico de la portada.
+ */
+export function buildChristmasPyramidWhatsappUrl(
+  pyramidName?: string,
+  pieces?: number,
+  price?: string,
+): string {
+  const nombre = typeof pyramidName === "string" ? pyramidName.trim() : "";
+  if (!nombre) {
+    return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
+      "Hola, me gustaría reservar una pirámide de sushi de Navidad. ¿Podrían darme información?",
+    )}`;
+  }
+  const detalles = [
+    typeof pieces === "number" && pieces > 0 ? `${pieces} piezas` : "",
+    typeof price === "string" ? price.trim() : "",
+  ].filter(Boolean);
+  const sufijo = detalles.length > 0 ? ` (${detalles.join(", ")})` : "";
+  const mensaje = `Hola, me gustaría reservar la ${nombre} de Navidad${sufijo}. ¿Tienen disponibilidad?`;
+  return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(mensaje)}`;
+}
