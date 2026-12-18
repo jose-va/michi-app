@@ -233,7 +233,7 @@ export function ChristmasPyramidsSection() {
         </Button>
 
         <p className="text-xs font-medium text-zinc-400">
-          Reserve como mínimo con 24 horas de antelación 
+          Reserve como mínimo con 24 horas de antelación.
         </p>
       </div>
     </section>

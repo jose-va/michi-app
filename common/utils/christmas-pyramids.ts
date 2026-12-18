@@ -23,7 +23,7 @@ export const CHRISTMAS_PYRAMID_SLIDES: readonly ChristmasPyramidSlide[] = [
     label: "Portada",
     alt: "Pirámide de sushi especial de Navidad cerrada con lazo rojo, edición navideña gourmet de Michi Sushi",
     summary:
-      "Tres tamaños. Preparados al momento con nuestra mejor selección de sushi. Perfectos como entrante o para compartir en la cena Nochebuena y Nochevieja.",
+      "Tres tamaños. Preparados al momento con nuestra mejor selección de sushi. Perfectos como entrante o para compartir en la cena de Nochebuena y Nochevieja.",
   },
   {
     id: "small",
