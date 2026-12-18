@@ -31,7 +31,7 @@ export default function ProfileAvatar({ user }: { user: User }) {
         <AvatarBadge
           aria-hidden="true"
           data-badge="admin"
-          className="size-3.5! bg-michi-aqua text-zinc-900"
+          className="size-3.5! bg-transparent bg-radial from-michi-aqua from-15% to-michi-teal to-70% bg-blend-normal text-zinc-950"
         >
           <ShieldCheck className="size-3!" strokeWidth={3.5} />
         </AvatarBadge>
