@@ -2,7 +2,7 @@ export const CHRISTMAS_SLIDE_WIDTH = 1080;
 export const CHRISTMAS_SLIDE_HEIGHT = 1350;
 
 export interface ChristmasPyramidSlide {
-  id: "cover" | "small" | "medium" | "large";
+  id: "cover" | "medium" | "large";
   src: string;
   title: string;
   label: string;
@@ -23,23 +23,7 @@ export const CHRISTMAS_PYRAMID_SLIDES: readonly ChristmasPyramidSlide[] = [
     label: "Portada",
     alt: "Pirámide de sushi especial de Navidad cerrada con lazo rojo, edición navideña gourmet de Michi Sushi",
     summary:
-      "Tres tamaños. Preparados al momento con nuestra mejor selección de sushi. Perfectos como entrante o para compartir en la cena de Nochebuena y Nochevieja.",
-  },
-  {
-    id: "small",
-    src: "/christmas/2_Pirámide pequeña.webp",
-    title: "Pirámide pequeña",
-    label: "Pequeña",
-    alt: "Pirámide pequeña de Navidad con 16 piezas de sushi especiales por 34 euros",
-    pieces: 16,
-    price: "34 €",
-    servings: "",
-    items: [
-      "4 nigiri salmón flameado",
-      "4 uramaki sake goku",
-      "4 uramaki ebi",
-      "4 uramaki trópico",
-    ],
+      "Dos tamaños. Preparados al momento con nuestra mejor selección de sushi. Perfectos como entrante o para compartir en la cena de Nochebuena y Nochevieja.",
   },
   {
     id: "medium",
