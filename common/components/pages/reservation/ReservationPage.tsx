@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeftIcon, Loader2Icon } from "lucide-react";
-import { addDays, format } from "date-fns";
+import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { toast } from "sonner";
 
@@ -26,6 +26,8 @@ import { useUser } from "../../provider/UserProvider";
 import { Hours } from "@/common/types/hour.types";
 import { useLoadedHours } from "@/common/hooks/use-loaded-hours";
 import { getHoursKey } from "@/common/utils/reservation-hours";
+import { getNextAvailableReservationDate } from "@/common/utils/reservation-holidays";
+import ReservationHolidayNotice from "@/common/components/ui/reservation/ReservationHolidayNotice";
 import ReservationStatusBadge from "@/common/components/ui/reservation/ReservationStatusBadge";
 
 const SIDE_IMAGE_SRC = "/images/Foto sushi.webp";
@@ -42,10 +44,7 @@ const STEP_COPY = {
   },
 } as const;
 
-const getDefaultDate = () => {
-  const today = new Date();
-  return today.getDay() === 0 ? addDays(today, 1) : today;
-};
+const getDefaultDate = () => getNextAvailableReservationDate();
 
 export function ReservationPage({
   hoursPromise,
@@ -175,7 +174,8 @@ export function ReservationPage({
     .join(" · ");
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl justify-center pb-6 md:pb-8">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 pb-6 md:pb-8">
+      <ReservationHolidayNotice />
       {/* Un único bloque: imagen + formulario pegados, con el mismo borde rounded-lg del resto de la web */}
       <section className="black-glassmorphism grid w-full max-w-6xl grid-cols-1 overflow-hidden rounded-lg border border-white/10 md:grid-cols-[2fr_3fr]">
         {/* Imagen */}

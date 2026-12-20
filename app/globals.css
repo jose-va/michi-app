@@ -102,6 +102,11 @@
     @apply bg-michi-sake min-h-12 gap-2 rounded-full px-7 text-base font-semibold text-stone-950 shadow-lg shadow-michi-sake/20 transition-all duration-300 ease-out hover:bg-michi-sake! hover:-translate-y-0.5 hover:shadow-xl hover:shadow-michi-sake/40 hover:brightness-110 focus-visible:ring-2 focus-visible:ring-michi-sake focus-visible:ring-offset-2 focus-visible:ring-offset-stone-950 active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0;
   }
 
+  /* Variante dorada festiva sobre .btn-michi-primary (sección de Navidad). */
+  .btn-michi-gold {
+    @apply bg-michi-gold! shadow-michi-gold/25 hover:bg-michi-gold! hover:shadow-michi-gold/45 focus-visible:ring-michi-gold;
+  }
+
   /* Halo y elevación para botones primarios de páginas internas (no home):
      halo primary, elevación hover, focus visible y movimiento reducido.
      Uso: <Button asChild size="lg" className="bg-primary font-semibold
@@ -121,6 +126,7 @@
 @theme static {
   --color-michi-sand: #f7d9a8;
   --color-michi-sake: #f09848;
+  --color-michi-gold: #d4af5a;
   --color-michi-teal: #05556b;
   --color-michi-aqua: #a1dfe2;
 }
@@ -156,6 +162,7 @@
   --font-editorial: var(--font-questrial);
   --font-nav: var(--font-bricolage);
   --font-motto: var(--font-cormorant);
+  --font-kanji: var(--font-yuji-syuku);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);

@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeftIcon, Loader2Icon, Pencil } from "lucide-react";
-import { addDays, format } from "date-fns";
+import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { toast } from "sonner";
 
@@ -36,13 +36,13 @@ import {
 import { buildEditWhatsappUrl } from "@/common/utils/whatsapp-contact";
 import { useLoadedHours } from "@/common/hooks/use-loaded-hours";
 import { getHoursKey } from "@/common/utils/reservation-hours";
+import { getNextAvailableReservationDate } from "@/common/utils/reservation-holidays";
+import ReservationHolidayNotice from "@/common/components/ui/reservation/ReservationHolidayNotice";
 
-// El local cierra los domingos: si hoy es domingo, se propone el lunes
-// (igual que en la creación; solo se usa cuando la reserva no trae día).
-const getDefaultDate = () => {
-  const today = new Date();
-  return today.getDay() === 0 ? addDays(today, 1) : today;
-};
+// El local cierra domingos y festivos bloqueados (Navidad y Año Nuevo):
+// si hoy está cerrado, se propone el siguiente día abierto (solo cuando la
+// reserva no trae día).
+const getDefaultDate = () => getNextAvailableReservationDate();
 
 const STEP_COPY = {
   "1": {
@@ -266,7 +266,8 @@ export function EditReservationPage({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl justify-center py-6 md:py-8">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 py-6 md:py-8">
+      <ReservationHolidayNotice />
       <section className="black-glassmorphism grid w-full max-w-6xl grid-cols-1 overflow-hidden rounded-lg border border-white/10 md:grid-cols-[2fr_3fr]">
         {/* Panel lateral (RF-27): misma disposición, rótulo y repliegue que la creación */}
         {!imageFailed && (

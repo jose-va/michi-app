@@ -2,6 +2,7 @@
 
 import { es } from "react-day-picker/locale";
 import { Calendar } from "@/shadcn/components/calendar";
+import { isHolidayBlockedDate } from "@/common/utils/reservation-holidays";
 
 export default function ReservationCalendar({
   selectedValue,
@@ -20,8 +21,8 @@ export default function ReservationCalendar({
         onSelect={(newDate) => {
           if (newDate) onChange(newDate);
         }}
-        // Sin fechas pasadas y sin domingos (el local cierra)
-        disabled={[{ before: today }, { dayOfWeek: [0] }]}
+        // Sin fechas pasadas, sin domingos y sin festivos cerrados (Navidad y Año Nuevo)
+        disabled={[{ before: today }, { dayOfWeek: [0] }, isHolidayBlockedDate]}
         locale={es}
         weekStartsOn={1}
         className="mt-1 rounded-lg border [&_button[data-selected-single=true]]:bg-green-600 [&_button[data-selected-single=true]]:text-white"

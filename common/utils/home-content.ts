@@ -68,7 +68,7 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
     id: "reservations",
     title: "Reserva mesa",
     description:
-      "Disfruta de una experiencia gastronómica japonesa auténtica y cercana. Reserva ya tu mesa online.",
+      "Disfruta de una experiencia gastronómica japonesa auténtica y cercana.",
     image: "/images/Exterior Michi.webp",
     imageAlt: "Reserva tu mesa en Michi Sushi",
     actionLabel: "Reservar",

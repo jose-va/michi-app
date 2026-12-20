@@ -4,6 +4,7 @@ import { Reservation } from "@/common/types/reservation.types";
 import { ReservationFormValues } from "@/common/types/reservation-form.types";
 import { normalizeUserKey } from "@/common/utils/profile-reservations";
 import { isReservationDateKey } from "@/common/utils/reservation-day";
+import { isHolidayBlockedDateKey } from "@/common/utils/reservation-holidays";
 import { ProductFormValues } from "@/common/types/product-form.types";
 import { Product } from "@/common/types/product.types";
 import { ProductService } from "@/service/ProductService";
@@ -53,7 +54,7 @@ export async function createReservation(
   data: Omit<ReservationFormValues, "user" | "date"> & { date: string }
 ): Promise<CreateReservationResult> {
   // La fecha llega ya formateada en cliente (`toReservationDateKey`).
-  if (!isReservationDateKey(data.date)) {
+  if (!isReservationDateKey(data.date) || isHolidayBlockedDateKey(data.date)) {
     return { ok: false, error: "UNKNOWN" };
   }
 
@@ -126,6 +127,9 @@ export async function updateReservation(
 ): Promise<UpdateReservationResult> {
   if (!id || id.trim().length === 0) {
     return { ok: false, status: 404, code: null, backendMessage: null };
+  }
+  if (isHolidayBlockedDateKey(payload.date)) {
+    return { ok: false, status: 400, code: null, backendMessage: null };
   }
   try {
     if (!hasSessionOverride(overrides)) {

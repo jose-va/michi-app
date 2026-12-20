@@ -3,6 +3,7 @@ import {
   Cormorant_Garamond,
   Montserrat,
   Questrial,
+  Yuji_Syuku,
 } from "next/font/google";
 
 export const montserrat = Montserrat({ subsets: ["latin"] });
@@ -24,4 +25,11 @@ export const cormorantGaramond = Cormorant_Garamond({
   style: ["normal", "italic"],
   subsets: ["latin"],
   variable: "--font-cormorant",
+});
+
+export const yujiSyuku = Yuji_Syuku({
+  weight: "400",
+  preload: false,
+  display: "swap",
+  variable: "--font-yuji-syuku",
 });

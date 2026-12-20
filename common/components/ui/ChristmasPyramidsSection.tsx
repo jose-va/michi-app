@@ -18,6 +18,7 @@ import {
   CHRISTMAS_SLIDE_WIDTH,
   getChristmasSlide,
 } from "@/common/utils/christmas-pyramids";
+import { CHRISTMAS_SECTION_ID } from "@/common/utils/christmas-backdrop";
 import { buildChristmasPyramidWhatsappUrl } from "@/common/utils/whatsapp-contact";
 
 export function ChristmasPyramidsSection() {
@@ -55,7 +56,7 @@ export function ChristmasPyramidsSection() {
 
   return (
     <section
-      id="seccion-navidad"
+      id={CHRISTMAS_SECTION_ID}
       aria-label="Pirámides de sushi especiales de Navidad"
       className="mt-6 mb-2 grid grid-cols-1 items-center gap-8 bg-transparent md:mt-6 md:mb-10 md:grid-cols-[auto_1fr] md:gap-12 lg:gap-16"
     >
@@ -70,7 +71,7 @@ export function ChristmasPyramidsSection() {
             <CarouselContent>
               {CHRISTMAS_PYRAMID_SLIDES.map((slide) => (
                 <CarouselItem key={slide.id}>
-                  <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl border border-white/10 shadow-2xl">
+                  <div className="border-michi-gold/25 relative aspect-4/5 w-full overflow-hidden rounded-xl border shadow-2xl">
                     <Image
                       src={slide.src}
                       alt={slide.alt}
@@ -130,7 +131,7 @@ export function ChristmasPyramidsSection() {
               <span
                 className={`block h-1.5 rounded-full transition-all duration-300 motion-reduce:transition-none ${
                   index === selected
-                    ? "bg-michi-sake w-6"
+                    ? "bg-michi-gold w-6"
                     : "w-1.5 bg-white/30 group-hover:bg-white/60"
                 }`}
               />
@@ -141,7 +142,7 @@ export function ChristmasPyramidsSection() {
 
       <div className="flex max-w-xl flex-col items-start gap-4">
         <div className="flex flex-col gap-1">
-          <p className="text-michi-sand text-xs leading-none font-medium tracking-[0.25em] uppercase">
+          <p className="text-michi-gold text-xs leading-none font-medium tracking-[0.25em] uppercase">
             Edición Navidad
           </p>
 
@@ -164,7 +165,7 @@ export function ChristmasPyramidsSection() {
                   key={product.id}
                   type="button"
                   onClick={() => api?.scrollTo(productIndex + 1)}
-                  className="hover:border-michi-sand/40 flex w-full items-center justify-between rounded-lg border border-white/10 bg-black/30 px-4 py-3 text-left transition-colors hover:cursor-pointer hover:bg-black/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="hover:border-michi-gold/50 flex w-full items-center justify-between rounded-lg border border-white/10 bg-black/35 px-4 py-3 text-left transition-colors hover:cursor-pointer hover:bg-black/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <span className="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
                     <span className="text-base font-semibold text-white">
@@ -174,7 +175,7 @@ export function ChristmasPyramidsSection() {
                       {product.pieces} piezas especiales
                     </span>
                   </span>
-                  <span className="text-michi-sake text-base font-semibold whitespace-nowrap">
+                  <span className="text-michi-gold text-base font-semibold whitespace-nowrap">
                     {product.price}
                   </span>
                 </button>
@@ -187,12 +188,12 @@ export function ChristmasPyramidsSection() {
               <h3 className="text-xl font-semibold text-white md:text-2xl">
                 {activeSlide.title}
               </h3>
-              <span className="text-michi-sake text-xl font-semibold">
+              <span className="text-michi-gold text-xl font-semibold">
                 {activeSlide.price}
               </span>
             </div>
 
-            <p className="text-michi-sand text-sm font-medium">
+            <p className="text-michi-gold text-sm font-medium">
               {activeSlide.pieces} piezas de sushi especiales
               {activeSlide.servings ? ` · ${activeSlide.servings}` : ""}
             </p>
@@ -209,7 +210,7 @@ export function ChristmasPyramidsSection() {
                   <li key={item} className="flex items-start gap-2">
                     <span
                       aria-hidden="true"
-                      className="text-michi-sake mt-0.5 leading-tight"
+                      className="text-michi-gold mt-0.5 leading-tight"
                     >
                       •
                     </span>
@@ -221,7 +222,11 @@ export function ChristmasPyramidsSection() {
           </div>
         )}
 
-        <Button asChild size="lg" className="group btn-michi-primary mt-2">
+        <Button
+          asChild
+          size="lg"
+          className="group btn-michi-primary btn-michi-gold mt-2"
+        >
           <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
             Reservar por WhatsApp
             <ArrowRight

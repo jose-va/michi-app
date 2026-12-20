@@ -1,9 +1,10 @@
 ﻿import Image from "next/image";
 import Link from "next/link";
-import { montserrat } from "./fonts/font";
+import { montserrat, yujiSyuku } from "./fonts/font";
 import { HomeCarousel } from "@/common/components/ui/HomeCarousel";
 import { HomeVideo } from "@/common/components/ui/HomeVideo";
 import { ChristmasPyramidsSection } from "@/common/components/ui/ChristmasPyramidsSection";
+import { ChristmasScrollBackdrop } from "@/common/components/ui/ChristmasScrollBackdrop";
 import { RevealOnScroll } from "@/common/components/ui/RevealOnScroll";
 import GoogleMaps from "@/common/components/ui/location/GoogleMaps";
 import { Button } from "@/shadcn/components/button";
@@ -38,6 +39,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={homeJsonLd} />
+      <ChristmasScrollBackdrop />
       <div className="flex flex-col gap-16 bg-transparent pb-20 md:gap-26">
         <div className="mt-12 flex flex-col gap-8 md:gap-10 lg:grid lg:min-h-[calc(100svh-10rem)] lg:grid-cols-2 lg:items-center lg:gap-20 xl:gap-28">
           <section
@@ -97,28 +99,35 @@ export default function Home() {
             <section
               id="seccion-lema"
               aria-label="Lema del restaurante"
-              className="mx-auto mt-10 -mb-12 w-full max-w-2xl px-2 md:mt-14 md:mb-6"
+              className={`${yujiSyuku.variable} relative mx-auto my-2 flex w-full max-w-xl flex-col items-center px-3 py-4 text-center`}
             >
-              <div className="border-michi-sake/50 relative border-l-2 pt-4 pl-5 md:pt-6 md:pl-8">
-                <span
-                  aria-hidden="true"
-                  className="bg-michi-sake/50 pointer-events-none absolute top-full -left-0.5 h-16 w-0.5 md:hidden"
-                />
-                <span
-                  aria-hidden="true"
-                  className="font-editorial text-michi-sand/20 pointer-events-none absolute top-2 right-2 text-6xl select-none md:top-3 md:text-7xl"
-                >
-                  道
+              <div
+                aria-hidden="true"
+                className="relative mb-5 flex w-full max-w-64 items-center justify-center gap-5"
+              >
+                <span className="to-michi-sake/55 h-px flex-1 bg-linear-to-r from-transparent" />
+                <span className="relative isolate inline-flex items-center justify-center">
+                  <span className="from-michi-sake/20 pointer-events-none absolute -inset-4 z-0 rounded-full bg-radial via-transparent to-transparent" />
+                  <span className="font-kanji text-michi-sand/90 relative z-10 text-[3.5rem] leading-none font-normal drop-shadow-[0_2px_14px_rgba(240,152,72,0.28)] select-none">
+                    道
+                  </span>
                 </span>
-                <blockquote className="font-motto text-2xl leading-snug text-zinc-300 italic md:text-4xl md:leading-snug">
-                  {mottoLead}
-                  {mottoHighlight && (
-                    <span className="text-michi-sand font-medium not-italic">
-                      {mottoHighlight}
-                    </span>
-                  )}
-                </blockquote>
+                <span className="to-michi-sake/55 h-px flex-1 bg-linear-to-l from-transparent" />
               </div>
+
+              <blockquote className="font-motto text-balance text-[1.65rem] leading-[1.38] text-zinc-200 italic">
+                {mottoLead}
+                {mottoHighlight && (
+                  <span className="text-michi-sand font-medium not-italic">
+                    {mottoHighlight}
+                  </span>
+                )}
+              </blockquote>
+
+              <span
+                aria-hidden="true"
+                className="via-michi-sake/40 mt-6 block h-px w-20 bg-linear-to-r from-transparent to-transparent"
+              />
             </section>
           </RevealOnScroll>
 
