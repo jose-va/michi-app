@@ -17,6 +17,7 @@ import {
   EMPTY_HOURS,
   shouldRequestHours,
 } from "@/common/utils/reservation-hours";
+import { filterHoursForDate } from "@/common/utils/reservation-holidays";
 import { EditReservationPage } from "@/common/components/pages/reservation/EditReservationPage";
 import { Metadata } from "next";
 
@@ -141,7 +142,9 @@ export default async function EditReservationRoute({
   const { date, guests, step } = params;
   const hoursPromise =
     shouldRequestHours({ step, date, guests }) && date && guests
-      ? ReservationService.getAvailableHours(date, guests)
+      ? ReservationService.getAvailableHours(date, guests).then((hours) =>
+          filterHoursForDate(date, hours),
+        )
       : Promise.resolve(EMPTY_HOURS);
 
   const isAdmin = profile?.role === "ROLE_ADMIN";

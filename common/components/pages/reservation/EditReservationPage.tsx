@@ -39,7 +39,7 @@ import { getHoursKey } from "@/common/utils/reservation-hours";
 import { getNextAvailableReservationDate } from "@/common/utils/reservation-holidays";
 import ReservationHolidayNotice from "@/common/components/ui/reservation/ReservationHolidayNotice";
 
-// El local cierra domingos y festivos bloqueados (Navidad y Año Nuevo):
+// El local cierra domingos y festivos bloqueados (lista de festivos):
 // si hoy está cerrado, se propone el siguiente día abierto (solo cuando la
 // reserva no trae día).
 const getDefaultDate = () => getNextAvailableReservationDate();

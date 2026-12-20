@@ -4,6 +4,7 @@ import {
   EMPTY_HOURS,
   shouldRequestHours,
 } from "@/common/utils/reservation-hours";
+import { filterHoursForDate } from "@/common/utils/reservation-holidays";
 import JsonLd from "@/common/components/JsonLd";
 import { reservationJsonLd } from "@/lib/schema";
 import {
@@ -44,7 +45,9 @@ export default async function ReservationDashboard({
   // espera (Suspense + `use()` en el cliente, con skeleton).
   const hoursPromise =
     shouldRequestHours({ step, date, guests }) && date && guests
-      ? ReservationService.getAvailableHours(date, guests)
+      ? ReservationService.getAvailableHours(date, guests).then((hours) =>
+          filterHoursForDate(date, hours),
+        )
       : Promise.resolve(EMPTY_HOURS);
 
   return (

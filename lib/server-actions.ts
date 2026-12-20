@@ -4,7 +4,11 @@ import { Reservation } from "@/common/types/reservation.types";
 import { ReservationFormValues } from "@/common/types/reservation-form.types";
 import { normalizeUserKey } from "@/common/utils/profile-reservations";
 import { isReservationDateKey } from "@/common/utils/reservation-day";
-import { isHolidayBlockedDateKey } from "@/common/utils/reservation-holidays";
+import {
+  isDinnerStartTime,
+  isHolidayBlockedDateKey,
+  isNoDinnerDateKey,
+} from "@/common/utils/reservation-holidays";
 import { ProductFormValues } from "@/common/types/product-form.types";
 import { Product } from "@/common/types/product.types";
 import { ProductService } from "@/service/ProductService";
@@ -56,6 +60,9 @@ export async function createReservation(
   // La fecha llega ya formateada en cliente (`toReservationDateKey`).
   if (!isReservationDateKey(data.date) || isHolidayBlockedDateKey(data.date)) {
     return { ok: false, error: "UNKNOWN" };
+  }
+  if (isNoDinnerDateKey(data.date) && isDinnerStartTime(data.startTime)) {
+    return { ok: false, error: "INVALID_TIME" };
   }
 
   const profile = await UserService.getProfile();
@@ -130,6 +137,9 @@ export async function updateReservation(
   }
   if (isHolidayBlockedDateKey(payload.date)) {
     return { ok: false, status: 400, code: null, backendMessage: null };
+  }
+  if (isNoDinnerDateKey(payload.date) && isDinnerStartTime(payload.startTime)) {
+    return { ok: false, status: 400, code: "INVALID_TIME", backendMessage: null };
   }
   try {
     if (!hasSessionOverride(overrides)) {

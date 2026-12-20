@@ -26,7 +26,10 @@ import { useUser } from "../../provider/UserProvider";
 import { Hours } from "@/common/types/hour.types";
 import { useLoadedHours } from "@/common/hooks/use-loaded-hours";
 import { getHoursKey } from "@/common/utils/reservation-hours";
-import { getNextAvailableReservationDate } from "@/common/utils/reservation-holidays";
+import {
+  getNextAvailableReservationDate,
+  isTodayBlockedHoliday,
+} from "@/common/utils/reservation-holidays";
 import ReservationHolidayNotice from "@/common/components/ui/reservation/ReservationHolidayNotice";
 import ReservationStatusBadge from "@/common/components/ui/reservation/ReservationStatusBadge";
 
@@ -59,6 +62,7 @@ export function ReservationPage({
 
   const step: "1" | "2" = searchParams.get("step") === "2" ? "2" : "1";
   const copy = STEP_COPY[step];
+  const showStatusBadge = !isTodayBlockedHoliday();
   const hoursKey = getHoursKey(
     searchParams.get("date"),
     searchParams.get("guests"),
@@ -194,7 +198,9 @@ export function ReservationPage({
               quality={90}
               onError={() => setImageFailed(true)}
             />
-            <ReservationStatusBadge className="absolute top-3 left-3 z-10 border-emerald-400/40 bg-black/70 backdrop-blur-sm" />
+            {showStatusBadge && (
+              <ReservationStatusBadge className="absolute top-3 left-3 z-10 border-emerald-400/40 bg-black/70 backdrop-blur-sm" />
+            )}
             <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent p-5 pt-16">
               <p className="text-lg leading-tight font-semibold text-white">
                 Michi Sushi
@@ -215,7 +221,9 @@ export function ReservationPage({
           <header className="flex items-start justify-between gap-4 px-6 pt-6 md:px-8 md:pt-8">
             <div className="space-y-1">
               {/* Sin imagen lateral, la píldora pasa a la cabecera. */}
-              {imageFailed && <ReservationStatusBadge className="mb-2" />}
+              {showStatusBadge && imageFailed && (
+                <ReservationStatusBadge className="mb-2" />
+              )}
               <p className="text-muted-foreground text-xs">Paso {step} de 2</p>
               <h1 className="text-xl leading-tight font-semibold">
                 {copy.title}
