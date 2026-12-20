@@ -21,7 +21,7 @@ export default function ReservationCalendar({
         onSelect={(newDate) => {
           if (newDate) onChange(newDate);
         }}
-        // Sin fechas pasadas, sin domingos y sin festivos cerrados (Navidad y Año Nuevo)
+        // Sin fechas pasadas, sin domingos y sin festivos bloqueados (Navidad y los configurados en la lista)
         disabled={[{ before: today }, { dayOfWeek: [0] }, isHolidayBlockedDate]}
         locale={es}
         weekStartsOn={1}
