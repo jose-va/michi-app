@@ -46,17 +46,17 @@ export default async function Home() {
       <JsonLd data={homeJsonLd} />
       <ChristmasScrollBackdrop />
       <div className="flex flex-col gap-16 bg-transparent pb-20 md:gap-26">
-        <div className="mt-12 flex flex-col gap-8 md:gap-10 lg:grid lg:min-h-[calc(100svh-10rem)] lg:grid-cols-2 lg:items-center lg:gap-20 xl:gap-28">
+        <div className="mt-12 flex flex-col gap-8 overflow-x-clip md:gap-10 lg:grid lg:min-h-[calc(100svh-10rem)] lg:grid-cols-2 lg:items-center lg:gap-20 xl:gap-28">
           <section
             aria-label="Bienvenida"
             className="relative flex flex-col items-center justify-center px-2 text-center"
           >
             <div
               aria-hidden="true"
-              className="from-michi-sake/15 pointer-events-none absolute inset-0 -z-10 bg-radial from-0% via-transparent via-55% to-transparent"
+              className="animate-hero-glow from-michi-sake/15 pointer-events-none absolute inset-0 -z-10 bg-radial from-0% via-transparent via-55% to-transparent"
             />
 
-            <h1>
+            <h1 className="animate-hero-logo">
               <Image
                 src="/logos/LOGO-VERT-WHITE.webp"
                 alt="Michi Sushi"
@@ -69,15 +69,15 @@ export default async function Home() {
 
             <span
               aria-hidden="true"
-              className="via-michi-sake mt-6 block h-px w-48 bg-linear-to-r from-transparent to-transparent md:w-64"
+              className="animate-hero-line via-michi-sake mt-6 block h-px w-48 bg-linear-to-r from-transparent to-transparent md:w-64"
             />
 
-            <p className="mt-6 max-w-md text-base text-balance text-zinc-300 drop-shadow-sm md:max-w-xl md:text-xl">
+            <p className="animate-hero-text mt-6 max-w-md text-base text-balance text-zinc-300 drop-shadow-sm md:max-w-xl md:text-xl">
               Gastronomía japonesa y cultura de tapeo. Tu punto de encuentro en
               Granada.
             </p>
 
-            <div className="pt-8">
+            <div className="animate-hero-cta pt-8">
               <MichiCta
                 href="/reservation"
                 label="Reserva tu mesa"
@@ -89,7 +89,7 @@ export default async function Home() {
 
           <section
             aria-label="Carrusel principal"
-            className="flex justify-center mb-10"
+            className="animate-hero-media mb-10 flex justify-center"
           >
             <HomeCarousel />
           </section>
