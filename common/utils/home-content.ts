@@ -47,7 +47,7 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
     id: "location",
     title: "Dónde estamos",
     description:
-      "Visítenos en Calle Gutierre Tibón, Santiago Lozano, 8, Local 2. Nos encontramos cerca del campus universitario de Cartuja.",
+      "Nos encontramos cerca del campus universitario de Cartuja.",
     actionLabel: "Cómo llegar",
     actionHref: "/location",
   },

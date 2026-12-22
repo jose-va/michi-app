@@ -5,6 +5,13 @@ export interface BackdropRect {
 
 export const CHRISTMAS_SECTION_ID = "seccion-navidad";
 
+/**
+ * Degradado del velo oscuro compartido por la home (`ChristmasScrollBackdrop`)
+ * y las páginas con velo fijo (`PageDarkBackdrop`, p. ej. /about).
+ */
+export const DARK_BACKDROP_GRADIENT_CLASS =
+  "bg-[radial-gradient(ellipse_at_center,rgba(8,6,5,0.94)_0%,rgba(3,2,2,1)_100%)]";
+
 /** Opacidad máxima del velo oscuro (oscurecimiento profundo ~80–86 % con viñeta suave). */
 export const CHRISTMAS_BACKDROP_MAX_OPACITY = 0.86;
 

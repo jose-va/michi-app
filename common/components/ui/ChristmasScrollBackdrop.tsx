@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import {
   CHRISTMAS_BACKDROP_MAX_OPACITY,
   CHRISTMAS_SECTION_ID,
+  DARK_BACKDROP_GRADIENT_CLASS,
   computePersistentBackdropOpacity,
 } from "@/common/utils/christmas-backdrop";
 
@@ -75,7 +76,7 @@ export function ChristmasScrollBackdrop({
     <div
       ref={overlayRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-[5] min-h-lvh bg-[radial-gradient(ellipse_at_center,rgba(8,6,5,0.94)_0%,rgba(3,2,2,1)_100%)] will-change-[opacity]"
+      className={`pointer-events-none fixed inset-0 -z-[5] min-h-lvh ${DARK_BACKDROP_GRADIENT_CLASS} will-change-[opacity]`}
       style={{ opacity: 0 }}
     />
   );
