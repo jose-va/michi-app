@@ -74,3 +74,50 @@ export function computeBackdropOpacity(
   const progress = computeBackdropProgress(rect, viewportHeight);
   return Math.round(progress * safeMax * 1000) / 1000;
 }
+
+/**
+ * Calcula el progreso normalizado [0, 1] del oscurecimiento global persistente
+ * desde el pack especial de Navidad hasta el final de la página (spec 016, RF-8, RF-9):
+ * - 0 cuando `#seccion-navidad` está por debajo de la zona de transición (hero/carrusel).
+ * - Rampa smoothstep ascendente al acercarse al centro vertical del viewport.
+ * - Constante en 1 cuando `rect.top <= viewportHeight / 2` (hasta el final de la página).
+ */
+export function computePersistentBackdropProgress(
+  rect: BackdropRect,
+  viewportHeight: number,
+  rampRatio: number = CHRISTMAS_BACKDROP_RAMP_RATIO,
+): number {
+  if (
+    !Number.isFinite(viewportHeight) ||
+    viewportHeight <= 0 ||
+    !Number.isFinite(rampRatio) ||
+    rampRatio <= 0 ||
+    !Number.isFinite(rect.top) ||
+    !Number.isFinite(rect.bottom) ||
+    rect.bottom <= rect.top
+  ) {
+    return 0;
+  }
+
+  const viewportCenter = viewportHeight / 2;
+  if (rect.top <= viewportCenter) {
+    return 1;
+  }
+
+  const rampDistance = viewportHeight * rampRatio;
+  const linear = clamp01(1 - (rect.top - viewportCenter) / rampDistance);
+  return smoothstep(linear);
+}
+
+export function computePersistentBackdropOpacity(
+  rect: BackdropRect,
+  viewportHeight: number,
+  maxOpacity: number = CHRISTMAS_BACKDROP_MAX_OPACITY,
+): number {
+  if (!Number.isFinite(maxOpacity) || maxOpacity <= 0) {
+    return 0;
+  }
+  const safeMax = clamp01(maxOpacity);
+  const progress = computePersistentBackdropProgress(rect, viewportHeight);
+  return Math.round(progress * safeMax * 1000) / 1000;
+}

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import {
   CHRISTMAS_BACKDROP_MAX_OPACITY,
   CHRISTMAS_SECTION_ID,
-  computeBackdropOpacity,
+  computePersistentBackdropOpacity,
 } from "@/common/utils/christmas-backdrop";
 
 interface ChristmasScrollBackdropProps {
@@ -27,7 +27,7 @@ export function ChristmasScrollBackdrop({
     let lastOpacity = -1;
 
     const update = () => {
-      const nextOpacity = computeBackdropOpacity(
+      const nextOpacity = computePersistentBackdropOpacity(
         target.getBoundingClientRect(),
         window.innerHeight,
         maxOpacity,
@@ -49,16 +49,21 @@ export function ChristmasScrollBackdrop({
     update();
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate, { passive: true });
+    window.addEventListener("pageshow", scheduleUpdate, { passive: true });
+    window.addEventListener("hashchange", scheduleUpdate, { passive: true });
 
     const resizeObserver =
       typeof ResizeObserver !== "undefined"
         ? new ResizeObserver(scheduleUpdate)
         : null;
     resizeObserver?.observe(target);
+    resizeObserver?.observe(document.documentElement);
 
     return () => {
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("pageshow", scheduleUpdate);
+      window.removeEventListener("hashchange", scheduleUpdate);
       resizeObserver?.disconnect();
       if (frameId !== null) {
         window.cancelAnimationFrame(frameId);

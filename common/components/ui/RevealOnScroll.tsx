@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   REVEAL_OBSERVER_THRESHOLDS,
   getRevealClasses,
@@ -8,6 +8,12 @@ import {
   resolveRevealPhase,
   type RevealPhase,
 } from "@/common/utils/reveal-on-scroll";
+
+const RevealPhaseContext = createContext<RevealPhase>("initial");
+
+export function useRevealPhase(): RevealPhase {
+  return useContext(RevealPhaseContext);
+}
 
 interface RevealOnScrollProps {
   children: ReactNode;
@@ -43,7 +49,9 @@ export function RevealOnScroll({ children, className = "" }: RevealOnScrollProps
 
   return (
     <div ref={ref} className={classes || undefined}>
-      {children}
+      <RevealPhaseContext.Provider value={phase}>
+        {children}
+      </RevealPhaseContext.Provider>
     </div>
   );
 }

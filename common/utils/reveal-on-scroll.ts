@@ -14,6 +14,52 @@ export interface RevealEntry {
 
 export const REVEAL_THRESHOLD = 0.15;
 
+/** Retardo inicial y paso entre elementos al revelar de forma escalonada (como ProductCard). */
+export const REVEAL_STAGGER_BASE_DELAY_MS = 150;
+export const REVEAL_STAGGER_STEP_MS = 100;
+
+export interface StaggeredRevealOptions {
+  baseDelayMs?: number;
+  stepMs?: number;
+}
+
+export interface StaggeredRevealProps {
+  className: string;
+  style?: {
+    animationDelay: string;
+    animationFillMode: "backwards";
+  };
+}
+
+/**
+ * Calcula las clases y estilo de entrada escalonada de un hijo dentro de `RevealOnScroll`:
+ * - `initial` / `static`: visible sin animación ni style (SSR/sin JS o ya en viewport).
+ * - `hidden`: oculto hasta entrar, pero visible con movimiento reducido.
+ * - `revealed`: anima con `animate-fade-in-up` y `animationFillMode: "backwards"`.
+ */
+export function getStaggeredRevealProps(
+  phase: RevealPhase,
+  index: number,
+  options: StaggeredRevealOptions = {},
+): StaggeredRevealProps {
+  if (phase === "hidden") {
+    return { className: "opacity-0 motion-reduce:opacity-100" };
+  }
+  if (phase !== "revealed") {
+    return { className: "" };
+  }
+  const baseDelayMs = options.baseDelayMs ?? REVEAL_STAGGER_BASE_DELAY_MS;
+  const stepMs = options.stepMs ?? REVEAL_STAGGER_STEP_MS;
+  const safeIndex = Number.isFinite(index) && index > 0 ? index : 0;
+  return {
+    className: "animate-fade-in-up motion-reduce:animate-none",
+    style: {
+      animationDelay: `${baseDelayMs + safeIndex * stepMs}ms`,
+      animationFillMode: "backwards",
+    },
+  };
+}
+
 /** Umbrales del observer: 0 para la decisión inicial y 0.15 para revelar. */
 export const REVEAL_OBSERVER_THRESHOLDS = [0, REVEAL_THRESHOLD];
 

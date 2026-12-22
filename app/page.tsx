@@ -5,15 +5,18 @@ import { HomeCarousel } from "@/common/components/ui/HomeCarousel";
 import { HomeVideo } from "@/common/components/ui/HomeVideo";
 import { ChristmasPyramidsSection } from "@/common/components/ui/ChristmasPyramidsSection";
 import { ChristmasScrollBackdrop } from "@/common/components/ui/ChristmasScrollBackdrop";
+import { HomeMenuCategoriesSection } from "@/common/components/ui/HomeMenuCategoriesSection";
 import { RevealOnScroll } from "@/common/components/ui/RevealOnScroll";
 import GoogleMaps from "@/common/components/ui/location/GoogleMaps";
 import { Button } from "@/shadcn/components/button";
+import { buildHomeMenuCategoryItems } from "@/common/utils/home-menu-categories";
 import {
   GLOVO_URL,
   HOME_SECTIONS,
   UBER_EATS_URL,
 } from "@/common/utils/home-content";
 import { Metadata } from "next";
+import { fetchCloudinaryProductImageVersions } from "@/lib/cloudinary-product-images";
 import { homeJsonLd } from "@/lib/schema";
 import JsonLd from "@/common/components/JsonLd";
 import { MichiCta } from "@/common/components/MichiCta";
@@ -23,7 +26,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export default function Home() {
+export default async function Home() {
   const [
     mottoSection,
     aboutSection,
@@ -35,6 +38,8 @@ export default function Home() {
   const [mottoLead, mottoHighlight] = mottoSection.description.split(
     /(?=calidez granaína\.)/,
   );
+  const imageVersions = await fetchCloudinaryProductImageVersions();
+  const menuItems = buildHomeMenuCategoryItems(imageVersions);
 
   return (
     <>
@@ -223,62 +228,10 @@ export default function Home() {
           </RevealOnScroll>
 
           <RevealOnScroll>
-            <section
-              id="seccion-carta"
-              aria-label="Carta de Michi Sushi"
-              className="mt-8 grid grid-cols-1 items-center gap-6 bg-transparent md:grid-cols-[1fr_auto] md:gap-12 lg:gap-16"
-            >
-              <div className="order-2 flex max-w-xl flex-col items-start gap-4 md:order-1">
-                <h2
-                  className={`${montserrat.className} text-4xl font-extrabold tracking-tight text-white uppercase md:text-5xl`}
-                >
-                  {menuSection.title}
-                </h2>
-                <p className="text-base text-zinc-300 md:text-lg">
-                  {menuSection.description}
-                </p>
-                <Button asChild size="lg" className="group btn-michi-primary">
-                  <Link href={menuSection.actionHref || "/product"}>
-                    {menuSection.actionLabel}
-                    <ArrowRight
-                      aria-hidden
-                      className="size-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
-                    />
-                  </Link>
-                </Button>
-              </div>
-
-              <div className="order-1 flex justify-center md:order-2 md:justify-end">
-                {menuSection.video ? (
-                  <HomeVideo
-                    src={menuSection.video}
-                    poster={
-                      menuSection.videoPoster ||
-                      menuSection.image ||
-                      "/portada.jpg"
-                    }
-                    label={
-                      menuSection.videoLabel ||
-                      menuSection.imageAlt ||
-                      "Carta de sushi"
-                    }
-                    className="aspect-[3/4] w-full shadow-2xl md:w-[360px] lg:w-[400px]"
-                  />
-                ) : (
-                  menuSection.image && (
-                    <div className="relative aspect-[3/4] w-full overflow-hidden md:w-[360px] lg:w-[400px]">
-                      <Image
-                        src={menuSection.image}
-                        alt={menuSection.imageAlt || "Carta de sushi"}
-                        fill
-                        className="object-cover transition-transform duration-700 ease-out"
-                        sizes="(max-width: 768px) 100vw, 400px"
-                      />
-                    </div>
-                  )
-                )}
-              </div>
-            </section>
+            <HomeMenuCategoriesSection
+              title={menuSection.title}
+              items={menuItems}
+            />
           </RevealOnScroll>
 
           <RevealOnScroll>

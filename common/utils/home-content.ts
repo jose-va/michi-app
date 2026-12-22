@@ -54,15 +54,7 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
   {
     id: "menu",
     title: "NUESTRA CARTA",
-    description:
-      "Entrantes, platos calientes, sushi, maki rolls y combinados. Todos los platos se preparan con ingredientes de calidad.",
-    image: "/images/Ebi Pasión.webp",
-    imageAlt: "Ebi Pasión",
-    video: "/videos/kubawa.mp4",
-    videoPoster: "/videos/kubawa-poster.webp",
-    videoLabel: "Vídeo del plato Kubawa de Michi Sushi Granada",
-    actionLabel: "Ver carta",
-    actionHref: "/product",
+    description: "",
   },
   {
     id: "reservations",
