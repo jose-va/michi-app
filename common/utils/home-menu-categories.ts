@@ -70,7 +70,7 @@ export const HOME_MENU_CATEGORY_CONFIG: readonly HomeMenuCategoryConfig[] = Obje
   }),
   freezeConfig({
     filter: { kind: "main", main: "SPECIAL" },
-    dishName: "Sake Goku",
+    dishName: "Kazan",
     gridSpanClass: "lg:col-span-4",
     sizes: ROW_2_SIZES,
   }),
