@@ -125,10 +125,10 @@ function buildNoDinnerSentence(
   }
   if (todayNoDinner !== null) {
     const upcomingLabel = upcomingNoDinner.length === 1 ? "el" : "los días";
-    return `Hoy, ${formatHolidayOccurrence(todayNoDinner)}, y ${upcomingLabel} ${joinSpanishList(upcomingNoDinner.map(formatHolidayOccurrence))} no habrá servicio de cenas (solo mediodía).`;
+    return `Hoy, ${formatHolidayOccurrence(todayNoDinner)}, y ${upcomingLabel} ${joinSpanishList(upcomingNoDinner.map(formatHolidayOccurrence))} solo habrá servicio al mediodía.`;
   }
   const prefix = upcomingNoDinner.length === 1 ? "El día" : "Los días";
-  return `${prefix} ${joinSpanishList(upcomingNoDinner.map(formatHolidayOccurrence))} no habrá servicio de cenas (solo mediodía).`;
+  return `${prefix} ${joinSpanishList(upcomingNoDinner.map(formatHolidayOccurrence))} solo habrá servicio al mediodía.`;
 }
 
 /** Motivo del cierre festivo para una clave `yyyy-MM-dd`, o `null` si abre. */
