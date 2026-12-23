@@ -1,5 +1,6 @@
 import LocationPage from "@/common/components/pages/location/LocationPage";
 import GoogleReviews from "@/common/components/ui/location/GoogleReviews";
+import PageDarkBackdrop from "@/common/components/ui/PageDarkBackdrop";
 import JsonLd from "@/common/components/JsonLd";
 import { locationJsonLd } from "@/lib/schema";
 import {
@@ -34,6 +35,7 @@ export const metadata: Metadata = {
 export default function LocationDashboard() {
   return (
     <>
+      <PageDarkBackdrop />
       <JsonLd data={locationJsonLd} />
       <LocationPage reviewsSlot={<GoogleReviews />} />
     </>

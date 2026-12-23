@@ -2,7 +2,7 @@ import { Button } from "@/shadcn/components/button";
 import GoogleMaps from "../../ui/location/GoogleMaps";
 import { MICHI_ADDRESS, MICHI_DIRECTIONS_URL } from "@/common/utils/location";
 import Link from "next/link";
-import { Clock, MapPin, Navigation, Phone } from "lucide-react";
+import { ArrowRight, Clock, MapPin, Navigation, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 import { montserrat } from "@/app/fonts/font";
 import { getScheduleByService } from "@/common/utils/home-content";
@@ -14,7 +14,7 @@ const PHONE_CONTACT = FOOTER_CONTACT.find(({ icon }) => icon === "phone");
 const WHATSAPP_CONTACT = FOOTER_CONTACT.find(({ icon }) => icon === "whatsapp");
 // Sin subrayado en reposo: solo al pasar el ratón o con el foco.
 const CONTACT_LINK =
-  "rounded-sm font-medium text-white underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  "rounded-sm font-medium text-white underline-offset-4 transition-colors hover:text-michi-aqua hover:underline focus-visible:text-michi-aqua focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 // Días abreviados + horas: caben en dos columnas incluso a 320 px.
 const SCHEDULE_GRID = "grid grid-cols-[auto_1fr] gap-x-4 gap-y-1";
 const SCHEDULE_TITLE =
@@ -49,46 +49,46 @@ export default function LocationPage({
 }) {
   return (
     <>
-      <section className="mx-auto flex w-full max-w-6xl flex-col gap-6 pb-6 md:pb-8">
-        <header className="flex flex-col items-center gap-3 rounded-lg bg-linear-to-b from-black/60 via-black/40 via-80% to-transparent px-4 py-8 text-center md:py-10">
+      <section className="mx-auto flex w-full max-w-6xl flex-col gap-8 pb-8 md:gap-10 md:pb-12">
+        <header className="animate-location-header flex flex-col items-center gap-3 px-4 pt-6 pb-2 text-center motion-reduce:animate-none md:pt-10 md:pb-4">
           <div className="flex w-full items-center justify-center gap-3">
             <span
               aria-hidden="true"
-              className="hidden h-px w-8 bg-[#f5efe0]/50 min-[400px]:block sm:w-16"
+              className="hidden h-px w-8 bg-michi-sand/45 min-[400px]:block sm:w-16"
             />
-            <p className="text-sm font-semibold tracking-[0.35em] text-[#f5efe0] uppercase">
+            <p className="text-xs font-semibold tracking-[0.35em] text-michi-sand uppercase sm:text-sm">
               Michi Sushi Bar
             </p>
             <span
               aria-hidden="true"
-              className="hidden h-px w-8 bg-[#f5efe0]/50 min-[400px]:block sm:w-16"
+              className="hidden h-px w-8 bg-michi-sand/45 min-[400px]:block sm:w-16"
             />
           </div>
           <h1
-            className={`${montserrat.className} text-4xl font-extrabold tracking-tight text-white uppercase [text-shadow:0_2px_12px_rgba(0,0,0,0.5)] md:text-5xl`}
+            className={`${montserrat.className} text-4xl font-extrabold tracking-tight text-balance text-white uppercase [text-shadow:0_2px_16px_rgba(0,0,0,0.6)] md:text-5xl`}
           >
             Estamos en Granada
           </h1>
-          <p className="max-w-sm text-sm text-white/70 md:text-lg md:max-w-md">
+          <p className="max-w-sm text-sm text-pretty text-zinc-200 md:max-w-md md:text-lg">
             Consulte cómo llegar, nuestro horario de apertura y las opiniones de los clientes.
           </p>
           <span
             aria-hidden="true"
-            className="primary-glow-line mx-auto mt-3 block h-0.5 w-40 rounded-full"
+            className="animate-hero-line primary-glow-line mx-auto mt-3 block h-0.5 w-40 rounded-full motion-reduce:animate-none"
           />
         </header>
 
-        <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
-          <div className="h-96 overflow-hidden rounded-lg border border-white/10 shadow-2xl lg:h-auto lg:min-h-112">
+        <div className="grid gap-6 lg:grid-cols-[1.65fr_1fr] lg:gap-8">
+          <div className="animate-location-stage h-96 overflow-hidden rounded-2xl border border-white/10 bg-zinc-950/60 shadow-2xl ring-1 ring-white/5 ring-inset motion-reduce:animate-none lg:h-auto lg:min-h-[30rem]">
             <GoogleMaps />
           </div>
 
-          <aside className="flex flex-col gap-6 rounded-lg border border-white/10 bg-black/50 p-6 backdrop-blur-md">
-            <div className="flex gap-4">
-              <div className="bg-michi-aqua/15 text-michi-aqua flex size-10 shrink-0 items-center justify-center rounded-full">
+          <aside className="animate-location-panel flex flex-col divide-y divide-white/10 rounded-2xl border border-white/10 bg-zinc-950/65 p-6 shadow-2xl ring-1 ring-white/5 ring-inset backdrop-blur-md motion-reduce:animate-none md:p-7">
+            <div className="flex gap-4 pb-6">
+              <div className="bg-michi-aqua/10 text-michi-aqua ring-michi-aqua/20 flex size-10 shrink-0 items-center justify-center rounded-xl ring-1">
                 <MapPin className="size-5" aria-hidden="true" />
               </div>
-              <div className="flex flex-col gap-1">
+              <div className="flex min-w-0 flex-col gap-1">
                 <h2 className="font-semibold text-white">Dirección</h2>
                 <p className="text-sm text-zinc-300">{MICHI_ADDRESS}</p>
                 <Button
@@ -111,8 +111,8 @@ export default function LocationPage({
               </div>
             </div>
 
-            <div className="flex gap-4">
-              <div className="bg-michi-aqua/15 text-michi-aqua flex size-10 shrink-0 items-center justify-center rounded-full">
+            <div className="flex gap-4 py-6">
+              <div className="bg-michi-aqua/10 text-michi-aqua ring-michi-aqua/20 flex size-10 shrink-0 items-center justify-center rounded-xl ring-1">
                 <Clock className="size-5" aria-hidden="true" />
               </div>
               <div className="flex min-w-0 flex-col gap-2">
@@ -152,7 +152,7 @@ export default function LocationPage({
                     {SCHEDULE.closed.map(({ days, status }) => (
                       <div key={days} className="contents">
                         <dt className="text-sm text-zinc-300">{days}</dt>
-                        <dd className="text-sm font-semibold text-red-700">
+                        <dd className="text-sm font-semibold text-rose-400">
                           {status}
                         </dd>
                       </div>
@@ -162,11 +162,11 @@ export default function LocationPage({
               </div>
             </div>
 
-            <div className="flex gap-4">
-              <div className="bg-michi-aqua/15 text-michi-aqua flex size-10 shrink-0 items-center justify-center rounded-full">
+            <div className="flex gap-4 py-6">
+              <div className="bg-michi-aqua/10 text-michi-aqua ring-michi-aqua/20 flex size-10 shrink-0 items-center justify-center rounded-xl ring-1">
                 <Phone className="size-5" aria-hidden="true" />
               </div>
-              <div className="flex flex-col gap-1">
+              <div className="flex min-w-0 flex-col gap-1">
                 <h2 className="font-semibold text-white">Contacto</h2>
                 {PHONE_CONTACT && (
                   <p className="text-sm text-zinc-300">
@@ -196,13 +196,19 @@ export default function LocationPage({
               </div>
             </div>
 
-            <div className="mt-auto flex flex-col pl-14">
+            <div className="mt-auto flex flex-col pt-6">
               <Button
                 asChild
                 size="lg"
-                className="btn-michi-glow w-fit bg-primary font-semibold hover:bg-primary!"
+                className="group btn-michi-glow w-full bg-primary font-semibold hover:bg-primary!"
               >
-                <Link href="/reservation">Reservar una mesa</Link>
+                <Link href="/reservation">
+                  Reservar una mesa
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="size-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
+                  />
+                </Link>
               </Button>
             </div>
           </aside>

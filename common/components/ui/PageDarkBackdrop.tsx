@@ -6,7 +6,7 @@ import {
 const PAGE_BACKDROP_FADE_MS = 900;
 
 /**
- * Velo oscuro fijo para páginas completas (/about): el mismo degradado y la
+ * Velo oscuro fijo para páginas completas (/about, /location): el mismo degradado y la
  * misma opacidad máxima que el oscurecimiento de la home, sin depender del
  * scroll. Aparece con un fundido al cargar; con movimiento reducido, directo.
  * Componente de servidor: no añade JS al cliente.
