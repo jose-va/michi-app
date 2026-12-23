@@ -86,7 +86,7 @@ export default function AboutPage() {
           </header>
           <span
             aria-hidden="true"
-            className="via-michi-sake/45 mb-5 block h-px w-full bg-linear-to-r from-transparent to-transparent"
+            className="primary-glow-line mb-5 block h-0.5 w-full rounded-full"
           />
           <div className="flex flex-col gap-4">
             {getAboutParagraphs().map((paragraph, paragraphIndex) => (
@@ -104,7 +104,7 @@ export default function AboutPage() {
           </div>
           <span
             aria-hidden="true"
-            className="via-michi-sake/45 mt-5 block h-px w-full bg-linear-to-r from-transparent to-transparent"
+            className="primary-glow-line mt-5 block h-0.5 w-full rounded-full"
           />
           <footer className="pt-4 text-center">
             <Image
