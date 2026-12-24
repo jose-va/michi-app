@@ -8,6 +8,7 @@ import {
   isDinnerStartTime,
   isHolidayBlockedDateKey,
   isNoDinnerDateKey,
+  isNoLunchDateKey,
 } from "@/common/utils/reservation-holidays";
 import { ProductFormValues } from "@/common/types/product-form.types";
 import { Product } from "@/common/types/product.types";
@@ -62,6 +63,9 @@ export async function createReservation(
     return { ok: false, error: "UNKNOWN" };
   }
   if (isNoDinnerDateKey(data.date) && isDinnerStartTime(data.startTime)) {
+    return { ok: false, error: "INVALID_TIME" };
+  }
+  if (isNoLunchDateKey(data.date) && !isDinnerStartTime(data.startTime)) {
     return { ok: false, error: "INVALID_TIME" };
   }
 
@@ -139,6 +143,9 @@ export async function updateReservation(
     return { ok: false, status: 400, code: null, backendMessage: null };
   }
   if (isNoDinnerDateKey(payload.date) && isDinnerStartTime(payload.startTime)) {
+    return { ok: false, status: 400, code: "INVALID_TIME", backendMessage: null };
+  }
+  if (isNoLunchDateKey(payload.date) && !isDinnerStartTime(payload.startTime)) {
     return { ok: false, status: 400, code: "INVALID_TIME", backendMessage: null };
   }
   try {

@@ -4,9 +4,11 @@ import { toReservationDateKey } from "../utils/reservation-day";
 import {
   RESERVATION_HOLIDAY_ERROR_MESSAGE,
   RESERVATION_NO_DINNER_ERROR_MESSAGE,
+  RESERVATION_NO_LUNCH_ERROR_MESSAGE,
   isDinnerStartTime,
   isHolidayBlockedDate,
   isNoDinnerDateKey,
+  isNoLunchDateKey,
 } from "../utils/reservation-holidays";
 
 export const formSchema = z
@@ -33,6 +35,13 @@ export const formSchema = z
         code: "custom",
         path: ["startTime"],
         message: RESERVATION_NO_DINNER_ERROR_MESSAGE,
+      });
+    }
+    if (isNoLunchDateKey(dateKey) && !isDinnerStartTime(values.startTime)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["startTime"],
+        message: RESERVATION_NO_LUNCH_ERROR_MESSAGE,
       });
     }
   });

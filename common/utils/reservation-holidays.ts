@@ -23,6 +23,7 @@ export interface ReservationHolidaysConfig {
   recurring: readonly RecurringReservationHoliday[];
   specific: readonly SpecificReservationHoliday[];
   noDinnerRecurring?: readonly RecurringReservationHoliday[];
+  noLunchSpecific?: readonly SpecificReservationHoliday[];
 }
 
 export interface ResolvedHolidayOccurrence {
@@ -47,6 +48,7 @@ const START_TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
 /** Festivos fijos que se repiten todos los años (mes 1–12, día 1–31). */
 export const RECURRING_RESERVATION_HOLIDAYS: readonly RecurringReservationHoliday[] = [
+  { month: 1, day: 1, label: "Año Nuevo" },
   { month: 12, day: 25, label: "Navidad" },
 ] as const;
 
@@ -56,16 +58,39 @@ export const RECURRING_NO_DINNER_DATES: readonly RecurringReservationHoliday[] =
   { month: 12, day: 31, label: "Nochevieja" },
 ] as const;
 
+/** Horas extra de mediodía que se añaden en días sin cena (el servicio acaba a las 18:00). */
+export const NO_DINNER_EXTRA_HOURS: readonly string[] = [
+  "15:30",
+  "16:00",
+  "16:30",
+] as const;
+
+function mergeAndSortHours(
+  baseHours: readonly string[],
+  extraHours: readonly string[],
+): string[] {
+  return Array.from(new Set([...baseHours, ...extraHours])).sort();
+}
+
 /**
  * Cierres puntuales o festivos móviles (Semana Santa, Corpus, vacaciones, etc.).
  * Ejemplo: `{ date: "2027-05-27", label: "Corpus" }`.
  */
 export const SPECIFIC_RESERVATION_HOLIDAYS: readonly SpecificReservationHoliday[] = [];
 
+/**
+ * Días puntuales sin servicio de mediodía (solo cenas, `>= "18:00"`).
+ * Ejemplo: `{ date: "2026-12-26", label: "" }`.
+ */
+export const SPECIFIC_NO_LUNCH_DATES: readonly SpecificReservationHoliday[] = [
+  { date: "2026-12-26", label: "" },
+] as const;
+
 export const DEFAULT_RESERVATION_HOLIDAYS: ReservationHolidaysConfig = {
   recurring: RECURRING_RESERVATION_HOLIDAYS,
   specific: SPECIFIC_RESERVATION_HOLIDAYS,
   noDinnerRecurring: RECURRING_NO_DINNER_DATES,
+  noLunchSpecific: SPECIFIC_NO_LUNCH_DATES,
 };
 
 /** Días previos al festivo en los que se muestra el aviso superior. */
@@ -76,6 +101,9 @@ export const RESERVATION_HOLIDAY_ERROR_MESSAGE =
 
 export const RESERVATION_NO_DINNER_ERROR_MESSAGE =
   "Ese día no hay servicio de cenas. Por favor, seleccione una hora de mediodía.";
+
+export const RESERVATION_NO_LUNCH_ERROR_MESSAGE =
+  "Ese día no hay servicio de mediodía. Por favor, seleccione una hora de cena.";
 
 const RESTAURANT_TIME_ZONE = "Europe/Madrid";
 
@@ -131,6 +159,24 @@ function buildNoDinnerSentence(
   return `${prefix} ${joinSpanishList(upcomingNoDinner.map(formatHolidayOccurrence))} solo habrá servicio al mediodía.`;
 }
 
+function buildNoLunchSentence(
+  todayNoLunch: ResolvedHolidayOccurrence | null,
+  upcomingNoLunch: readonly ResolvedHolidayOccurrence[],
+): string {
+  if (todayNoLunch === null && upcomingNoLunch.length === 0) {
+    return "";
+  }
+  if (todayNoLunch !== null && upcomingNoLunch.length === 0) {
+    return `Hoy, ${formatHolidayOccurrence(todayNoLunch)}, no habrá servicio de mediodía (solo cenas).`;
+  }
+  if (todayNoLunch !== null) {
+    const upcomingLabel = upcomingNoLunch.length === 1 ? "el" : "los días";
+    return `Hoy, ${formatHolidayOccurrence(todayNoLunch)}, y ${upcomingLabel} ${joinSpanishList(upcomingNoLunch.map(formatHolidayOccurrence))} solo habrá servicio de cenas.`;
+  }
+  const prefix = upcomingNoLunch.length === 1 ? "El día" : "Los días";
+  return `${prefix} ${joinSpanishList(upcomingNoLunch.map(formatHolidayOccurrence))} solo habrá servicio de cenas.`;
+}
+
 /** Motivo del cierre festivo para una clave `yyyy-MM-dd`, o `null` si abre. */
 export function getHolidayBlockedReasonByKey(
   dateKey: string,
@@ -175,6 +221,26 @@ export function isNoDinnerDateKey(
   return getNoDinnerReasonByKey(dateKey, holidays) !== null;
 }
 
+/** Motivo del cierre de mediodía para una clave `yyyy-MM-dd`, o `null` si hay mediodía. */
+export function getNoLunchReasonByKey(
+  dateKey: string,
+  holidays: ReservationHolidaysConfig = DEFAULT_RESERVATION_HOLIDAYS,
+): string | null {
+  if (!isValidDateKey(dateKey)) {
+    return null;
+  }
+  const noLunchSpecific = holidays.noLunchSpecific ?? [];
+  const match = noLunchSpecific.find((item) => item.date === dateKey);
+  return match ? match.label : null;
+}
+
+export function isNoLunchDateKey(
+  dateKey: string,
+  holidays: ReservationHolidaysConfig = DEFAULT_RESERVATION_HOLIDAYS,
+): boolean {
+  return getNoLunchReasonByKey(dateKey, holidays) !== null;
+}
+
 export function isDinnerStartTime(startTime: string): boolean {
   if (typeof startTime !== "string" || !START_TIME_PATTERN.test(startTime)) {
     return false;
@@ -190,12 +256,13 @@ export function isBlockedReservationTime(
   if (isHolidayBlockedDateKey(dateKey, holidays)) {
     return true;
   }
-  return (
-    isNoDinnerDateKey(dateKey, holidays) && isDinnerStartTime(startTime)
-  );
+  if (isNoDinnerDateKey(dateKey, holidays) && isDinnerStartTime(startTime)) {
+    return true;
+  }
+  return isNoLunchDateKey(dateKey, holidays) && !isDinnerStartTime(startTime);
 }
 
-/** Filtra las horas devueltas por el backend según festivos y días sin cena. */
+/** Filtra las horas devueltas por el backend según festivos, días sin cena y días sin mediodía. */
 export function filterHoursForDate(
   dateKey: string,
   hours: Hours,
@@ -206,8 +273,20 @@ export function filterHoursForDate(
   }
   if (isNoDinnerDateKey(dateKey, holidays)) {
     return {
-      insideHours: hours.insideHours.filter((hour) => !isDinnerStartTime(hour)),
-      outsideHours: hours.outsideHours.filter((hour) => !isDinnerStartTime(hour)),
+      insideHours: mergeAndSortHours(
+        hours.insideHours.filter((hour) => !isDinnerStartTime(hour)),
+        NO_DINNER_EXTRA_HOURS,
+      ),
+      outsideHours: mergeAndSortHours(
+        hours.outsideHours.filter((hour) => !isDinnerStartTime(hour)),
+        NO_DINNER_EXTRA_HOURS,
+      ),
+    };
+  }
+  if (isNoLunchDateKey(dateKey, holidays)) {
+    return {
+      insideHours: hours.insideHours.filter((hour) => isDinnerStartTime(hour)),
+      outsideHours: hours.outsideHours.filter((hour) => isDinnerStartTime(hour)),
     };
   }
   return hours;
@@ -302,6 +381,8 @@ export function getHolidayNoticeState(
   const upcomingHolidays: ResolvedHolidayOccurrence[] = [];
   let todayNoDinner: ResolvedHolidayOccurrence | null = null;
   const upcomingNoDinner: ResolvedHolidayOccurrence[] = [];
+  let todayNoLunch: ResolvedHolidayOccurrence | null = null;
+  const upcomingNoLunch: ResolvedHolidayOccurrence[] = [];
 
   for (let offset = 0; offset <= HOLIDAY_NOTICE_LOOKAHEAD_DAYS; offset += 1) {
     const key = offset === 0 ? todayKey : shiftDateKey(todayKey, offset);
@@ -321,14 +402,24 @@ export function getHolidayNoticeState(
       } else {
         upcomingNoDinner.push({ dateKey: key, label: noDinnerLabel });
       }
+      continue;
+    }
+    const noLunchLabel = getNoLunchReasonByKey(key, holidays);
+    if (noLunchLabel !== null) {
+      if (offset === 0) {
+        todayNoLunch = { dateKey: key, label: noLunchLabel };
+      } else {
+        upcomingNoLunch.push({ dateKey: key, label: noLunchLabel });
+      }
     }
   }
 
-  const noDinnerSentence = buildNoDinnerSentence(
-    todayNoDinner,
-    upcomingNoDinner,
-  );
-  const noDinnerSuffix = noDinnerSentence ? ` ${noDinnerSentence}` : "";
+  const specialHourSentences = [
+    buildNoDinnerSentence(todayNoDinner, upcomingNoDinner),
+    buildNoLunchSentence(todayNoLunch, upcomingNoLunch),
+  ].filter(Boolean);
+  const specialHourText = specialHourSentences.join(" ");
+  const specialHourSuffix = specialHourText ? ` ${specialHourText}` : "";
 
   if (todayHoliday !== null) {
     const todayText = formatHolidayOccurrence(todayHoliday);
@@ -343,7 +434,7 @@ export function getHolidayNoticeState(
       todayHoliday,
       upcomingHolidays,
       title: "Hoy cerrado por festivo:",
-      body: `Hoy, ${todayText}, permaneceremos cerrados y no se admiten reservas.${upcomingSuffix}${noDinnerSuffix}`,
+      body: `Hoy, ${todayText}, permaneceremos cerrados y no se admiten reservas.${upcomingSuffix}${specialHourSuffix}`,
     };
   }
 
@@ -359,11 +450,11 @@ export function getHolidayNoticeState(
       todayHoliday: null,
       upcomingHolidays,
       title: "Cierre por festivo:",
-      body: `${prefix} ${formattedList} permaneceremos cerrados y no se admiten reservas.${noDinnerSuffix}`,
+      body: `${prefix} ${formattedList} permaneceremos cerrados y no se admiten reservas.${specialHourSuffix}`,
     };
   }
 
-  if (noDinnerSentence) {
+  if (specialHourText) {
     return {
       showNotice: true,
       showStatusBadge: true,
@@ -371,7 +462,7 @@ export function getHolidayNoticeState(
       todayHoliday: null,
       upcomingHolidays: [],
       title: "Horario especial:",
-      body: noDinnerSentence,
+      body: specialHourText,
     };
   }
 
