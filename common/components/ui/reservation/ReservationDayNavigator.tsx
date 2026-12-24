@@ -57,19 +57,6 @@ export default function ReservationDayNavigator({
           aria-hidden="true"
           className="from-michi-aqua/15 pointer-events-none absolute -top-6 left-1/2 -z-10 h-44 w-72 -translate-x-1/2 rounded-full bg-radial via-transparent to-transparent blur-2xl md:h-52 md:w-96"
         />
-        <div className="flex w-full items-center justify-center gap-3">
-          <span
-            aria-hidden="true"
-            className="hidden h-px w-8 bg-michi-sake/45 min-[400px]:block sm:w-16"
-          />
-          <p className="font-editorial text-xs font-normal tracking-[0.35em] text-michi-sake uppercase sm:text-sm">
-            Panel de administración
-          </p>
-          <span
-            aria-hidden="true"
-            className="hidden h-px w-8 bg-michi-sake/45 min-[400px]:block sm:w-16"
-          />
-        </div>
         <h1
           className={`${montserrat.className} neon-title-aqua animate-neon-pulse text-4xl font-extrabold tracking-tight text-balance uppercase motion-reduce:animate-none md:text-5xl`}
         >
