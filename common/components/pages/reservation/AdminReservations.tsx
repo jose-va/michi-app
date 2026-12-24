@@ -13,7 +13,7 @@ export default async function AdminReservations({ date }: { date: string }) {
       <section className="flex flex-col">
         <p
           role="alert"
-          className="black-glassmorphism my-5 w-full border border-destructive/60 px-4 py-6 text-destructive flex gap-2"
+          className="animate-fade-in-up my-5 flex w-full items-center gap-2.5 rounded-2xl border border-destructive/50 bg-zinc-950/65 px-5 py-6 text-destructive shadow-2xl ring-1 ring-white/5 ring-inset backdrop-blur-md motion-reduce:animate-none"
         >
           Error al cargar las reservas<CalendarOff size={18} className="mt-0.5"/>
         </p>

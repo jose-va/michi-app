@@ -121,6 +121,14 @@
   .filter-input {
     @apply text-muted-foreground flex h-10 items-center rounded-lg border border-white/15 bg-zinc-950/90! px-2.5 text-sm shadow-lg backdrop-blur-md transition-colors hover:bg-zinc-900! hover:text-white;
   }
+
+  .neon-title-aqua {
+    color: #eefdfd;
+    text-shadow:
+      0 0 10px rgba(161, 223, 226, 0.7),
+      0 0 24px rgba(161, 223, 226, 0.38),
+      0 0 44px rgba(5, 85, 107, 0.6);
+  }
 }
 
 @theme static {
@@ -145,6 +153,8 @@
   --animate-location-stage: location-stage-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
   --animate-location-panel: location-rise-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
   --animate-location-reviews: location-rise-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-preview-nav: location-rise-in 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+  --animate-neon-pulse: neon-aqua-pulse 4.2s ease-in-out infinite;
 
   @keyframes fade-in {
     0% {
@@ -261,6 +271,22 @@
       opacity: 1;
       translate: 0 0;
       scale: 1;
+    }
+  }
+
+  @keyframes neon-aqua-pulse {
+    0%,
+    100% {
+      text-shadow:
+        0 0 10px rgba(161, 223, 226, 0.65),
+        0 0 24px rgba(161, 223, 226, 0.32),
+        0 0 42px rgba(5, 85, 107, 0.52);
+    }
+    50% {
+      text-shadow:
+        0 0 14px rgba(161, 223, 226, 0.9),
+        0 0 32px rgba(161, 223, 226, 0.52),
+        0 0 56px rgba(5, 85, 107, 0.75);
     }
   }
 }
@@ -606,6 +632,10 @@
   .animate-location-stage,
   .animate-location-panel,
   .animate-location-reviews {
+    animation: none;
+  }
+  .animate-preview-nav,
+  .animate-neon-pulse {
     animation: none;
   }
   .animate-float-badge {

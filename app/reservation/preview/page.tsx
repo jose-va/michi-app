@@ -1,5 +1,6 @@
 import AdminReservations from "@/common/components/pages/reservation/AdminReservations";
 import SkeletonCards from "@/common/components/skeletons/SkeletonCards";
+import PageDarkBackdrop from "@/common/components/ui/PageDarkBackdrop";
 import {
   formatDayLabel,
   getTodayKey,
@@ -37,33 +38,36 @@ export default async function ReservationPreview({
     const selected = resolveSelectedDateKey(raw, today);
     return (
       <>
-        <ReservationDayNavigator
-          date={selected}
-          today={today}
-          label={formatDayLabel(selected)}
-        />
-        {/* Solo se anima el listado del día; sin tipo (carga inicial,
-            «Atrás» del navegador, URL directa) no hay animación. */}
-        <ViewTransition
-          key={selected}
-          enter={{
-            "day-forward": "step-forward",
-            "day-back": "step-back",
-            default: "none",
-          }}
-          exit={{
-            "day-forward": "step-forward",
-            "day-back": "step-back",
-            default: "none",
-          }}
-          default="none"
-        >
-          <div>
-            <Suspense fallback={<SkeletonCards />} key={selected}>
-              <AdminReservations date={selected} />
-            </Suspense>
-          </div>
-        </ViewTransition>
+        <PageDarkBackdrop />
+        <section className="mx-auto flex w-full max-w-6xl flex-col gap-6 pb-8 md:gap-8 md:pb-12">
+          <ReservationDayNavigator
+            date={selected}
+            today={today}
+            label={formatDayLabel(selected)}
+          />
+          {/* Solo se anima el listado del día; sin tipo (carga inicial,
+              «Atrás» del navegador, URL directa) no hay animación. */}
+          <ViewTransition
+            key={selected}
+            enter={{
+              "day-forward": "step-forward",
+              "day-back": "step-back",
+              default: "none",
+            }}
+            exit={{
+              "day-forward": "step-forward",
+              "day-back": "step-back",
+              default: "none",
+            }}
+            default="none"
+          >
+            <div>
+              <Suspense fallback={<SkeletonCards />} key={selected}>
+                <AdminReservations date={selected} />
+              </Suspense>
+            </div>
+          </ViewTransition>
+        </section>
       </>
     );
   }
