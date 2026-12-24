@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { montserrat } from "@/app/fonts/font";
+import { montserrat, yujiSyuku } from "@/app/fonts/font";
 import ResponsiveCatLottie from "@/common/components/ResponsiveCatLottie";
 import PageDarkBackdrop from "@/common/components/ui/PageDarkBackdrop";
 import {
@@ -50,7 +50,7 @@ export default function AboutPage() {
       <JsonLd data={aboutJsonLd} />
       <article
         lang="es"
-        className={`${montserrat.className} relative mx-auto w-full max-w-prose text-white`}
+        className={`${montserrat.className} ${yujiSyuku.variable} relative mx-auto w-full max-w-prose text-white`}
       >
         {/* Foto detrás del texto, sin marco: bordes fundidos con el velo de la página. */}
         <div
@@ -73,15 +73,18 @@ export default function AboutPage() {
         <div className="relative z-20 px-1 py-6 md:px-8 md:py-10">
           <header className="flex items-center justify-between gap-4 pb-4">
             <h1
-              className="font-editorial text-lg font-semibold tracking-widest uppercase md:text-2xl"
+              className="font-motto text-xl font-medium tracking-widest uppercase md:text-3xl"
             >
               {ABOUT_TITLE}
             </h1>
             <span
               aria-hidden="true"
-              className="font-editorial shadow-4xl text-2xl md:text-4xl"
+              className="relative isolate inline-flex items-center justify-center"
             >
-              {ABOUT_KANJI}
+              <span className="from-michi-aqua/20 pointer-events-none absolute -inset-4 z-0 rounded-full bg-radial via-transparent to-transparent" />
+              <span className="font-kanji text-michi-aqua/90 relative z-10 text-4xl leading-none font-normal drop-shadow-[0_2px_14px_rgba(161,223,226,0.28)] select-none md:text-5xl">
+                {ABOUT_KANJI}
+              </span>
             </span>
           </header>
           <span
