@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import ReviewAuthorAvatar from "@/common/components/ui/location/ReviewAuthorAvatar";
 import { REVIEWS_TEXT } from "@/common/utils/reviews-content";
 import type { ReviewsView } from "@/common/types/reviews.types";
@@ -30,7 +31,7 @@ export default function ReviewsSection({ view }: { view: ReviewsView }) {
         <div className="flex flex-col gap-2">
           <h2
             id="reviews-heading"
-            className="text-2xl font-extrabold tracking-tight text-balance text-white uppercase md:text-3xl"
+            className="text-xl font-bold tracking-tight text-balance text-white uppercase md:text-3xl"
           >
             {REVIEWS_TEXT.title}
           </h2>
@@ -45,7 +46,16 @@ export default function ReviewsSection({ view }: { view: ReviewsView }) {
             </span>
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+          <Image
+            src="/logos/google-maps-logo.svg"
+            width={192}
+            height={192}
+            unoptimized
+            alt=""
+            aria-hidden="true"
+            className="size-4 shrink-0"
+          />
           <Image
             src="/logos/google-maps.svg"
             width={98}
@@ -143,9 +153,13 @@ export default function ReviewsSection({ view }: { view: ReviewsView }) {
         href={view.placeUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-fit rounded-sm text-base font-semibold text-white/90 no-underline transition-colors hover:text-michi-aqua focus-visible:text-michi-aqua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-michi-aqua"
+        className="group inline-flex w-fit items-center gap-1.5 rounded-sm text-base font-semibold text-white/90 no-underline transition-colors hover:text-michi-aqua focus-visible:text-michi-aqua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-michi-aqua"
       >
         {REVIEWS_TEXT.placeLink}
+        <ArrowRight
+          aria-hidden="true"
+          className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transition-none"
+        />
         <span className="sr-only"> {REVIEWS_TEXT.newTab}</span>
       </a>
     </section>

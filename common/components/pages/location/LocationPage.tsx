@@ -2,7 +2,7 @@ import { Button } from "@/shadcn/components/button";
 import GoogleMaps from "../../ui/location/GoogleMaps";
 import { MICHI_ADDRESS, MICHI_DIRECTIONS_URL } from "@/common/utils/location";
 import Link from "next/link";
-import { ArrowRight, Clock, MapPin, Navigation, Phone } from "lucide-react";
+import { ArrowRight, Calendar, Clock, MapPin, Navigation, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 import { montserrat } from "@/app/fonts/font";
 import { getScheduleByService } from "@/common/utils/home-content";
@@ -203,6 +203,7 @@ export default function LocationPage({
                 className="group btn-michi-glow w-full bg-primary font-semibold hover:bg-primary!"
               >
                 <Link href="/reservation">
+                  <Calendar className="size-4" aria-hidden="true" />
                   Reservar una mesa
                   <ArrowRight
                     aria-hidden="true"
