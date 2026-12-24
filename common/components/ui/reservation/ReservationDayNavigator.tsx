@@ -16,7 +16,6 @@ import {
   dateKeyToDate,
   dateToDateKey,
   getDayTransitionType,
-  isPastKey,
   isSundayKey,
   nextOpenKey,
   prevOpenKey,
@@ -38,9 +37,8 @@ export default function ReservationDayNavigator({
   const previous = prevOpenKey(date);
   const next = nextOpenKey(date);
   const maxDate = shiftDateKey(today, 30);
-  const isPreviousBlocked = previous === date || isPastKey(previous, today);
-  const isNextBlocked =
-    next === date || isPastKey(next, today) || next > maxDate;
+  const isPreviousBlocked = previous === date;
+  const isNextBlocked = next === date || next > maxDate;
   const baseClass =
     "inline-flex min-h-[44px] min-w-[44px] w-auto items-center justify-center gap-1 whitespace-nowrap px-3 text-sm sm:text-base";
   const controlClass = `${baseClass} group rounded-md transition-all duration-200 hover:bg-white/10 hover:text-white active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&>svg]:transition-transform [&>svg]:duration-200 hover:[&>svg]:scale-110 [&>span]:transition-transform [&>span]:duration-200 motion-reduce:[&>span]:transition-none`;
@@ -103,6 +101,7 @@ export default function ReservationDayNavigator({
           >
             <Calendar
               mode="single"
+              defaultMonth={dateKeyToDate(date)}
               selected={dateKeyToDate(date)}
               onSelect={(day) => {
                 if (!day) {
@@ -117,11 +116,7 @@ export default function ReservationDayNavigator({
                   closeAndRefocus();
                   return;
                 }
-                if (
-                  isPastKey(chosenKey, today) ||
-                  isSundayKey(chosenKey) ||
-                  chosenKey > maxDate
-                ) {
+                if (isSundayKey(chosenKey) || chosenKey > maxDate) {
                   return;
                 }
                 closeAndRefocus();
@@ -129,8 +124,13 @@ export default function ReservationDayNavigator({
                   transitionTypes: [getDayTransitionType(date, chosenKey)],
                 });
               }}
+              modifiers={{
+                past: { before: dateKeyToDate(today) },
+              }}
+              modifiersClassNames={{
+                past: "text-muted-foreground opacity-55 hover:opacity-100 data-[selected=true]:opacity-100",
+              }}
               disabled={[
-                { before: dateKeyToDate(today) },
                 { after: dateKeyToDate(maxDate) },
                 { dayOfWeek: [0] },
               ]}

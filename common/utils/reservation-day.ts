@@ -64,9 +64,6 @@ export function resolveSelectedDateKey(raw: unknown, todayKey: string): string {
   if (typeof first !== "string" || !isValidDateKey(first)) {
     return todayKey;
   }
-  if (first < todayKey) {
-    return todayKey;
-  }
   return first;
 }
 
