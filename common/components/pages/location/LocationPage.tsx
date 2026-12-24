@@ -56,7 +56,7 @@ export default function LocationPage({
               aria-hidden="true"
               className="hidden h-px w-8 bg-michi-sand/45 min-[400px]:block sm:w-16"
             />
-            <p className="text-xs font-semibold tracking-[0.35em] text-michi-sand uppercase sm:text-sm">
+            <p className="font-editorial text-xs font-normal tracking-[0.35em] text-michi-sand uppercase sm:text-sm">
               Michi Sushi Bar
             </p>
             <span
