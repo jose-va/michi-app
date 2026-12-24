@@ -28,6 +28,33 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/shadcn/components/popover";
+import { Skeleton } from "@/shadcn/components/skeleton";
+
+function UserReservationsSkeleton() {
+  return (
+    <div
+      role="status"
+      aria-label="Cargando reservas..."
+      className="flex min-w-0 flex-col gap-3"
+    >
+      <div className="flex flex-col gap-2" aria-hidden="true">
+        <Skeleton className="h-4 w-16" />
+        <ul className="flex min-w-0 flex-col gap-3">
+          {Array.from({ length: 2 }).map((_, index) => (
+            <li key={index} className="flex min-w-0 flex-col gap-1.5 pr-24">
+              <Skeleton className="h-5 w-24" />
+              <Skeleton className="h-5 w-32" />
+              <div className="flex items-center gap-2">
+                <Skeleton className="h-5 w-20" />
+                <Skeleton className="h-[22px] w-16 rounded-full" />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
 
 function UserReservationDetail({
   reservation,
@@ -264,7 +291,7 @@ export default function UserReservationsByDay({
         )}
       </nav>
       <div aria-live="polite" className="flex min-w-0 flex-col gap-3">
-        {isPending ? <p className="text-white/80">Cargando…</p> : null}
+        {isPending ? <UserReservationsSkeleton /> : null}
         {!isPending && reservations === null ? (
           <p className="text-michi-aqua">No tienes ninguna reserva</p>
         ) : null}

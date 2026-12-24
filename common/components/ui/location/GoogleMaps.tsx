@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { observeNearViewport } from "@/common/utils/lazy-map-load";
 import { getEmbedUrl, MICHI_LOCATION } from "@/common/utils/location";
+import { Skeleton } from "@/shadcn/components/skeleton";
 
 const API_KEY = process.env.NEXT_PUBLIC_MAPS_API_KEY;
 
@@ -16,6 +17,7 @@ export default function GoogleMaps({ zoom = 16 }: { zoom?: number }) {
   const [useFallback, setUseFallback] = useState(!API_KEY);
   // La API de Maps solo se pide cuando el contenedor se acerca al viewport.
   const [nearViewport, setNearViewport] = useState(false);
+  const [mapReady, setMapReady] = useState(false);
 
   useEffect(() => {
     if (!API_KEY || nearViewport) return;
@@ -65,6 +67,8 @@ export default function GoogleMaps({ zoom = 16 }: { zoom?: number }) {
           map,
           title: "Michi Sushi Granada",
         });
+
+        setMapReady(true);
       } catch {
         if (!cancelled) setUseFallback(true);
       }
@@ -96,10 +100,21 @@ export default function GoogleMaps({ zoom = 16 }: { zoom?: number }) {
 
   return (
     <div
-      ref={mapRef}
-      role="region"
-      aria-label="Mapa de la ubicación de Michi Sushi Granada"
-      className="h-full w-full"
-    />
+      className="relative h-full w-full"
+      aria-busy={!mapReady || undefined}
+    >
+      {!mapReady ? (
+        <Skeleton
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full rounded-none bg-zinc-900/70"
+        />
+      ) : null}
+      <div
+        ref={mapRef}
+        role="region"
+        aria-label="Mapa de la ubicación de Michi Sushi Granada"
+        className="h-full w-full"
+      />
+    </div>
   );
 }
