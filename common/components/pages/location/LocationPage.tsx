@@ -79,11 +79,11 @@ export default function LocationPage({
         </header>
 
         <div className="grid gap-6 lg:grid-cols-[1.65fr_1fr] lg:gap-8">
-          <div className="animate-location-stage h-96 overflow-hidden rounded-2xl border border-white/10 bg-zinc-950/60 shadow-2xl ring-1 ring-white/5 ring-inset motion-reduce:animate-none lg:h-auto lg:min-h-[30rem]">
+          <div className="black-glassmorphism animate-location-stage h-96 overflow-hidden motion-reduce:animate-none lg:h-auto lg:min-h-[30rem]">
             <GoogleMaps />
           </div>
 
-          <aside className="animate-location-panel flex flex-col divide-y divide-white/10 rounded-2xl border border-white/10 bg-zinc-950/65 p-6 shadow-2xl ring-1 ring-white/5 ring-inset backdrop-blur-md motion-reduce:animate-none md:p-7">
+          <aside className="black-glassmorphism animate-location-panel flex flex-col divide-y divide-white/10 p-6 motion-reduce:animate-none md:p-7">
             <div className="flex gap-4 pb-6">
               <div className="bg-michi-aqua/10 text-michi-aqua ring-michi-aqua/20 flex size-10 shrink-0 items-center justify-center rounded-xl ring-1">
                 <MapPin className="size-5" aria-hidden="true" />

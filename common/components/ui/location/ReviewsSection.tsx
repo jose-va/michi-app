@@ -25,7 +25,7 @@ export default function ReviewsSection({ view }: { view: ReviewsView }) {
   return (
     <section
       aria-labelledby="reviews-heading"
-      className="animate-location-reviews mx-auto mb-8 flex w-full max-w-6xl flex-col gap-6 rounded-2xl border border-white/10 bg-zinc-950/60 px-5 py-8 shadow-2xl ring-1 ring-white/5 ring-inset backdrop-blur-md motion-reduce:animate-none md:mb-12 md:px-8 md:py-10"
+      className="black-glassmorphism animate-location-reviews mx-auto mb-8 flex w-full max-w-6xl flex-col gap-6 px-5 py-8 motion-reduce:animate-none md:mb-12 md:px-8 md:py-10"
     >
       <div className="flex flex-col gap-3 border-b border-white/10 pb-6 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-2">
@@ -74,7 +74,7 @@ export default function ReviewsSection({ view }: { view: ReviewsView }) {
             return (
               <li
                 key={review.key}
-                className={`animate-fade-in-up flex flex-col gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] p-5 motion-reduce:animate-none${isLead ? " md:col-span-2" : ""}`}
+                className={`black-glassmorphism animate-fade-in-up flex flex-col gap-2.5 p-5 motion-reduce:animate-none${isLead ? " md:col-span-2" : ""}`}
                 style={{
                   animationDelay: `${index * 70}ms`,
                   animationFillMode: "both",
