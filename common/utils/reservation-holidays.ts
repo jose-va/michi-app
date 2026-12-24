@@ -105,6 +105,9 @@ export const RESERVATION_NO_DINNER_ERROR_MESSAGE =
 export const RESERVATION_NO_LUNCH_ERROR_MESSAGE =
   "Ese día no hay servicio de mediodía. Por favor, seleccione una hora de cena.";
 
+export const HOLIDAY_NOTICE_BODY =
+  "El día 25 de diciembre (Navidad) y el día 1 de enero (Año Nuevo) no se admiten reservas, solo servicio a domicilio y take away";
+
 const RESTAURANT_TIME_ZONE = "Europe/Madrid";
 
 function getTodayKeyInMadrid(now: Date): string {
@@ -419,14 +422,8 @@ export function getHolidayNoticeState(
     buildNoLunchSentence(todayNoLunch, upcomingNoLunch),
   ].filter(Boolean);
   const specialHourText = specialHourSentences.join(" ");
-  const specialHourSuffix = specialHourText ? ` ${specialHourText}` : "";
 
   if (todayHoliday !== null) {
-    const todayText = formatHolidayOccurrence(todayHoliday);
-    const upcomingSuffix =
-      upcomingHolidays.length > 0
-        ? ` ${upcomingHolidays.length === 1 ? "Próximo cierre" : "Próximos cierres"}: ${joinSpanishList(upcomingHolidays.map(formatHolidayOccurrence))}.`
-        : " Puede reservar para otro día disponible.";
     return {
       showNotice: true,
       showStatusBadge: false,
@@ -434,15 +431,11 @@ export function getHolidayNoticeState(
       todayHoliday,
       upcomingHolidays,
       title: "Hoy cerrado por festivo:",
-      body: `Hoy, ${todayText}, permaneceremos cerrados y no se admiten reservas.${upcomingSuffix}${specialHourSuffix}`,
+      body: HOLIDAY_NOTICE_BODY,
     };
   }
 
   if (upcomingHolidays.length > 0) {
-    const formattedList = joinSpanishList(
-      upcomingHolidays.map(formatHolidayOccurrence),
-    );
-    const prefix = upcomingHolidays.length === 1 ? "El día" : "Los días";
     return {
       showNotice: true,
       showStatusBadge: true,
@@ -450,7 +443,7 @@ export function getHolidayNoticeState(
       todayHoliday: null,
       upcomingHolidays,
       title: "Cierre por festivo:",
-      body: `${prefix} ${formattedList} permaneceremos cerrados y no se admiten reservas.${specialHourSuffix}`,
+      body: HOLIDAY_NOTICE_BODY,
     };
   }
 
