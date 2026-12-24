@@ -43,7 +43,7 @@ export default function ReservationCard({
     >
       <Card
         className={cn(
-          "relative mt-2 h-full rounded-2xl border border-white/10 bg-zinc-950/65 shadow-2xl ring-1 ring-white/5 ring-inset backdrop-blur-md transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-michi-aqua/30 hover:shadow-[0_12px_32px_-8px_rgba(161,223,226,0.18)] motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+          "relative mt-2 h-full rounded-2xl border border-white/10 bg-zinc-950/80 shadow-2xl ring-1 ring-white/5 ring-inset transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-michi-aqua/30 hover:shadow-[0_12px_32px_-8px_rgba(161,223,226,0.18)] motion-reduce:transition-none motion-reduce:hover:translate-y-0",
           isInactiveReservation(reservation.state) && "opacity-60 grayscale"
         )}
       >

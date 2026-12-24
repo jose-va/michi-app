@@ -58,11 +58,15 @@ export default function ReservationDayNavigator({
           className="from-michi-aqua/15 pointer-events-none absolute -top-6 left-1/2 -z-10 h-44 w-72 -translate-x-1/2 rounded-full bg-radial via-transparent to-transparent blur-2xl md:h-52 md:w-96"
         />
         <h1
+          data-neon-text="Reservas"
           className={`${montserrat.className} neon-title-aqua animate-neon-pulse text-4xl font-extrabold tracking-tight text-balance uppercase motion-reduce:animate-none md:text-5xl`}
         >
           Reservas
         </h1>
-        <p className="neon-title-aqua animate-neon-pulse wrap-break-word text-base font-medium motion-reduce:animate-none md:text-lg">
+        <p
+          data-neon-text={label}
+          className="neon-title-aqua animate-neon-pulse wrap-break-word text-base font-medium motion-reduce:animate-none md:text-lg"
+        >
           {label}
         </p>
         <span

@@ -1,5 +1,5 @@
 import AdminReservations from "@/common/components/pages/reservation/AdminReservations";
-import SkeletonCards from "@/common/components/skeletons/SkeletonCards";
+import ReservationListSkeleton from "@/common/components/skeletons/ReservationListSkeleton";
 import PageDarkBackdrop from "@/common/components/ui/PageDarkBackdrop";
 import {
   formatDayLabel,
@@ -62,7 +62,7 @@ export default async function ReservationPreview({
             default="none"
           >
             <div>
-              <Suspense fallback={<SkeletonCards />} key={selected}>
+              <Suspense fallback={<ReservationListSkeleton />} key={selected}>
                 <AdminReservations date={selected} />
               </Suspense>
             </div>
