@@ -6,6 +6,7 @@ import { HomeVideo } from "@/common/components/ui/HomeVideo";
 import { ChristmasPyramidsSection } from "@/common/components/ui/ChristmasPyramidsSection";
 import { ChristmasScrollBackdrop } from "@/common/components/ui/ChristmasScrollBackdrop";
 import { HomeMenuCategoriesSection } from "@/common/components/ui/HomeMenuCategoriesSection";
+import { HomeSectionSeparator } from "@/common/components/ui/HomeSectionSeparator";
 import { RevealOnScroll } from "@/common/components/ui/RevealOnScroll";
 import GoogleMaps from "@/common/components/ui/location/GoogleMaps";
 import { Button } from "@/shadcn/components/button";
@@ -234,11 +235,15 @@ export default async function Home() {
             />
           </RevealOnScroll>
 
+          <RevealOnScroll className="-my-6 md:-my-4">
+            <HomeSectionSeparator />
+          </RevealOnScroll>
+
           <RevealOnScroll>
             <section
               id="seccion-reservas"
               aria-label="Reservas en Michi Sushi"
-              className="mt-8 grid items-center gap-8 bg-transparent md:mt-12 md:grid-cols-2"
+              className="grid items-center gap-8 bg-transparent md:grid-cols-2"
             >
               <div className="relative order-1 aspect-5/4 w-full overflow-hidden">
                 {reservationsSection.image && (
