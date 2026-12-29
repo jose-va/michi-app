@@ -23,7 +23,7 @@ const mainCategoryInfo: Record<MainCategory, { title: string; description: strin
     description: "Para empezar: entrantes, tartar y sogizukuri.",
   },
   HOT_KITCHEN: {
-    title: "Platos calientes",
+    title: "Bowls",
     description: "Raciones de arroz y fideos calientes.",
   },
   SUSHI_CLASSIC: {

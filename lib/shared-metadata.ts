@@ -43,7 +43,7 @@ export const LOCATION_DESCRIPTION =
 
 export const PRODUCT_TITLE = "Carta de sushi con precios y alérgenos";
 export const PRODUCT_DESCRIPTION =
-  "¿Qué pedir en Michi Sushi? Carta completa con precios: rolls, nigiris, makis especiales y platos calientes.";
+  "¿Qué pedir en Michi Sushi? Carta completa con precios: rolls, nigiris, makis especiales y bowls.";
 
 export const RESERVATION_TITLE = "Reservar mesa online";
 export const RESERVATION_DESCRIPTION =
@@ -73,9 +73,9 @@ export const CATEGORY_PAGE_META: Record<CategorySlug, { title: string; descripti
       "Entrantes calientes y fríos, tartar y sogizukuri en Michi Sushi Granada. Consulta precios y alérgenos y reserva tu mesa online.",
   },
   dishes: {
-    title: "Platos calientes: arroz y fideos",
+    title: "Bowls: arroz, fideos y zuke don",
     description:
-      "Raciones calientes de arroz y fideos y zuke don en Michi Sushi Granada. Consulta precios y alérgenos de cada plato.",
+      "Bowls de arroz, fideos calientes y zuke don en Michi Sushi Granada. Consulta precios y alérgenos de cada plato.",
   },
   sushi: {
     title: "Sushi clásico: nigiri, gunkan y temaki",
