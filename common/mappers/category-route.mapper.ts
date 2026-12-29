@@ -8,7 +8,7 @@ import {
 export type CategorySlug =
   | "featured"
   | "starters"
-  | "dishes"
+  | "bowls"
   | "sushi"
   | "maki-rolls"
   | "special"
@@ -35,7 +35,7 @@ function mainRoute(slug: CategorySlug, main: MainCategory): CategoryRoute {
 export const CATEGORY_ROUTES: readonly CategoryRoute[] = Object.freeze([
   { slug: "featured", filter: { kind: "featured" }, label: "Destacados" },
   mainRoute("starters", "STARTERS"),
-  mainRoute("dishes", "HOT_KITCHEN"),
+  mainRoute("bowls", "HOT_KITCHEN"),
   mainRoute("sushi", "SUSHI_CLASSIC"),
   mainRoute("maki-rolls", "MAKIS_ROLLS"),
   mainRoute("special", "SPECIAL"),

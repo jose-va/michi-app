@@ -72,7 +72,7 @@ export const CATEGORY_PAGE_META: Record<CategorySlug, { title: string; descripti
     description:
       "Entrantes calientes y fríos, tartar y sogizukuri en Michi Sushi Granada. Consulta precios y alérgenos y reserva tu mesa online.",
   },
-  dishes: {
+  bowls: {
     title: "Bowls: arroz, fideos y zuke don",
     description:
       "Bowls de arroz, fideos calientes y zuke don en Michi Sushi Granada. Consulta precios y alérgenos de cada plato.",
