@@ -80,10 +80,10 @@ export const SPECIFIC_RESERVATION_HOLIDAYS: readonly SpecificReservationHoliday[
 
 /**
  * Días puntuales sin servicio de mediodía (solo cenas, `>= "18:00"`).
- * Ejemplo: `{ date: "2026-12-26", label: "" }`.
+ * Ejemplo: `{ date: "2027-01-02", label: "" }`.
  */
 export const SPECIFIC_NO_LUNCH_DATES: readonly SpecificReservationHoliday[] = [
-  { date: "2026-12-26", label: "" },
+  { date: "2027-01-02", label: "" },
 ] as const;
 
 export const DEFAULT_RESERVATION_HOLIDAYS: ReservationHolidaysConfig = {
@@ -106,7 +106,7 @@ export const RESERVATION_NO_LUNCH_ERROR_MESSAGE =
   "Ese día no hay servicio de mediodía. Por favor, seleccione una hora de cena.";
 
 export const HOLIDAY_NOTICE_BODY =
-  "El día 25 de diciembre (Navidad) y el día 1 de enero (Año Nuevo) no se admiten reservas, solo servicio a domicilio y take away";
+  "El viernes 1 de enero (Año Nuevo) no se admiten reservas, solo servicio a domicilio y take away.";
 
 const RESTAURANT_TIME_ZONE = "Europe/Madrid";
 
