@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 import {
   CHRISTMAS_BACKDROP_MAX_OPACITY,
-  CHRISTMAS_SECTION_ID,
   DARK_BACKDROP_GRADIENT_CLASS,
+  HOME_BACKDROP_START_SECTION_ID,
   computePersistentBackdropOpacity,
 } from "@/common/utils/christmas-backdrop";
 
@@ -14,7 +14,7 @@ interface ChristmasScrollBackdropProps {
 }
 
 export function ChristmasScrollBackdrop({
-  targetId = CHRISTMAS_SECTION_ID,
+  targetId = HOME_BACKDROP_START_SECTION_ID,
   maxOpacity = CHRISTMAS_BACKDROP_MAX_OPACITY,
 }: ChristmasScrollBackdropProps) {
   const overlayRef = useRef<HTMLDivElement>(null);

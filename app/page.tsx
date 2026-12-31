@@ -3,7 +3,6 @@ import Link from "next/link";
 import { montserrat, yujiSyuku } from "./fonts/font";
 import { HomeCarousel } from "@/common/components/ui/HomeCarousel";
 import { HomeVideo } from "@/common/components/ui/HomeVideo";
-import { ChristmasPyramidsSection } from "@/common/components/ui/ChristmasPyramidsSection";
 import { ChristmasScrollBackdrop } from "@/common/components/ui/ChristmasScrollBackdrop";
 import { HomeMenuCategoriesSection } from "@/common/components/ui/HomeMenuCategoriesSection";
 import { HomeSectionSeparator } from "@/common/components/ui/HomeSectionSeparator";
@@ -98,10 +97,6 @@ export default async function Home() {
 
         <div className="flex flex-col gap-20 md:gap-20">
           <RevealOnScroll>
-            <ChristmasPyramidsSection />
-          </RevealOnScroll>
-
-          <RevealOnScroll className="md:hidden">
             <section
               id="seccion-lema"
               aria-label="Lema del restaurante"
