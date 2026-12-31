@@ -3,7 +3,7 @@ export interface BackdropRect {
   bottom: number;
 }
 
-export const CHRISTMAS_SECTION_ID = "seccion-navidad";
+export const HOME_BACKDROP_START_SECTION_ID = "seccion-lema";
 
 /**
  * Degradado del velo oscuro compartido por la home (`ChristmasScrollBackdrop`)
@@ -84,8 +84,8 @@ export function computeBackdropOpacity(
 
 /**
  * Calcula el progreso normalizado [0, 1] del oscurecimiento global persistente
- * desde el pack especial de Navidad hasta el final de la página (spec 016, RF-8, RF-9):
- * - 0 cuando `#seccion-navidad` está por debajo de la zona de transición (hero/carrusel).
+ * desde la sección del lema hasta el final de la página:
+ * - 0 cuando `#seccion-lema` está por debajo de la zona de transición (hero/carrusel).
  * - Rampa smoothstep ascendente al acercarse al centro vertical del viewport.
  * - Constante en 1 cuando `rect.top <= viewportHeight / 2` (hasta el final de la página).
  */
